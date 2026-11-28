@@ -185,7 +185,6 @@
  $("dealer-filter").onchange=()=>renderCompare($("compare-product").value);
 
  // ---- about / settings ----
- $("credits").innerHTML="صور المنتجات من Wikimedia Commons بتراخيص حرة: "+PRODUCTS.map(p=>`<a href="${p.credit.url}" target="_blank" rel="noopener">${esc(p.brand+" "+p.name)}</a> (${esc(p.credit.author)}, ${esc(p.credit.license)})`).join(" · ");
  async function renderApiCats(){
   const el=$("api-cats");el.innerHTML="";
   for(const c of state.cats){

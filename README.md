@@ -180,3 +180,8 @@ Deployment status: **not yet verified**. Add the actual Code Engine URLs here af
 ## License
 
 The starter project is distributed under the Apache License 2.0. See [LICENSE](LICENSE) and preserve the upstream attribution when redistributing derivative work.
+
+
+## Image credits
+
+Product photos are from Wikimedia Commons under free licences. See [CREDITS.md](CREDITS.md) for authors and licences.
