@@ -1,3 +1,4 @@
+# Adapted from IBM Developer Skills Network course starter; modified for portfolio learning by repository owner (November 2026).
 from pathlib import Path
 import json
 import os
