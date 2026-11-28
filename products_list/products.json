@@ -1,15 +1,37 @@
 {
-"products": [{
-"product":"Headphones",
-"Dealers":["Binglee","DXC Electronics","Bobay"]
-},{
-  "product":"Laptop",
-  "Dealers":["GH Computers","Tech City","Ez PC"]
-},{
-  "product":"Mouse",
-  "Dealers":["DXC Electronics","Tech City"]
-  },{
-  "product":"Printer",
-  "Dealers":["Binglee","DXC Electronics","Bobay","GH Computers"]
-  }]
+  "products": [
+    {
+      "product": "Headphones",
+      "Dealers": [
+        "Binglee",
+        "DXC Electronics",
+        "Bobay"
+      ]
+    },
+    {
+      "product": "Laptop",
+      "Dealers": [
+        "GH Computers",
+        "Tech City",
+        "Ez PC"
+      ]
+    },
+    {
+      "product": "Mouse",
+      "Dealers": [
+        "DXC Electronics",
+        "Tech City"
+      ]
+    },
+    {
+      "product": "Printer",
+      "Dealers": [
+        "Binglee",
+        "DXC Electronics",
+        "Bobay",
+        "GH Computers"
+      ]
+    }
+  ],
+  "notice": "Adapted from IBM Developer Skills Network course starter; modified for portfolio learning by repository owner (November 2026)."
 }
