@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=10">
+<link rel="stylesheet" href="./styles.css?v=11">
 </head>
 <body>
 <header class="topbar">
@@ -25,8 +25,9 @@
       <a href="#/compare" data-nav="compare">المقارنة</a>
       <a href="#/about" data-nav="about">عن المشروع</a>
     </nav>
+    <button class="cart-btn" id="fav-btn" type="button" aria-label="المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><span id="fav-count" class="hidden">0</span></button>
     <button class="cart-btn" id="cart-btn" type="button" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg><span id="cart-count" class="hidden">0</span></button>
-    <span class="status-pill"><span id="status-dot"></span><span id="status-label">جاري الفحص</span></span>
+
   </div>
 </header>
 
@@ -71,6 +72,8 @@
         <span class="count" id="list-count"></span>
         <select id="sort-select" class="select" aria-label="الترتيب">
           <option value="featured">الافتراضي</option>
+          <option value="price-asc">السعر: من الأقل</option>
+          <option value="price-desc">السعر: من الأعلى</option>
           <option value="name">الاسم (أ-ي)</option>
         </select>
       </div>
@@ -94,6 +97,7 @@
         <p class="pdp-desc" id="product-desc"></p>
         <div class="best-box"><div><small id="best-small">اشتري من</small><b id="best-main">متاجر مصر المعروفة</b></div><a class="btn primary shine" id="best-visit" href="#" target="_blank" rel="sponsored nofollow noopener">اذهب للمتجر</a></div>
         <div class="cta-row"><button class="btn primary" id="order-now" type="button">اطلب الآن</button><button class="btn ghost" id="add-cart" type="button">أضف للسلة</button></div>
+        <div class="cta-row"><button class="btn ghost sm" id="fav-pdp" type="button" data-fav="">أضف للمفضلة</button><button class="btn ghost sm" id="share-btn" type="button">مشاركة اللينك</button></div>
         <ul class="specs" id="product-specs"></ul>
       </div>
     </div>
@@ -112,10 +116,11 @@
 <section id="view-compare" class="view hidden">
   <div class="wrap">
     <div class="crumbs"><a href="#/home">الرئيسية</a> / <span>المقارنة</span></div>
-    <div class="list-head"><h2>مقارنة منتجين</h2>
+    <div class="list-head"><h2>قارن لحد 3 منتجات</h2>
       <div class="list-tools">
         <select id="compare-a" class="select" aria-label="المنتج الأول"></select>
         <select id="compare-b" class="select" aria-label="المنتج الثاني"></select>
+        <select id="compare-c" class="select" aria-label="المنتج الثالث (اختياري)"></select>
       </div>
     </div>
     <div class="table-wrap" id="compare-wrap"></div>
@@ -127,17 +132,13 @@
 <section id="view-about" class="view hidden">
   <div class="wrap narrow">
     <div class="crumbs"><a href="#/home">الرئيسية</a> / <span>عن المشروع</span></div>
-    <h2>تحت الغطاء: تلات خدمات مصغّرة</h2>
-    <p class="lead">برايس سكوب مشروع بورتفوليو بيعرض ازاي خدمات مستقلة تتنشر لوحدها وتشتغل مع بعض عن طريق REST APIs.</p>
-    <div class="services">
-      <div class="service"><span>01</span><div><b>كتالوج المنتجات</b><small>Python · Flask</small></div><em id="product-service-state" class="state">جاري الفحص</em></div>
-      <div class="service"><span>02</span><div><b>أسعار الموزعين</b><small>Node.js · Express</small></div><em id="pricing-service-state" class="state">غير متصل</em></div>
-      <div class="service"><span>03</span><div><b>واجهة برايس سكوب</b><small>HTML · CSS · JavaScript</small></div><em class="state good">جاهزة</em></div>
-    </div>
-    <div class="tech"><span>Docker</span><span>IBM Cloud Code Engine</span><span>GitHub Actions</span><span>GitHub Pages</span></div>
-    <h3>بيانات خدمة الأسعار</h3>
-    <p class="small" id="api-note">أسعار الموزعين لكل فئة كما ترجعها الخدمة (أو العينة التجريبية المطابقة لها).</p>
-    <div id="api-cats" class="api-cats"></div>
+    <h2>عن برايس سكوب</h2>
+    <p class="lead">برايس سكوب بيقارن أسعار نفس المنتج في أمازون ونون وجوميا ويطلعلك الأرخص، وبعدين بيوديك لصفحة المنتج في المتجر تكمّلي الشراء من هناك. مفيش مدفوعات ولا بيانات بطاقة على الموقع نفسه.</p>
+    <h3>الأسعار بتيجي منين؟</h3>
+    <p class="small">كل سعر معروض هو سعر إرشادي اتأكدنا منه بإيدنا من صفحة المنتج في المتجر، ومكتوب جنبه تاريخ آخر تحديث. مفيش أسعار متخمّنة ولا بتتسحب أوتوماتيك. لو مفيش سعر متأكد منه لمتجر معيّن بنقول "غير متوفر حالياً" بدل ما نعرض رقم مش مضمون.</p>
+    <h3>الصور واللوجوهات</h3>
+    <p class="small">صور المنتجات صور حقيقية مرخّصة للاستخدام الحر من ويكيميديا كومونز، ولوجوهات المتاجر من مصادرها الرسمية أو الحرة. كل الحقوق محفوظة لأصحابها وموثّقة في ملف CREDITS في المستودع.</p>
+    <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
   </div>
 </section>
 </main>
@@ -169,6 +170,6 @@ window.AFFILIATE = {
   jumia:  { wrap: '' }
 };
 </script>
-<script src="./app.js?v=10"></script>
+<script src="./app.js?v=11"></script>
 </body>
 </html>

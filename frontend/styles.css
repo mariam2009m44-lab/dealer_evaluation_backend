@@ -314,4 +314,16 @@ body.noscroll{overflow:hidden}
 .anim .chip:hover{transform:translateY(-2px)}
 .anim .hero h1{background:linear-gradient(90deg,#fff 30%,#bae6fd 50%,#fff 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 5s linear infinite}
 @keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+/* favorites */
+.card{position:relative}
+.fav{position:absolute;top:10px;inset-inline-start:10px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;color:#64748b;transition:transform .15s,color .15s;padding:0}
+.fav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fav:hover{transform:scale(1.12);color:#dc2626}
+.fav.on{color:#dc2626}
+.fav.on svg{fill:#dc2626;stroke:#dc2626}
+#fav-pdp.on{color:#dc2626;border-color:#fecaca}
+#fav-pdp svg{width:15px;height:15px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2}
+#fav-pdp.on svg{fill:#dc2626;stroke:#dc2626}
+@keyframes favpop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.anim .fav.on{animation:favpop .35s var(--ease)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.card{transform:none!important}.mq{flex-wrap:wrap;width:auto}.home-stores{-webkit-mask-image:none;mask-image:none}}
