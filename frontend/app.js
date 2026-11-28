@@ -1,162 +1,33 @@
 (() => {
-  const DEFAULT_PRODUCTS_URL = "http://localhost:5000";
-  const DEFAULT_PRICING_URL = "http://localhost:8080";
-  const $ = (id) => document.getElementById(id);
-  const productSelect = $("product-select");
-  const compareButton = $("compare-btn");
-  const resultArea = $("results");
-  let currentProducts = [];
-
-  const config = () => ({
-    products: localStorage.getItem("pricescope-products-url") || DEFAULT_PRODUCTS_URL,
-    pricing: localStorage.getItem("pricescope-pricing-url") || DEFAULT_PRICING_URL
-  });
-  const cleanUrl = (url) => String(url || "").trim().replace(/\/+$/, "");
-  const setStatus = (message, state = "") => {
-    $("status-text").textContent = message;
-    $("catalogue-status").className = "connection-dot" + (state ? " " + state : "");
-  };
-  async function requestJson(url) {
-    const response = await fetch(url, { headers: { Accept: "application/json" } });
-    let payload;
-    try { payload = await response.json(); } catch { payload = {}; }
-    if (!response.ok) throw new Error(payload.message || `Request failed (${response.status})`);
-    return payload;
-  }
-  function showEmpty(title, message) {
-    resultArea.replaceChildren();
-    const box = document.createElement("div");
-    box.className = "empty-state";
-    const symbol = document.createElement("div");
-    symbol.className = "empty-symbol";
-    symbol.textContent = "↗";
-    const heading = document.createElement("h3");
-    heading.textContent = title;
-    const paragraph = document.createElement("p");
-    paragraph.textContent = message;
-    box.append(symbol, heading, paragraph);
-    resultArea.append(box);
-  }
-  async function loadProducts() {
-    productSelect.disabled = true;
-    compareButton.disabled = true;
-    setStatus("Connecting to product catalogue…");
-    try {
-      const response = await requestJson(cleanUrl(config().products) + "/products");
-      currentProducts = Array.isArray(response.products) ? response.products : [];
-      productSelect.replaceChildren();
-      currentProducts.forEach((product) => {
-        const option = document.createElement("option");
-        option.value = product;
-        option.textContent = product;
-        productSelect.append(option);
-      });
-      $("product-count").textContent = currentProducts.length + " products";
-      productSelect.disabled = currentProducts.length === 0;
-      compareButton.disabled = currentProducts.length === 0;
-      setStatus("Catalogue service connected", "connected");
-      if (!currentProducts.length) showEmpty("No products found", "The catalogue returned an empty product list.");
-    } catch (error) {
-      currentProducts = [];
-      productSelect.replaceChildren(new Option("Catalogue unavailable", ""));
-      $("product-count").textContent = "Unavailable";
-      setStatus("Could not connect to product catalogue", "error");
-      showEmpty("Catalogue connection failed", "Open Settings to check the Product Catalogue URL, then try again.");
-    }
-  }
-  function numericPrice(value) {
-    const n = Number(String(value).replace(/[^0-9.\-]/g, ""));
-    return Number.isFinite(n) ? n : Infinity;
-  }
-  function renderPrices(items) {
-    const prices = [...items].sort((a,b) => numericPrice(a.value) - numericPrice(b.value));
-    const minimum = prices.length ? numericPrice(prices[0].value) : Infinity;
-    resultArea.replaceChildren();
-    prices.forEach((item, index) => {
-      const card = document.createElement("article");
-      card.className = "result-card" + (numericPrice(item.value) === minimum ? " best" : "");
-      card.style.animationDelay = (index * 45) + "ms";
-      const row = document.createElement("div");
-      row.className = "dealer-row";
-      const dealer = document.createElement("span");
-      dealer.className = "dealer-name";
-      dealer.textContent = item.key || "Dealer";
-      const logo = document.createElement("span");
-      logo.className = "dealer-logo";
-      logo.textContent = (item.key || "D").trim().charAt(0).toUpperCase();
-      row.append(dealer, logo);
-      const price = document.createElement("div");
-      price.className = "price";
-      price.textContent = item.value;
-      card.append(row, price);
-      if (numericPrice(item.value) === minimum) {
-        const best = document.createElement("span");
-        best.className = "best-label";
-        best.textContent = "✦ Lowest returned price";
-        card.append(best);
-      } else {
-        const meta = document.createElement("span");
-        meta.className = "price-meta";
-        meta.textContent = "Sample dealer quote";
-        card.append(meta);
-      }
-      resultArea.append(card);
-    });
-    $("result-count").textContent = prices.length + " dealers found";
-    $("comparison-note").classList.remove("hidden");
-  }
-  async function comparePrices() {
-    const product = productSelect.value;
-    if (!product) return;
-    compareButton.disabled = true;
-    compareButton.textContent = "Comparing…";
-    $("comparison-note").classList.add("hidden");
-    showEmpty("Checking dealer prices", "Requesting the comparison from the Dealer Pricing service.");
-    try {
-      const endpoint = cleanUrl(config().pricing) + "/allprice/" + encodeURIComponent(product);
-      const payload = await requestJson(endpoint);
-      if (!Array.isArray(payload.prices) || payload.prices.length === 0) {
-        $("result-count").textContent = "No results";
-        showEmpty("No dealer prices found", "No prices were returned for this product.");
-      } else renderPrices(payload.prices);
-    } catch {
-      $("result-count").textContent = "Connection issue";
-      showEmpty("Dealer Pricing service unavailable", "Check the service URL in Settings and make sure the deployment is running.");
-    } finally {
-      compareButton.disabled = productSelect.disabled;
-      compareButton.innerHTML = 'Compare prices <span>↗</span>';
-    }
-  }
-  function openSettings() {
-    const panel = $("settings-panel");
-    const show = panel.classList.contains("hidden");
-    panel.classList.toggle("hidden", !show);
-    $("settings-toggle").setAttribute("aria-expanded", String(show));
-    if (show) {
-      const saved = config();
-      $("products-url").value = saved.products;
-      $("pricing-url").value = saved.pricing;
-      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-  }
-  $("settings-toggle").addEventListener("click", openSettings);
-  $("close-settings").addEventListener("click", openSettings);
-  $("save-settings").addEventListener("click", () => {
-    const products = cleanUrl($("products-url").value);
-    const pricing = cleanUrl($("pricing-url").value);
-    if (!products || !pricing) return;
-    localStorage.setItem("pricescope-products-url", products);
-    localStorage.setItem("pricescope-pricing-url", pricing);
-    loadProducts();
-  });
-  $("reset-settings").addEventListener("click", () => {
-    localStorage.removeItem("pricescope-products-url");
-    localStorage.removeItem("pricescope-pricing-url");
-    $("products-url").value = DEFAULT_PRODUCTS_URL;
-    $("pricing-url").value = DEFAULT_PRICING_URL;
-    loadProducts();
-  });
-  $("retry-btn").addEventListener("click", loadProducts);
-  compareButton.addEventListener("click", comparePrices);
-  loadProducts();
+ const $=id=>document.getElementById(id);
+ const DEMO_PRODUCTS=["Laptop","Smartphone","Tablet","Headphones","Smart Watch"];
+ const DEMO_PRICES={
+  Laptop:[{key:"Northstar Electronics",value:"$1,249.00"},{key:"Pixel & Pine",value:"$1,189.00"},{key:"Harbor Tech",value:"$1,299.00"}],
+  Smartphone:[{key:"Northstar Electronics",value:"$799.00"},{key:"Pixel & Pine",value:"$749.00"},{key:"Harbor Tech",value:"$829.00"}],
+  Tablet:[{key:"Northstar Electronics",value:"$499.00"},{key:"Pixel & Pine",value:"$459.00"},{key:"Harbor Tech",value:"$529.00"}],
+  Headphones:[{key:"Northstar Electronics",value:"$199.00"},{key:"Pixel & Pine",value:"$179.00"},{key:"Harbor Tech",value:"$219.00"}],
+  "Smart Watch":[{key:"Northstar Electronics",value:"$279.00"},{key:"Pixel & Pine",value:"$249.00"},{key:"Harbor Tech",value:"$299.00"}]
+ };
+ const productSelect=$("product-select"), compareBtn=$("compare-btn"), results=$("results");
+ const savedProducts=localStorage.getItem("pricescope-products-url"), savedPricing=localStorage.getItem("pricescope-pricing-url");
+ const config=()=>({products:savedProducts??"",pricing:savedPricing??""});
+ const clean=s=>String(s||"").trim().replace(/\/+$/,"");
+ let liveCatalog=false;
+ function status(label,online){$("status-label").textContent=label;$("status-dot").className=online?"online":"offline";$("product-service-state").textContent=online?"Connected":"Demo fallback";}
+ function empty(title,copy){results.innerHTML="";const box=document.createElement("div");box.className="empty";box.innerHTML='<div class="empty-icon">↗</div>';const h=document.createElement("h3");h.textContent=title;const p=document.createElement("p");p.textContent=copy;box.append(h,p);results.append(box)}
+ async function getJson(url){const res=await fetch(url,{headers:{Accept:"application/json"}});if(!res.ok)throw Error("HTTP "+res.status);return res.json()}
+ function fillProducts(items){productSelect.innerHTML="";items.forEach(item=>{const op=document.createElement("option");op.value=item;op.textContent=item;productSelect.append(op)});productSelect.disabled=!items.length;compareBtn.disabled=!items.length}
+ async function loadCatalogue(){
+  productSelect.disabled=true;compareBtn.disabled=true;$("catalogue-chip").textContent="CATALOGUE · CONNECTING";
+  try{const base=clean(config().products);const payload=await getJson((base||"")+"/products");const list=Array.isArray(payload.products)?payload.products:[];if(!list.length)throw Error("Empty catalog");fillProducts(list);liveCatalog=true;status("Catalogue API connected",true);$("catalogue-chip").textContent="CATALOGUE · LIVE API";$("source-message").textContent="Product list loaded from the Python service."}
+  catch{fillProducts(DEMO_PRODUCTS);liveCatalog=false;status("Demo mode · API unavailable",false);$("catalogue-chip").textContent="CATALOGUE · DEMO MODE";$("source-message").textContent="Backend connection is unavailable. Showing clearly labelled sample catalogue so the demo remains usable."}
+ }
+ function priceNumber(s){const n=parseFloat(String(s).replace(/[^0-9.]/g,""));return isNaN(n)?Infinity:n}
+ function render(items,isDemo){items.sort((a,b)=>priceNumber(a.value)-priceNumber(b.value));const low=items.length?priceNumber(items[0].value):Infinity;results.innerHTML="";items.forEach((item,i)=>{const card=document.createElement("article");card.className="dealer-card"+(priceNumber(item.value)===low?" lowest":"");card.style.animationDelay=i*55+"ms";const head=document.createElement("div");head.className="dealer-head";const name=document.createElement("span");name.className="dealer-name";name.textContent=item.key||"Dealer";const badge=document.createElement("span");badge.className="dealer-avatar";badge.textContent=(item.key||"D")[0].toUpperCase();head.append(name,badge);const price=document.createElement("div");price.className="dealer-price";price.textContent=item.value;card.append(head,price);if(priceNumber(item.value)===low){const tag=document.createElement("span");tag.className="best-tag";tag.textContent="✦ Lowest sample price";card.append(tag)}else{const caption=document.createElement("span");caption.className="price-caption";caption.textContent=isDemo?"Illustrative sample quote":"Returned price";card.append(caption)}results.append(card)});$("result-count").textContent=(isDemo?"SAMPLE DATA · ":"")+items.length+" DEALERS";$("pricing-service-state").textContent=isDemo?"Demo fallback":"Connected";$("pricing-service-state").className="service-state"+(isDemo?"":" good")}
+ async function compare(){const product=productSelect.value;if(!product)return;compareBtn.disabled=true;compareBtn.innerHTML="Comparing…";try{const base=clean(config().pricing);if(!base)throw Error("No pricing service URL");const data=await getJson(base+"/allprice/"+encodeURIComponent(product));if(!Array.isArray(data.prices)||!data.prices.length)throw Error("No prices");render(data.prices,false)}catch{render((DEMO_PRICES[product]||DEMO_PRICES.Laptop).map(x=>({...x})),true)}finally{compareBtn.disabled=productSelect.disabled;compareBtn.innerHTML='Compare prices <span>↗</span>'}}
+ function toggleSettings(){const panel=$("connections");const visible=panel.classList.contains("hidden");panel.classList.toggle("hidden",!visible);$("settings-toggle").setAttribute("aria-expanded",String(visible));if(visible){$("products-url").value=config().products;$("pricing-url").value=config().pricing;panel.scrollIntoView({behavior:"smooth",block:"nearest"})}}
+ $("settings-toggle").addEventListener("click",toggleSettings);$("close-settings").addEventListener("click",toggleSettings);
+ $("save-settings").addEventListener("click",()=>{const product=clean($("products-url").value),pricing=clean($("pricing-url").value);localStorage.setItem("pricescope-products-url",product);localStorage.setItem("pricescope-pricing-url",pricing);location.reload()});
+ $("reset-settings").addEventListener("click",()=>{localStorage.removeItem("pricescope-products-url");localStorage.removeItem("pricescope-pricing-url");location.reload()});
+ compareBtn.addEventListener("click",compare);loadCatalogue();
 })();
