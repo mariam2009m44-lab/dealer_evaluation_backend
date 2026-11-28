@@ -146,7 +146,9 @@
 
 
  // ---- cards ----
- const logo=st=>`<span class="dlogo" style="background:${st.color};color:${st.fg||"#fff"}">${esc(st.name[0])}</span>`;
+ // Real store logos: local files in ./assets/logos (sources + licences in CREDITS.md).
+ const STORE_LOGO={amazon:"./assets/logos/amazon.svg",noon:"./assets/logos/noon.svg",jumia:"./assets/logos/jumia.png"};
+ const logo=st=>`<span class="dlogo"><img src="${STORE_LOGO[st.id]}" alt="${esc(st.name)}" width="60" height="15" decoding="async"></span>`;
  function card(p){
   const a=document.createElement("a");a.className="card rv";a.href="#/product/"+p.id;const bp=PriceLayer.best(p.id);
   a.innerHTML=`<div class="card-img"><img src="${PHOTO(p)}" alt="${esc(p.brand+" "+p.name)}" loading="lazy" style="object-position:${p.pos||"center"}"></div>

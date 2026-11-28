@@ -16,3 +16,13 @@ Product photos in `frontend/assets/photos` come from Wikimedia Commons under fre
 | [JBL_LIVE_650_BTNC_(Over-Ear_Noise_Cancelling_Headphone)._(51127342181).jpg](https://commons.wikimedia.org/wiki/File:JBL_LIVE_650_BTNC_(Over-Ear_Noise_Cancelling_Headphone)._(51127342181).jpg) | MIKI Yoshihito | CC BY 2.0 |
 | [Lenovo_Ideapad_3_20240401_121836.jpg](https://commons.wikimedia.org/wiki/File:Lenovo_Ideapad_3_20240401_121836.jpg) | Nasenber3 | CC BY-SA 4.0 |
 | [Logitech_G502_Hero.jpg](https://commons.wikimedia.org/wiki/File:Logitech_G502_Hero.jpg) | Panthermail | CC BY-SA 4.0 |
+
+# Store logo credits
+
+Store badges in `frontend/assets/logos` are the stores' real logos from official or freely licensed sources.
+
+| Logo | Source | Licence |
+|---|---|---|
+| [Amazon logo](https://commons.wikimedia.org/wiki/File:Amazon_logo.svg) | Wikimedia Commons | Public domain (text logo) |
+| [Noon logo](https://commons.wikimedia.org/wiki/File:Noon_Website_Logo.svg) | Wikimedia Commons | Public domain (text logo) |
+| Jumia logo | [Jumia official media kit](https://group.jumia.com/press/media-kit) | Jumia press kit, used to identify the store |
