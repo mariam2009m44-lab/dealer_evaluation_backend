@@ -34,10 +34,10 @@
    links:{amazon:"https://www.amazon.eg/-/en/dp/B08HX94GP8",noon:"https://www.noon.com/egypt-en/xps-13/N52365202A/p/",jumia:"https://www.jumia.com.eg/ar/dell-pre-owned-xps13-9310-core-i7-1185g7-ram-16gb-ram-hard-512gb-ssd-intel-iris-r-xe-up-to-8gb-gray-grade-a-windows.-134271868.html"},
    desc:"لابتوب ويندوز فاخر بشاشة بحواف رفيعة وأداء ممتاز للعمل والدراسة.",specs:["شاشة InfinityEdge","معالج Intel Core","تخزين SSD سريع","هيكل ألمنيوم خفيف"],
    credit:C("https://commons.wikimedia.org/wiki/File:DELL_XPS_13_and_15_(37080596413).jpg","Tinh tế Photo","CC0")},
-  {id:"lenovo-ideapad-3",cat:"Laptop",brand:"Lenovo",name:"IdeaPad 3",img:"lenovo-ideapad-3.jpg",
-   links:{amazon:"https://www.amazon.eg/-/en/dp/B0CNDDH39C",noon:"https://www.noon.com/egypt-en/ideapad-3/N70179980V/p/",jumia:"https://www.jumia.com.eg/lenovo-ideapad-3-15itl6-intelr-coretm-i3-1115g4-ram-4gb-1tb-hdd-gpu-integrated-intelr-uhd-15.6-fhd-abyss-blue-dos-51355605.html"},
-   desc:"لابتوب عملي بشاشة 15.6 بوصة وأداء موثوق للشغل والمذاكرة اليومية.",specs:["شاشة 15.6 بوصة FHD","معالج Intel Core","تخزين SSD سريع","تصميم نحيف وخفيف"],
-   credit:C("https://commons.wikimedia.org/wiki/File:Lenovo_Ideapad_3_20240401_121836.jpg","Nasenber3","CC BY-SA 4.0")},
+  {id:"asus-vivobook-15",cat:"Laptop",brand:"ASUS",name:"Vivobook 15",img:"asus-vivobook-15.jpg",
+   links:{amazon:"https://www.amazon.eg/-/en/ASUS-Vivobook-X1504MA-BQL855W-Processor-15-6-inch/dp/B0H95CR26R",noon:"https://www.noon.com/egypt-en/vivobook-15-x1504ma-bql855w-laptop-with-15-6-inch-full-hd-intel-core-5-320-8-gigabyte-512-gigabyte-ssd-intel-graphics-cool-silver/N72918871V/p/",jumia:"https://www.jumia.com.eg/ar/asus-vivobook-15-x1504ma-bql855w-laptop-intel-core-5-320-8gb-ram-512gb-ssd-15.6-inch-fhd-intel-graphics-win11-cool-silver-90nb17i2-m00t40-134961801.html"},
+   desc:"لابتوب 15.6 بوصة بمعالج Intel Core 5 وذاكرة 8 جيجا وتخزين SSD سريع للشغل والمذاكرة.",specs:["شاشة 15.6 بوصة FHD","معالج Intel Core 5 320","ذاكرة 8GB / تخزين 512GB SSD","ويندوز 11"],
+   credit:C("https://commons.wikimedia.org/wiki/File:Asus_Vivobook_15.jpg","LeopardWin","CC0")},
   {id:"mx-master-3s",cat:"Mouse",brand:"Logitech",name:"MX Master 3S",img:"mx-master-3s.jpg",
    links:{amazon:"https://www.amazon.eg/-/en/dp/B0BS9VVQPD",noon:"https://www.noon.com/egypt-en/mx-master-3s/N70019497V/p/",jumia:"https://www.jumia.com.eg/logitech-mx-master-3s-wireless-performance-mouse-with-ultra-fast-scrolling-graphite-134862596.html"},
    desc:"ماوس لاسلكي مريح للمحترفين بعجلة MagSpeed صامتة ودقة 8000 DPI.",specs:["مستشعر 8000 DPI","نقرات صامتة","شحن USB-C","اتصال بـ 3 أجهزة"],
@@ -46,17 +46,18 @@
    links:{amazon:"https://www.amazon.eg/-/en/dp/B09V4LZS9S",noon:"https://www.noon.com/egypt-en/magic-mouse/N11410426A/p/",jumia:"https://www.jumia.com.eg/apple-magic-mouse-multi-touch-surface-black-134172747.html"},
    desc:"ماوس أبل بسطح لمس متعدد الإيماءات وتصميم أنيق.",specs:["سطح Multi-Touch","بطارية قابلة للشحن","Bluetooth","تصميم ألمنيوم"],
    credit:C("https://commons.wikimedia.org/wiki/File:Magic_Mouse.jpg","Yutaka Tsutano","CC BY 2.0")},
-  {id:"razer-deathadder",cat:"Mouse",brand:"Razer",name:"DeathAdder Elite",img:"razer-deathadder.jpg",
-   links:{amazon:"https://www.amazon.eg/-/en/dp/B075H9F4PK",noon:"https://www.noon.com/egypt-en/deathadder-elite-gaming-mouse-black-green/N40855928A/p/"},
-   desc:"ماوس ألعاب سلكي بتصميم مريح للكف ومستشعر عالي الدقة.",specs:["مستشعر 16000 DPI","7 أزرار قابلة للبرمجة","إضاءة RGB","اتصال سلكي"],
-   credit:C("https://commons.wikimedia.org/wiki/File:Razer_DeathAdder_Elite-front_oblique-ar_16to10-fs_PNr%C2%B00465.jpg","D-Kuru","CC BY-SA 3.0 AT")},
+  {id:"logitech-g305",cat:"Mouse",brand:"Logitech",name:"G305 LIGHTSPEED",img:"logitech-g305.jpg",
+   links:{amazon:"https://www.amazon.eg/-/en/Logitech-LIGHTSPEED-Wireless-Lightweight-Programmable/dp/B07CGNDZR3",noon:"https://www.noon.com/egypt-en/logitech-g305-lightspeed-wireless-gaming-mouse-hero-sensor-12-000-dpi-lightweight-6-programmable-buttons-250h-battery-life-on-board-memory-compatible-with-pc-mac-black/N16549206A/p/",jumia:"https://www.jumia.com.eg/logitech-g305-lightspeed-wireless-gaming-mouse-black-38454698.html"},
+   desc:"ماوس ألعاب لاسلكي خفيف بمستشعر HERO وبطارية توصل 250 ساعة.",specs:["مستشعر HERO 12K","لاسلكي LIGHTSPEED","بطارية حتى 250 ساعة","6 أزرار قابلة للبرمجة"],
+   credit:C("https://commons.wikimedia.org/wiki/File:Une_souris_Logitech_G305..jpg","Julien Sinan","CC BY-SA 4.0")},
   {id:"logitech-g502-hero",cat:"Mouse",brand:"Logitech",name:"G502 HERO",img:"logitech-g502-hero.jpg",
    links:{amazon:"https://www.amazon.eg/-/en/dp/B07GBZ4Q68",noon:"https://www.noon.com/egypt-en/g502-hero-high-performance-wired-gaming-mouse-hero-25k-sensor-25-600-dpi-rgb-adjustable-weights-11-programmable-buttons-on-board-memory-pc-and-mac/N21961435A/p/",jumia:"https://www.jumia.com.eg/logitech-g502-hero-high-performance-gaming-mouse-usb-ewr2-910-005471-black-135383404.html"},
    desc:"ماوس ألعاب أسطوري بمستشعر HERO 25K وأزرار قابلة للبرمجة وأوزان قابلة للتعديل.",specs:["مستشعر HERO 25K","11 زر قابل للبرمجة","أوزان قابلة للتعديل","إضاءة RGB"],
    credit:C("https://commons.wikimedia.org/wiki/File:Logitech_G502_Hero.jpg","Panthermail","CC BY-SA 4.0")},
-  {id:"hp-laserjet-1020",cat:"Printer",brand:"HP",name:"LaserJet 1020",img:"hp-laserjet-1020.jpg",
-   desc:"طابعة ليزر أبيض وأسود صغيرة وسريعة للمنزل والمكتب.",specs:["طباعة ليزر أسود وأبيض","حتى 14 صفحة/دقيقة","دقة 600 dpi","اتصال USB"],
-   credit:C("https://commons.wikimedia.org/wiki/File:HP_LaserJet_1020_printer.jpg","Joydeep","CC BY-SA 3.0")}
+  {id:"canon-selphy-cp1500",cat:"Printer",brand:"Canon",name:"SELPHY CP1500",img:"canon-selphy-cp1500.jpg",
+   links:{noon:"https://www.noon.com/egypt-en/selphy-cp1500-compact-portable-photo-printer-photos-collages-and-stickers-wi-fi-direct-printing-smart-devices-computers-cameras-sd-card-and-usb-c-flash-drives-upgraded-cp1300-model-black/N53404803A/p/",jumia:"https://www.jumia.com.eg/selphy-cp1500-photo-printer-mobile-printer-usb-c-wifi-wireless-thermosublimation-300-x-300-dpi-memory-card-slot-selphy-photo-layout-app-colour-stability-100-years-white-canon-mpg3932216.html"},
+   desc:"طابعة صور محمولة بتطبع من الموبايل بالواي فاي صور 10×15 بألوان بتعيش لحد 100 سنة.",specs:["طباعة صور 10×15 سم","واي فاي + USB-C","شاشة 3.5 بوصة","خفيفة ومحمولة"],
+   credit:C("https://commons.wikimedia.org/wiki/File:Canon_SELPHY_CP1300_%26_Canon_SELPHY_CP1500.jpg","Dinkun Chen","CC BY-SA 4.0")}
  ];
  const PHOTO=p=>"./assets/photos/"+p.img;
  const DEMO_PRODUCTS=["Headphones","Laptop","Mouse","Printer"];
@@ -88,26 +89,22 @@
  //  2) the visitor's own entries (saved only in this browser).
  // To switch to an approved API later, replace PriceLayer.load() so it fills PriceLayer.data in the same shape.
  const fmt=n=>new Intl.NumberFormat("en-US").format(n)+" ج.م";
- const PriceLayer={data:{},updated:null,user:{},
-  async load(){
-   try{this.user=JSON.parse(localStorage.getItem("pricescope-user-prices")||"{}")||{}}catch{this.user={}}
-   try{
-    const r=await fetch("./prices.json",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status);
-    const j=await r.json();this.updated=/^\d{4}-\d{2}-\d{2}$/.test(j.updated||"")?j.updated:null;
-    for(const [pid,m] of Object.entries(j.prices||{}))for(const [sid,e] of Object.entries(m||{})){
-     if(e&&Number(e.price)>0&&/^\d{4}-\d{2}-\d{2}$/.test(e.date||"")&&e.source)(this.data[pid]=this.data[pid]||{})[sid]={price:Number(e.price),date:e.date,source:String(e.source),kind:"curated"};
-    }
-   }catch{}
-  },
-  get(pid,sid){const u=this.user[pid]&&this.user[pid][sid];if(u)return{price:u.price,date:u.date,kind:"user"};return(this.data[pid]&&this.data[pid][sid])||null},
-  setUser(pid,sid,price){if(!(price>0)||price>1e8)return false;(this.user[pid]=this.user[pid]||{})[sid]={price:Math.round(price),date:new Date().toISOString().slice(0,10)};this.save();return true},
-  clearUser(pid,sid){if(this.user[pid]){delete this.user[pid][sid];this.save()}},
-  save(){try{localStorage.setItem("pricescope-user-prices",JSON.stringify(this.user))}catch{}},
+const PriceLayer={data:{},updated:null,
+ async load(){
+  try{
+   const r=await fetch("./prices.json",{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status);
+   const j=await r.json();this.updated=/^\d{4}-\d{2}-\d{2}$/.test(j.updated||"")?j.updated:null;
+   for(const [pid,m] of Object.entries(j.prices||{}))for(const [sid,e] of Object.entries(m||{})){
+    if(e&&Number(e.price)>0&&/^\d{4}-\d{2}-\d{2}$/.test(e.date||"")&&e.source)(this.data[pid]=this.data[pid]||{})[sid]={price:Number(e.price),date:e.date,source:String(e.source)};
+   }
+  }catch{}
+ },
+ get(pid,sid){return(this.data[pid]&&this.data[pid][sid])||null},
   all(pid){return STORES.map(st=>({st,e:this.get(pid,st.id)}))},
   best(pid){const l=this.all(pid).filter(x=>x.e);if(!l.length)return null;return l.reduce((a,b)=>b.e.price<a.e.price?b:a)},
   max(pid){const l=this.all(pid).filter(x=>x.e);return l.length?Math.max(...l.map(x=>x.e.price)):0}
  };
- const priceLabel=e=>e.kind==="user"?"السعر اللي أضفته · <bdi>"+e.date+"</bdi>":"سعر إرشادي · آخر تحديث <bdi>"+e.date+"</bdi>";
+ const priceLabel=e=>"سعر إرشادي · آخر تحديث <bdi>"+e.date+"</bdi>";
  const apiPoints=window.API_POINTS||{products:"",pricing:""};
  const base={
   products:(localStorage.getItem("pricescope-products-url")??apiPoints.products??"").trim().replace(/\/+$/,""),
@@ -153,7 +150,7 @@
   const a=document.createElement("a");a.className="card rv";a.href="#/product/"+p.id;const bp=PriceLayer.best(p.id);
   a.innerHTML=`<div class="card-img"><img src="${PHOTO(p)}" alt="${esc(p.brand+" "+p.name)}" loading="lazy" style="object-position:${p.pos||"center"}"></div>
   <div class="card-body"><span class="brand-tag">${esc(p.brand)}</span><h3>${esc(p.name)}</h3>
-  <div class="price-line"><small>${esc(CAT[p.cat].ar)}</small></div>${bp?`<div class="card-best"><small>أرخص سعر</small><b>${fmt(bp.e.price)}</b><em>${esc(bp.st.name)}</em></div>`:""}
+  <div class="price-line"><small>${esc(CAT[p.cat].ar)}</small></div>${bp?`<div class="card-best"><small>أرخص سعر</small><b>${fmt(bp.e.price)}</b>${logo(bp.st)}</div>`:""}
   <span class="stores">متوفر في ${STORES.length} متاجر</span></div>`;
   return a;
  }
@@ -169,7 +166,9 @@
   $("hero-cats").innerHTML=state.cats.filter(c=>CAT[c]).map(c=>`<a href="#/category/${c}">${svg(CAT[c].icon,18)}<span>${CAT[c].ar}</span></a>`).join("");
   countUp($("stat-products"),v.length);countUp($("stat-stores"),STORES.length);countUp($("stat-offers"),v.length*STORES.length);
   fillGrid($("home-grid"),v);
-  $("home-stores").innerHTML=STORES.map(st=>`<div class="hs">${logo(st)}</div>`).join("");
+  const hs=STORES.map(st=>`<div class="hs">${logo(st)}</div>`).join("");
+  const hs2=STORES.map(st=>`<div class="hs" aria-hidden="true">${logo(st)}</div>`).join("");
+  $("home-stores").innerHTML=`<div class="mq">${hs}${hs2}</div>`;
  }
  function renderList(){
   $("cat-chips").innerHTML=`<button class="chip${state.cat?"":" on"}" data-c="">الكل</button>`+state.cats.filter(c=>CAT[c]).map(c=>`<button class="chip${state.cat===c?" on":""}" data-c="${c}">${svg(CAT[c].icon,16)}${CAT[c].ar}</button>`).join("");
@@ -194,13 +193,13 @@
     const diff=best&&!isBest?e.price-best.e.price:0;
     mid=`<div class="o-pricebox"><div class="o-top"><b>${fmt(e.price)}</b>${isBest?'<span class="best-tag">الأرخص</span>':""}${diff?`<span class="diff">+${fmt(diff)}</span>`:""}</div>
      <div class="bar-track"><i class="${isBest?"good":""}" style="--w:${Math.max(18,Math.round(e.price/mx*100))}%"></i></div>
-     <small>${priceLabel(e)}${e.kind==="user"?` · <button class="mini" data-clear="${st.id}">مسح</button>`:""}</small></div>`;
+     <small>${priceLabel(e)}</small></div>`;
    }else{
-    mid=`<form class="price-form" data-sid="${st.id}"><label class="sr" for="pi-${st.id}">السعر في ${st.name}</label><input id="pi-${st.id}" type="number" inputmode="numeric" min="1" step="1" placeholder="ضيف السعر اللي شفته (ج.م)"><button class="btn ghost sm" type="submit">حفظ</button></form><small class="o-hint">لسه مفيش سعر مسجّل لهذا المتجر</small>`;
+    mid=`<small class="o-na">غير متوفر حالياً</small>`;
    }
-   return `<div class="offer rv${isBest?" best":""}"><div class="o-store">${logo(st)}<div><small>${st.sub} · متجر معروف</small></div></div>
+   return `<div class="offer rv${isBest?" best":""}"><div class="o-store">${logo(st)}</div>
    <div class="o-mid">${mid}</div>
-   <a class="btn ${isBest||(!best&&i===0)?"primary":"ghost"} sm shine" href="${esc(storeLink(st,p))}" ${AFFL}>افتح في ${st.name}</a></div>`}).join("");
+   <a class="btn ${isBest||(!best&&i===0)?"primary":"ghost"} sm shine btn-store" href="${esc(storeLink(st,p))}" ${AFFL}>افتح في ${logo(st)}</a></div>`}).join("");
   const bs=el.querySelectorAll(".bar-track i");requestAnimationFrame(()=>bs.forEach(b=>b.classList.add("grow")));
   reveal(el);
  }
@@ -210,20 +209,17 @@
   if(best){
    const save=mx-best.e.price;
    $("best-small").textContent="أرخص سعر مسجّل";
-   $("best-main").innerHTML=`${fmt(best.e.price)} <span class="at">في ${esc(best.st.name)}</span>${all.length>1&&save>0?`<span class="save">توفّر ${fmt(save)}</span>`:""}`;
-   $("best-visit").href=storeLink(best.st,p);$("best-visit").textContent="اطلب من "+best.st.name;
+   $("best-main").innerHTML=`${fmt(best.e.price)} <span class="at">في ${logo(best.st)}</span>${all.length>1&&save>0?`<span class="save">توفّر ${fmt(save)}</span>`:""}`;
+   $("best-visit").href=storeLink(best.st,p);$("best-visit").innerHTML="اطلب من "+logo(best.st);
   }else{
    $("best-small").textContent="اشتري من";
    $("best-main").textContent="متاجر مصر المعروفة";
-   const st=STORES[0];$("best-visit").href=storeLink(st,p);$("best-visit").textContent="اطلب من "+st.name;
+   const st=STORES[0];$("best-visit").href=storeLink(st,p);$("best-visit").innerHTML="اطلب من "+logo(st);
   }
-  $("price-meta").textContent=PriceLayer.updated?"آخر تحديث لقاعدة الأسعار: "+PriceLayer.updated+" · الأسعار إرشادية وبتتغير":"الأسعار إرشادية وبتتغير. ضيف السعر اللي شايفه في المتجر وهنطلعلك الأرخص.";
+  $("price-meta").textContent=PriceLayer.updated?"آخر تحديث لقاعدة الأسعار: "+PriceLayer.updated+" · الأسعار إرشادية وبتتغير":"الأسعار إرشادية وبتتغير.";
  }
  let curPid=null;
  function refreshProduct(){const p=PRODUCTS.find(x=>x.id===curPid);if(!p)return;storeRows($("offer-rows"),p);bestBox(p)}
- $("offer-rows").addEventListener("submit",e=>{const f=e.target.closest(".price-form");if(!f)return;e.preventDefault();
-  const v=parseFloat(f.querySelector("input").value);if(!PriceLayer.setUser(curPid,f.dataset.sid,v)){f.querySelector("input").classList.add("bad");return}refreshProduct();toast("اتسجّل السعر وحدّثنا المقارنة")});
- $("offer-rows").addEventListener("click",e=>{const b=e.target.closest("[data-clear]");if(!b)return;PriceLayer.clearUser(curPid,b.dataset.clear);refreshProduct()});
  async function showProduct(id){
   const p=PRODUCTS.find(x=>x.id===id);if(!p){location.hash="#/products";return}
   document.title=p.brand+" "+p.name+" | PriceScope";$("add-cart").dataset.id=p.id;$("order-now").dataset.id=p.id;
@@ -246,10 +242,10 @@
   fillSel($("compare-a"),A.id);fillSel($("compare-b"),B.id);
   const n=Math.max(A.specs.length,B.specs.length);let rows="";
   for(let i=0;i<n;i++)rows+=`<tr><th>${i?"":"المواصفات"}</th><td>${esc(A.specs[i]||"")}</td><td>${esc(B.specs[i]||"")}</td></tr>`;
-  const bp=p=>{const b=PriceLayer.best(p.id);return b?`<div class="cmp-best"><b>${fmt(b.e.price)}</b><small>${esc(b.st.name)}</small></div>`:'<small class="muted">لسه مفيش سعر مسجّل</small>'};
+  const bp=p=>{const b=PriceLayer.best(p.id);return b?`<div class="cmp-best"><b>${fmt(b.e.price)}</b>${logo(b.st)}</div>`:'<small class="muted">غير متوفر حالياً</small>'};
   const ba=PriceLayer.best(A.id),bb=PriceLayer.best(B.id);
   const win=ba&&bb?(ba.e.price<bb.e.price?"A":ba.e.price>bb.e.price?"B":""):"";
-  const buy=p=>STORES.map(st=>`<a class="btn ghost sm" href="${esc(storeLink(st,p))}" ${AFFL}>${st.name}</a>`).join(" ");
+  const buy=p=>STORES.map(st=>`<a class="btn ghost sm btn-store" href="${esc(storeLink(st,p))}" ${AFFL}>${logo(st)}</a>`).join(" ");
   $("compare-wrap").innerHTML=`<table class="table cmp"><thead><tr><th></th>${col(A)}${col(B)}</tr></thead><tbody><tr class="price-row"><th>أرخص سعر</th><td class="${win==="A"?"win":""}">${bp(A)}${win==="A"?'<span class="best-tag">الأوفر</span>':""}</td><td class="${win==="B"?"win":""}">${bp(B)}${win==="B"?'<span class="best-tag">الأوفر</span>':""}</td></tr><tr><th>الفئة</th><td>${CAT[A.cat].ar}</td><td>${CAT[B.cat].ar}</td></tr>${rows}<tr><th>اطلب من</th><td><div class="buy">${buy(A)}</div></td><td><div class="buy">${buy(B)}</div></td></tr></tbody></table>`;
  }
  $("compare-a").onchange=()=>{location.hash="#/compare/"+$("compare-a").value+"/"+$("compare-b").value};
@@ -309,7 +305,7 @@
   }else{
    const groups={};Cart.items.forEach(it=>{(groups[Cart.choice[it.id]]=groups[Cart.choice[it.id]]||[]).push(it)});
    body.innerHTML=Object.entries(groups).map(([sid,l])=>{const st=STORES.find(x=>x.id===sid);
-    return `<div class="grp"><div class="grp-h">${logo(st)}</div>${l.map(it=>{const p=prod(it.id);return `<div class="gi"><span>${esc(p.brand+" "+p.name)} <small>× ${it.qty}</small></span><a class="btn primary sm shine" href="${esc(storeLink(st,p))}" ${AFFL}>كمّل في ${st.name}</a></div>`}).join("")}</div>`}).join("")+
+    return `<div class="grp"><div class="grp-h">${logo(st)}</div>${l.map(it=>{const p=prod(it.id);return `<div class="gi"><span>${esc(p.brand+" "+p.name)} <small>× ${it.qty}</small></span><a class="btn primary sm shine btn-store" href="${esc(storeLink(st,p))}" ${AFFL}>كمّل في ${logo(st)}</a></div>`}).join("")}</div>`}).join("")+
     '<div class="note safe"><b>PriceScope مش بياخد فلوس ولا بيانات بطاقة.</b> الضغط على الزر بيفتح صفحة المنتج في المتجر وتكملي الشراء والدفع هناك. بعض الروابط روابط شراكة وقد نحصل على عمولة دون أي تكلفة إضافية عليك.</div>';
    foot.innerHTML='<button class="btn ghost" data-go="2">رجوع</button><button class="btn ghost" id="clear-cart">تفريغ السلة</button>';
   }

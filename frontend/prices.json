@@ -34,6 +34,20 @@
       "amazon": { "price": 3999, "date": "2026-11-28", "source": "https://www.amazon.eg/-/en/dp/B07GBZ4Q68" },
       "noon": { "price": 1799, "date": "2026-11-28", "source": "https://www.noon.com/egypt-en/g502-hero-high-performance-wired-gaming-mouse-hero-25k-sensor-25-600-dpi-rgb-adjustable-weights-11-programmable-buttons-on-board-memory-pc-and-mac/N21961435A/p/" },
       "jumia": { "price": 2399, "date": "2026-11-28", "source": "https://www.jumia.com.eg/logitech-g502-hero-high-performance-gaming-mouse-usb-ewr2-910-005471-black-135383404.html" }
+    },
+    "asus-vivobook-15": {
+      "amazon": { "price": 30799, "date": "2026-11-28", "source": "https://www.amazon.eg/-/en/ASUS-Vivobook-X1504MA-BQL855W-Processor-15-6-inch/dp/B0H95CR26R" },
+      "noon": { "price": 34999, "date": "2026-11-28", "source": "https://www.noon.com/egypt-en/vivobook-15-x1504ma-bql855w-laptop-with-15-6-inch-full-hd-intel-core-5-320-8-gigabyte-512-gigabyte-ssd-intel-graphics-cool-silver/N72918871V/p/" },
+      "jumia": { "price": 33999, "date": "2026-11-28", "source": "https://www.jumia.com.eg/ar/asus-vivobook-15-x1504ma-bql855w-laptop-intel-core-5-320-8gb-ram-512gb-ssd-15.6-inch-fhd-intel-graphics-win11-cool-silver-90nb17i2-m00t40-134961801.html" }
+    },
+    "logitech-g305": {
+      "amazon": { "price": 1999, "date": "2026-11-28", "source": "https://www.amazon.eg/-/en/Logitech-LIGHTSPEED-Wireless-Lightweight-Programmable/dp/B07CGNDZR3" },
+      "noon": { "price": 1727, "date": "2026-11-28", "source": "https://www.noon.com/egypt-en/logitech-g305-lightspeed-wireless-gaming-mouse-hero-sensor-12-000-dpi-lightweight-6-programmable-buttons-250h-battery-life-on-board-memory-compatible-with-pc-mac-black/N16549206A/p/" },
+      "jumia": { "price": 2309, "date": "2026-11-28", "source": "https://www.jumia.com.eg/logitech-g305-lightspeed-wireless-gaming-mouse-black-38454698.html" }
+    },
+    "canon-selphy-cp1500": {
+      "noon": { "price": 7399, "date": "2026-11-28", "source": "https://www.noon.com/egypt-en/selphy-cp1500-compact-portable-photo-printer-photos-collages-and-stickers-wi-fi-direct-printing-smart-devices-computers-cameras-sd-card-and-usb-c-flash-drives-upgraded-cp1300-model-black/N53404803A/p/" },
+      "jumia": { "price": 9299, "date": "2026-11-28", "source": "https://www.jumia.com.eg/selphy-cp1500-photo-printer-mobile-printer-usb-c-wifi-wireless-thermosublimation-300-x-300-dpi-memory-card-slot-selphy-photo-layout-app-colour-stability-100-years-white-canon-mpg3932216.html" }
     }
   }
 }
