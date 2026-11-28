@@ -163,7 +163,7 @@ const PriceLayer={data:{},updated:null,
  function renderHome(){
   const v=visible();
   $("hero-cats").innerHTML=state.cats.filter(c=>CAT[c]).map(c=>`<a href="#/category/${c}">${svg(CAT[c].icon,18)}<span>${CAT[c].ar}</span></a>`).join("");
-  countUp($("stat-products"),v.length);countUp($("stat-stores"),STORES.length);countUp($("stat-offers"),v.length*STORES.length);
+  countUp($("stat-products"),v.length);countUp($("stat-stores"),STORES.length);countUp($("stat-offers"),v.reduce((n,p)=>n+PriceLayer.all(p.id).filter(x=>x.e).length,0));
   fillGrid($("home-grid"),v);
   const deals=v.map(p=>{const l=PriceLayer.all(p.id).filter(x=>x.e);return l.length>1?{p,save:Math.max(...l.map(x=>x.e.price))-Math.min(...l.map(x=>x.e.price))}:null}).filter(Boolean).sort((a,b)=>b.save-a.save).slice(0,4);
   $("deals-sec").classList.toggle("hidden",!deals.length);fillGrid($("deals-grid"),deals.map(x=>x.p));
