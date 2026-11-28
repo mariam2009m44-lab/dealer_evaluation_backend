@@ -28,3 +28,8 @@ Store badges in `frontend/assets/logos` are the stores' real logos from official
 | [Amazon logo](https://commons.wikimedia.org/wiki/File:Amazon_logo.svg) | Wikimedia Commons | Public domain (text logo) |
 | [Noon logo](https://commons.wikimedia.org/wiki/File:Noon_Website_Logo.svg) | Wikimedia Commons | Public domain (text logo) |
 | Jumia logo | [Jumia official media kit](https://group.jumia.com/press/media-kit) | Jumia press kit, used to identify the store |
+
+## Gaming catalog photos
+
+| [File:Playstation 5 modèle slim (édition standard avec lecteur de disque amovible.png](https://commons.wikimedia.org/wiki/File:Playstation_5_mod%C3%A8le_slim_(%C3%A9dition_standard_avec_lecteur_de_disque_amovible.png) | Back to our history | CC0 |
+| [File:Nintendo Switch – OLED-Modell mit gedockter Konsole 20230506 HOF01624 RAW-Export.png](https://commons.wikimedia.org/wiki/File:Nintendo_Switch_%E2%80%93_OLED-Modell_mit_gedockter_Konsole_20230506_HOF01624_RAW-Export.png) | PantheraLeo1359531 | CC BY 4.0 |

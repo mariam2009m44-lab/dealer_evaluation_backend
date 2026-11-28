@@ -5,12 +5,15 @@
   Headphones:{ar:"سماعات",icon:'<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/>'},
   Laptop:{ar:"لابتوب",icon:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>'},
   Mouse:{ar:"ماوس",icon:'<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/>'},
+  Gaming:{ar:"ألعاب",icon:'<path d="M6 8h12l3 10-4 2-3-4h-4l-3 4-4-2z"/><path d="M7 10v4m-2-2h4m7-1h.1m2 2h.1"/>'},
   Phone:{ar:"موبايلات",icon:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'},
   Printer:{ar:"طابعات",icon:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="7" y="14" width="10" height="7"/>'}
  };
  const svg=(p,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
  // Real products. Photos: Wikimedia Commons (free licenses). No prices are stored: each store link opens that store's live results.
  const PRODUCTS=[
+{"id": "ps5-slim", "fit":"contain", "cat": "Gaming", "brand": "Sony", "name": "PlayStation 5 Slim Disc 1TB", "img": "ps5-slim.jpg", "desc": "بلايستيشن 5 النسخة الرفيعة، مع قارئ أقراص وتخزين 1TB وذراع DualSense واحد.", "specs": ["قارئ أقراص Ultra HD Blu-ray", "تخزين SSD سعة 1TB", "ذراع DualSense واحد", "دعم ألعاب PS5 وPS4"], "links": {"noon": "https://www.noon.com/egypt-en/playstation-5-slim-console-international-version-disc-version-with-controller-new-model-2023/N70022609V/p/", "jumia": "https://www.jumia.com.eg/ar/sony-playstation-5-slim-console-disc-1-tb-storage-capacity-white-1-year-warranty-135064899.html"}, "credit": {"url": "https://commons.wikimedia.org/wiki/File:Playstation_5_mod%C3%A8le_slim_(%C3%A9dition_standard_avec_lecteur_de_disque_amovible.png", "author": "Back to our history", "license": "CC0"}},
+{"id": "switch-oled", "fit":"contain", "cat": "Gaming", "brand": "Nintendo", "name": "Switch OLED 64GB", "img": "switch-oled.jpg", "desc": "نينتندو سويتش بشاشة OLED مقاس 7 بوصة، مع ذراعَي Joy-Con أحمر وأزرق. الصورة توضح طراز OLED بلون مختلف.", "specs": ["شاشة OLED مقاس 7 بوصة", "تخزين 64GB", "ذراعا Joy-Con أحمر وأزرق", "قاعدة توصيل بمنفذ LAN"], "links": {"noon": "https://www.noon.com/egypt-en/switch-oled-2021-model-joy-con/N51213202A/p/", "jumia": "https://www.jumia.com.eg/switch-oled-model-w-neon-red-neon-blue-joy-con-nintendo-mpg859870.html"}, "credit": {"url": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_%E2%80%93_OLED-Modell_mit_gedockter_Konsole_20230506_HOF01624_RAW-Export.png", "author": "PantheraLeo1359531", "license": "CC BY 4.0"}},
   {id:"samsung-a56",cat:"Phone",brand:"Samsung",name:"Galaxy A56 5G",img:"samsung-a56.jpg",
    links:{amazon:"https://www.amazon.eg/dp/B0DZHP3Q8M",noon:"https://www.noon.com/egypt-en/galaxy-a56-5g-dual-sim-awesome-light-gray-8gb-ram-256gb-middle-east-version/N70158928V/p/",jumia:"https://www.jumia.com.eg/samsung-galaxy-a56-5g-256gb8gb-awesome-graphite-133911555.html"},
    desc:"موبايل سامسونج بشاشة 120Hz وبطارية تدوم طويلاً و6 تحديثات مضمونة لنظام التشغيل.",specs:["شاشة 6.7 بوصة Super AMOLED 120Hz","تخزين 256GB ورام 8GB","بطارية 5000mAh بشحن 45W","5G ثنائي الشريحة"],
@@ -69,7 +72,7 @@
    credit:C("https://commons.wikimedia.org/wiki/File:Canon_SELPHY_CP1300_%26_Canon_SELPHY_CP1500.jpg","Dinkun Chen","CC BY-SA 4.0")}
  ];
  const PHOTO=p=>"./assets/photos/"+p.img;
- const CATS=["Phone","Headphones","Laptop","Mouse","Printer"];
+ const CATS=["Gaming","Phone","Headphones","Laptop","Mouse","Printer"];
  // Real stores. Each product carries verified direct product-page links where they exist (p.links); otherwise the link opens the store's own search for the product. Affiliate settings come from window.AFFILIATE (index.html).
  const AFF=window.AFFILIATE||{};
  const STORES=[
@@ -149,7 +152,7 @@ const PriceLayer={data:{},updated:null,
   if(on||Cmp.has(b.dataset.cmp)===false)toast(on?"اتضافت للمقارنة":"اتشالت من المقارنة")});
  function card(p){
   const a=document.createElement("a");a.className="card rv";a.href="#/product/"+p.id;const bp=PriceLayer.best(p.id);
-  a.innerHTML=`<div class="card-img"><img src="${PHOTO(p)}" alt="${esc(p.brand+" "+p.name)}" loading="lazy" style="object-position:${p.pos||"center"}"><button class="fav${Fav.has(p.id)?" on":""}" data-fav="${p.id}" aria-label="إضافة للمفضلة">${HEART}</button><button class="cmp-btn${Cmp.has(p.id)?" on":""}" data-cmp="${p.id}" aria-label="إضافة للمقارنة">${CMPICON}</button></div>
+  a.innerHTML=`<div class="card-img"><img src="${PHOTO(p)}" alt="${esc(p.brand+" "+p.name)}" loading="lazy" style="object-fit:${p.fit||"cover"};object-position:${p.pos||"center"}"><button class="fav${Fav.has(p.id)?" on":""}" data-fav="${p.id}" aria-label="إضافة للمفضلة">${HEART}</button><button class="cmp-btn${Cmp.has(p.id)?" on":""}" data-cmp="${p.id}" aria-label="إضافة للمقارنة">${CMPICON}</button></div>
   <div class="card-body"><span class="brand-tag">${esc(p.brand)}</span><h3>${esc(p.name)}</h3>
   <div class="price-line"><small>${esc(CAT[p.cat].ar)}</small></div>${bp?`<div class="card-best"><small>أرخص سعر</small><b>${fmt(bp.e.price)}</b>${logo(bp.st)}</div>`:""}
   <span class="stores">${PriceLayer.all(p.id).filter(x=>x.e).length} أسعار مسجّلة</span></div>`;
@@ -263,7 +266,7 @@ const PriceLayer={data:{},updated:null,
   const fb=$("fav-pdp");fb.dataset.fav=p.id;fb.classList.toggle("on",Fav.has(p.id));fb.innerHTML=(Fav.has(p.id)?"في المفضلة ":"إضافة للمفضلة ")+HEART;
   try{let r=JSON.parse(localStorage.getItem("pricescope-recent")||"[]").filter(x=>x!==p.id&&PRODUCTS.some(q=>q.id===x));r.unshift(p.id);localStorage.setItem("pricescope-recent",JSON.stringify(r.slice(0,8)))}catch{}
   $("crumb-cat").textContent=CAT[p.cat].ar;$("crumb-cat").href="#/category/"+p.cat;$("crumb-name").textContent=p.brand+" "+p.name;
-  $("product-img").src=PHOTO(p);$("product-img").alt=p.brand+" "+p.name;
+  $("product-img").style.objectFit=p.fit||"cover";$("product-img").src=PHOTO(p);$("product-img").alt=p.brand+" "+p.name;
   $("product-credit").innerHTML=`صورة: <a href="${p.credit.url}" target="_blank" rel="noopener">${esc(p.credit.author)}</a> · ${esc(p.credit.license)}`;
   $("product-brand").textContent=p.brand;$("product-title").textContent=p.name;
   $("product-desc").textContent=p.desc;

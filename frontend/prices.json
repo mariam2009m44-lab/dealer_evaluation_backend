@@ -165,6 +165,30 @@
         "date": "2026-11-28",
         "source": "https://www.jumia.com.eg/apple-iphone-15-128-gb-black-135044171.html"
       }
+    },
+    "ps5-slim": {
+      "noon": {
+        "price": 49017.85,
+        "date": "2026-11-28",
+        "source": "https://www.noon.com/egypt-en/playstation-5-slim-console-international-version-disc-version-with-controller-new-model-2023/N70022609V/p/"
+      },
+      "jumia": {
+        "price": 50000,
+        "date": "2026-11-28",
+        "source": "https://www.jumia.com.eg/ar/sony-playstation-5-slim-console-disc-1-tb-storage-capacity-white-1-year-warranty-135064899.html"
+      }
+    },
+    "switch-oled": {
+      "noon": {
+        "price": 19932.75,
+        "date": "2026-11-28",
+        "source": "https://www.noon.com/egypt-en/switch-oled-2021-model-joy-con/N51213202A/p/"
+      },
+      "jumia": {
+        "price": 23390,
+        "date": "2026-11-28",
+        "source": "https://www.jumia.com.eg/switch-oled-model-w-neon-red-neon-blue-joy-con-nintendo-mpg859870.html"
+      }
     }
   }
 }
