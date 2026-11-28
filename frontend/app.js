@@ -169,7 +169,7 @@
   $("hero-cats").innerHTML=state.cats.filter(c=>CAT[c]).map(c=>`<a href="#/category/${c}">${svg(CAT[c].icon,18)}<span>${CAT[c].ar}</span></a>`).join("");
   countUp($("stat-products"),v.length);countUp($("stat-stores"),STORES.length);countUp($("stat-offers"),v.length*STORES.length);
   fillGrid($("home-grid"),v);
-  $("home-stores").innerHTML=STORES.map(st=>`<div class="hs">${logo(st)}<b>${st.name}</b><small>${st.sub}</small></div>`).join("");
+  $("home-stores").innerHTML=STORES.map(st=>`<div class="hs">${logo(st)}</div>`).join("");
  }
  function renderList(){
   $("cat-chips").innerHTML=`<button class="chip${state.cat?"":" on"}" data-c="">الكل</button>`+state.cats.filter(c=>CAT[c]).map(c=>`<button class="chip${state.cat===c?" on":""}" data-c="${c}">${svg(CAT[c].icon,16)}${CAT[c].ar}</button>`).join("");
@@ -198,7 +198,7 @@
    }else{
     mid=`<form class="price-form" data-sid="${st.id}"><label class="sr" for="pi-${st.id}">السعر في ${st.name}</label><input id="pi-${st.id}" type="number" inputmode="numeric" min="1" step="1" placeholder="ضيف السعر اللي شفته (ج.م)"><button class="btn ghost sm" type="submit">حفظ</button></form><small class="o-hint">لسه مفيش سعر مسجّل لهذا المتجر</small>`;
    }
-   return `<div class="offer rv${isBest?" best":""}"><div class="o-store">${logo(st)}<div><b>${st.name}</b><small>${st.sub} · متجر معروف</small></div></div>
+   return `<div class="offer rv${isBest?" best":""}"><div class="o-store">${logo(st)}<div><small>${st.sub} · متجر معروف</small></div></div>
    <div class="o-mid">${mid}</div>
    <a class="btn ${isBest||(!best&&i===0)?"primary":"ghost"} sm shine" href="${esc(storeLink(st,p))}" ${AFFL}>افتح في ${st.name}</a></div>`}).join("");
   const bs=el.querySelectorAll(".bar-track i");requestAnimationFrame(()=>bs.forEach(b=>b.classList.add("grow")));
@@ -302,14 +302,14 @@
    let tot=0,known=0;
    body.innerHTML='<p class="small">اختار المتجر لكل منتج. الأرخص مسجّل عليه علامة.</p>'+Cart.items.map(it=>{const p=prod(it.id),b=PriceLayer.best(p.id);
     const opts=STORES.map(st=>{const e=PriceLayer.get(p.id,st.id),on=Cart.choice[p.id]===st.id;if(on&&e){tot+=e.price*it.qty;known++}
-     return `<button class="opt${on?" on":""}" data-pick="${p.id}|${st.id}">${logo(st)}<span><b>${st.name}</b><small>${e?fmt(e.price):"السعر في المتجر"}</small></span>${b&&b.st.id===st.id?'<em class="best-tag">الأرخص</em>':""}</button>`}).join("");
+     return `<button class="opt${on?" on":""}" data-pick="${p.id}|${st.id}">${logo(st)}<span><small>${e?fmt(e.price):"السعر في المتجر"}</small></span>${b&&b.st.id===st.id?'<em class="best-tag">الأرخص</em>':""}</button>`}).join("");
     return `<div class="pick"><div class="pick-h"><img src="${PHOTO(p)}" alt=""><b>${esc(p.brand+" "+p.name)}</b><small>× ${it.qty}</small></div><div class="opts">${opts}</div></div>`}).join("")+
     (known?`<div class="total"><span>إجمالي تقريبي (للأسعار المسجّلة فقط)</span><b>${fmt(tot)}</b></div>`:"")+'<div class="note">السعر النهائي والتوصيل والخصومات بتظهر في المتجر وقت الدفع.</div>';
    foot.innerHTML='<button class="btn ghost" data-go="1">رجوع</button><button class="btn primary" data-go="3">التالي: تأكيد</button>';
   }else{
    const groups={};Cart.items.forEach(it=>{(groups[Cart.choice[it.id]]=groups[Cart.choice[it.id]]||[]).push(it)});
    body.innerHTML=Object.entries(groups).map(([sid,l])=>{const st=STORES.find(x=>x.id===sid);
-    return `<div class="grp"><div class="grp-h">${logo(st)}<b>${st.name}</b></div>${l.map(it=>{const p=prod(it.id);return `<div class="gi"><span>${esc(p.brand+" "+p.name)} <small>× ${it.qty}</small></span><a class="btn primary sm shine" href="${esc(storeLink(st,p))}" ${AFFL}>كمّل في ${st.name}</a></div>`}).join("")}</div>`}).join("")+
+    return `<div class="grp"><div class="grp-h">${logo(st)}</div>${l.map(it=>{const p=prod(it.id);return `<div class="gi"><span>${esc(p.brand+" "+p.name)} <small>× ${it.qty}</small></span><a class="btn primary sm shine" href="${esc(storeLink(st,p))}" ${AFFL}>كمّل في ${st.name}</a></div>`}).join("")}</div>`}).join("")+
     '<div class="note safe"><b>PriceScope مش بياخد فلوس ولا بيانات بطاقة.</b> الضغط على الزر بيفتح صفحة المنتج في المتجر وتكملي الشراء والدفع هناك. بعض الروابط روابط شراكة وقد نحصل على عمولة دون أي تكلفة إضافية عليك.</div>';
    foot.innerHTML='<button class="btn ghost" data-go="2">رجوع</button><button class="btn ghost" id="clear-cart">تفريغ السلة</button>';
   }

@@ -1,6 +1,39 @@
 {
-  "_readme": "Prices PriceScope may show. Add an entry only for a price you verified yourself or got from an approved API/feed. Each entry needs price (EGP), date (YYYY-MM-DD) and source. Do not paste prices copied from Amazon pages (Amazon only allows prices through its own API).",
+  "_readme": "Prices PriceScope may show. Add an entry only for a price you verified yourself or got from an approved API/feed. Each entry needs price (EGP), date (YYYY-MM-DD) and source. Amazon entries below were hand-verified on the product page on 2026-11-28 with the owner's explicit go-ahead, pending Amazon Associates/API approval.",
   "currency": "EGP",
-  "updated": null,
-  "prices": {}
+  "updated": "2026-11-28",
+  "prices": {
+    "airpods-max": {
+      "amazon": { "price": 30300, "date": "2026-11-28", "source": "https://www.amazon.eg/-/en/dp/B0DGHBMRBD" },
+      "noon": { "price": 30782.55, "date": "2026-11-28", "source": "https://www.noon.com/egypt-en/airpods-max-usb-c-orange/N70108369V/p/" }
+    },
+    "bose-qc35": {
+      "noon": { "price": 18999, "date": "2026-11-28", "source": "https://www.noon.com/egypt-en/quietcomfort-35-series-ii-wireless-headphones-black/N12900365A/p/" }
+    },
+    "airpods-pro-2": {
+      "noon": { "price": 12299, "date": "2026-11-28", "source": "https://www.noon.com/egypt-en/airpods-pro-2/N53437240A/p/" }
+    },
+    "jbl-live-650btnc": {
+      "noon": { "price": 8888, "date": "2026-11-28", "source": "https://www.noon.com/egypt-en/live-650btnc-wireless-over-ear-headphones-blue/N31275732A/p/" }
+    },
+    "macbook-air-m1": {
+      "amazon": { "price": 45000, "date": "2026-11-28", "source": "https://www.amazon.eg/-/en/Apple-Macbook-13-Inch-8-core-7-core/dp/B08N5VXMK6" }
+    },
+    "dell-xps": {
+      "jumia": { "price": 30000, "date": "2026-11-28", "source": "https://www.jumia.com.eg/ar/dell-pre-owned-xps13-9310-core-i7-1185g7-ram-16gb-ram-hard-512gb-ssd-intel-iris-r-xe-up-to-8gb-gray-grade-a-windows.-134271868.html" }
+    },
+    "mx-master-3s": {
+      "amazon": { "price": 8699, "date": "2026-11-28", "source": "https://www.amazon.eg/-/en/dp/B0BS9VVQPD" },
+      "jumia": { "price": 6237, "date": "2026-11-28", "source": "https://www.jumia.com.eg/logitech-mx-master-3s-wireless-performance-mouse-with-ultra-fast-scrolling-graphite-134862596.html" }
+    },
+    "magic-mouse": {
+      "noon": { "price": 4400, "date": "2026-11-28", "source": "https://www.noon.com/egypt-en/magic-mouse/N11410426A/p/" },
+      "jumia": { "price": 7360, "date": "2026-11-28", "source": "https://www.jumia.com.eg/apple-magic-mouse-multi-touch-surface-black-134172747.html" }
+    },
+    "logitech-g502-hero": {
+      "amazon": { "price": 3999, "date": "2026-11-28", "source": "https://www.amazon.eg/-/en/dp/B07GBZ4Q68" },
+      "noon": { "price": 1799, "date": "2026-11-28", "source": "https://www.noon.com/egypt-en/g502-hero-high-performance-wired-gaming-mouse-hero-25k-sensor-25-600-dpi-rgb-adjustable-weights-11-programmable-buttons-on-board-memory-pc-and-mac/N21961435A/p/" },
+      "jumia": { "price": 2399, "date": "2026-11-28", "source": "https://www.jumia.com.eg/logitech-g502-hero-high-performance-gaming-mouse-usb-ewr2-910-005471-black-135383404.html" }
+    }
+  }
 }
