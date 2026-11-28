@@ -1,0 +1,6 @@
+{
+  "_readme": "Prices PriceScope may show. Add an entry only for a price you verified yourself or got from an approved API/feed. Each entry needs price (EGP), date (YYYY-MM-DD) and source. Do not paste prices copied from Amazon pages (Amazon only allows prices through its own API).",
+  "currency": "EGP",
+  "updated": null,
+  "prices": {}
+}

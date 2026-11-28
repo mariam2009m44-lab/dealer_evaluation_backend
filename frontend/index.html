@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=8">
+<link rel="stylesheet" href="./styles.css?v=9">
 </head>
 <body>
 <header class="topbar">
@@ -25,6 +25,7 @@
       <a href="#/compare" data-nav="compare">المقارنة</a>
       <a href="#/about" data-nav="about">عن المشروع</a>
     </nav>
+    <button class="cart-btn" id="cart-btn" type="button" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg><span id="cart-count" class="hidden">0</span></button>
     <span class="status-pill"><span id="status-dot"></span><span id="status-label">جاري الفحص</span></span>
   </div>
 </header>
@@ -33,11 +34,12 @@
 <!-- HOME -->
 <section id="view-home" class="view">
   <div class="hero">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
     <div class="wrap hero-in">
       <div class="hero-copy">
         <span class="eyebrow">قارن واشتري من أشهر المتاجر</span>
         <h1>قارن المنتجات<br>واشتري من المتجر اللي تثق فيه</h1>
-        <p>اختار المنتج، قارن مواصفاته، وافتح صفحته مباشرة وشوف السعر الحالي في <bdi>Amazon.eg</bdi> أو <bdi>Noon</bdi> أو <bdi>Jumia</bdi>.</p>
+        <p>قارن أسعار المنتجات بين المتاجر، شوف أرخص عرض، وكمّل طلبك من صفحة المنتج في المتجر بضغطة واحدة.</p>
         <div class="hero-cats" id="hero-cats"></div>
       </div>
       <div class="hero-stats">
@@ -51,10 +53,10 @@
     <div class="section-head"><h2>المنتجات</h2><a class="link" href="#/products">عرض كل المنتجات ←</a></div>
     <div class="grid" id="home-grid"></div>
     <div class="home-stores" id="home-stores"></div>
-    <div class="steps">
+    <div class="steps rvwrap">
       <div><span>1</span><h3>اختار المنتج</h3><p>ابحث أو تصفح الفئات.</p></div>
       <div><span>2</span><h3>قارن المواصفات</h3><p>حط منتجين جنب بعض وشوف الفرق.</p></div>
-      <div><span>3</span><h3>اشتري من متجر معروف</h3><p>السعر الحالي بيظهر في المتجر نفسه.</p></div>
+      <div><span>3</span><h3>اطلب من الأرخص</h3><p>PriceScope يطلعلك الأرخص وتكمّل الطلب في المتجر.</p></div>
     </div>
   </div>
 </section>
@@ -90,14 +92,16 @@
         <h1 id="product-title"></h1>
         <div class="rate" id="product-rate"></div>
         <p class="pdp-desc" id="product-desc"></p>
-        <div class="best-box"><div><small>اشتري من</small><b>متاجر مصر المعروفة</b></div><a class="btn primary" id="best-visit" href="#" target="_blank" rel="sponsored nofollow noopener">اذهب للمتجر</a></div>
+        <div class="best-box"><div><small id="best-small">اشتري من</small><b id="best-main">متاجر مصر المعروفة</b></div><a class="btn primary shine" id="best-visit" href="#" target="_blank" rel="sponsored nofollow noopener">اذهب للمتجر</a></div>
+        <div class="cta-row"><button class="btn primary" id="order-now" type="button">اطلب الآن</button><button class="btn ghost" id="add-cart" type="button">أضف للسلة</button></div>
         <ul class="specs" id="product-specs"></ul>
       </div>
     </div>
     <div class="panel">
-      <div class="panel-head"><h2>اشتري من المتاجر</h2><span class="tag">3 متاجر</span></div>
+      <div class="panel-head"><h2>قارن الأسعار واطلب</h2><span class="tag">3 متاجر</span></div>
+      <p class="small" id="price-meta"></p>
       <div id="offer-rows" class="offers"></div>
-      <div class="note">الأسعار بتتغير باستمرار، فبنفتحلك صفحة المنتج في المتجر نفسه عشان تشوف السعر والتوفر الحاليين. بعض الروابط روابط شراكة وقد نحصل على عمولة دون أي تكلفة إضافية عليك.</div>
+      <div class="note">الأسعار المعروضة إرشادية وبتتغير باستمرار، والسعر النهائي والتوفر بيظهروا في المتجر وقت الشراء. بعض الروابط روابط شراكة وقد نحصل على عمولة دون أي تكلفة إضافية عليك.</div>
     </div>
     <div class="section-head"><h2>منتجات مشابهة</h2></div>
     <div class="grid" id="related-grid"></div>
@@ -115,7 +119,7 @@
       </div>
     </div>
     <div class="table-wrap" id="compare-wrap"></div>
-    <div class="note">السعر الحالي يظهر في المتجر وقت الشراء. بعض الروابط روابط شراكة وقد نحصل على عمولة دون أي تكلفة إضافية عليك.</div>
+    <div class="note">الأسعار إرشادية، والسعر النهائي يظهر في المتجر وقت الشراء. بعض الروابط روابط شراكة وقد نحصل على عمولة دون أي تكلفة إضافية عليك.</div>
   </div>
 </section>
 
@@ -143,6 +147,15 @@
   <span>بعض الروابط روابط شراكة: قد نحصل على عمولة عند الشراء دون أي تكلفة إضافية عليك. أسماء المتاجر والعلامات ملك لأصحابها.</span>
 </div></footer>
 
+<div class="scrim hidden" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="طلبك">
+  <div class="drawer-head"><h2>طلبك</h2><button id="drawer-close" type="button" aria-label="إغلاق">×</button></div>
+  <ol class="stepper" id="stepper"><li class="on"><i>1</i>السلة</li><li><i>2</i>المتجر</li><li><i>3</i>تأكيد</li></ol>
+  <div class="drawer-body" id="drawer-body"></div>
+  <div class="drawer-foot" id="drawer-foot"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 //Deployed backend endpoints. Leave empty to use demo data.
 const API_PRODUCTS = ''; // مثال: 'https://product-catalogue.xxxx.eu-de.codeengine.appdomain.cloud'
@@ -156,6 +169,6 @@ window.AFFILIATE = {
   jumia:  { wrap: '' }
 };
 </script>
-<script src="./app.js?v=8"></script>
+<script src="./app.js?v=9"></script>
 </body>
 </html>

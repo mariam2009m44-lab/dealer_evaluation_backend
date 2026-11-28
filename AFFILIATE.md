@@ -1,7 +1,9 @@
 # Affiliate setup (PriceScope)
 
 PriceScope links each product to its verified product page on Amazon.eg, Noon (Egypt) and Jumia (Egypt) where one exists (the `links` map on each product in `frontend/app.js`); products without a verified page fall back to the store's search for that product.
-The site does not store or show store prices: the visitor sees the live price on the store itself.
+Prices: the site never scrapes or invents store prices. `frontend/prices.json` holds prices you verified by hand or got from an approved API/feed (each entry: price in EGP, date YYYY-MM-DD, source). It ships empty. Visitors can also type the price they see; that is kept only in their browser. Prices are always labeled indicative with a date.
+To plug in an approved source later (for example the Amazon Associates API after approval), change `PriceLayer.load()` in `frontend/app.js` so it fills `PriceLayer.data` in the same shape.
+Ordering: the cart and order steps never take payment; the last step opens each product's store page (with your affiliate settings applied).
 
 Affiliate settings live in `frontend/index.html`:
 
