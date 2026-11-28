@@ -1,3 +1,4 @@
+# Adapted from IBM Developer Skills Network course starter; modified for portfolio learning by repository owner (November 2026).
 FROM python:3.11-slim
 
 WORKDIR /app
