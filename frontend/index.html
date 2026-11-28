@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="برايس سكوب: قارن أسعار المنتجات بين المتاجر واختار أرخص عرض.">
-<title>PriceScope | قارن الأسعار بذكاء</title>
+<meta name="description" content="برايس سكوب: مقارنة أسعار المنتجات بين المتاجر واختيار أرخص عرض.">
+<title>PriceScope | مقارنة الأسعار بذكاء</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=12">
+<link rel="stylesheet" href="./styles.css?v=13">
 </head>
 <body>
 <header class="topbar">
   <div class="wrap bar">
     <a class="brand" href="#/home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg></span><span>Price<b>Scope</b></span></a>
     <form class="top-search" id="top-search" role="search">
-      <input id="search-input" type="search" placeholder="ابحث عن منتج أو ماركة…" aria-label="ابحث">
+      <input id="search-input" type="search" placeholder="بحث عن منتج أو ماركة…" aria-label="بحث">
       <button type="submit" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+      <div class="sugg hidden" id="sugg"></div>
     </form>
     <nav class="nav" aria-label="التنقل">
       <a href="#/home" data-nav="home">الرئيسية</a>
       <a href="#/products" data-nav="products">المنتجات</a>
       <a href="#/compare" data-nav="compare">المقارنة</a>
-      <a href="#/about" data-nav="about">عن برايس سكوب</a>
     </nav>
     <button class="cart-btn" id="fav-btn" type="button" aria-label="المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><span id="fav-count" class="hidden">0</span></button>
     <button class="cart-btn" id="cart-btn" type="button" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg><span id="cart-count" class="hidden">0</span></button>
@@ -38,9 +38,9 @@
     <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <span class="eyebrow">قارن واشتري من أشهر المتاجر</span>
-        <h1>قارن المنتجات<br>واشتري من المتجر اللي تثق فيه</h1>
-        <p>قارن أسعار المنتجات بين المتاجر، شوف أرخص عرض، وكمّل طلبك من صفحة المنتج في المتجر بضغطة واحدة.</p>
+        <span class="eyebrow">أسعار أشهر المتاجر في مكان واحد</span>
+        <h1>مقارنة المنتجات<br>والشراء من المتجر الأنسب</h1>
+        <p>مقارنة أسعار المنتجات بين المتاجر، معرفة أرخص عرض، وإتمام الطلب من صفحة المنتج في المتجر بضغطة واحدة.</p>
         <div class="hero-cats" id="hero-cats"></div>
       </div>
       <div class="hero-stats">
@@ -51,13 +51,21 @@
     </div>
   </div>
   <div class="wrap">
+    <div id="deals-sec" class="hidden">
+      <div class="section-head"><h2>أكبر توفير دلوقتي</h2><span class="tag">الفرق بين أعلى وأقل سعر مسجّل</span></div>
+      <div class="grid" id="deals-grid"></div>
+    </div>
     <div class="section-head"><h2>المنتجات</h2><a class="link" href="#/products">عرض كل المنتجات ←</a></div>
     <div class="grid" id="home-grid"></div>
+    <div id="recent-sec" class="hidden">
+      <div class="section-head"><h2>شوهد مؤخراً</h2></div>
+      <div class="grid" id="recent-grid"></div>
+    </div>
     <div class="home-stores" id="home-stores"></div>
     <div class="steps rvwrap">
-      <div><span>1</span><h3>اختار المنتج</h3><p>ابحث أو تصفح الفئات.</p></div>
-      <div><span>2</span><h3>قارن المواصفات</h3><p>حط منتجين جنب بعض وشوف الفرق.</p></div>
-      <div><span>3</span><h3>اطلب من الأرخص</h3><p>PriceScope يطلعلك الأرخص وتكمّل الطلب في المتجر.</p></div>
+      <div><span>1</span><h3>اختيار المنتج</h3><p>بحث مباشر أو تصفح حسب الفئة.</p></div>
+      <div><span>2</span><h3>مقارنة المواصفات</h3><p>حتى 3 منتجات جنب بعض والفرق واضح.</p></div>
+      <div><span>3</span><h3>الطلب من الأرخص</h3><p>PriceScope يحدد الأرخص والطلب يكتمل في المتجر.</p></div>
     </div>
   </div>
 </section>
@@ -79,8 +87,13 @@
       </div>
     </div>
     <div class="chips" id="cat-chips"></div>
+    <div class="filters">
+      <div class="f-group"><b>الماركة</b><div class="chips" id="f-brands"></div></div>
+      <div class="f-group"><b>المتجر</b><div class="chips" id="f-stores"></div></div>
+      <div class="f-group"><b>السعر (ج.م)</b><div class="range"><input id="f-min" type="number" inputmode="numeric" min="0" placeholder="من"><input id="f-max" type="number" inputmode="numeric" min="0" placeholder="إلى"><button class="btn ghost sm" id="f-apply" type="button">تطبيق</button></div></div>
+    </div>
     <div class="grid" id="list-grid"></div>
-    <div id="no-results" class="empty hidden"><h3>لا توجد نتائج</h3><p>جرب كلمة بحث مختلفة.</p></div>
+    <div id="no-results" class="empty hidden"><h3>لا توجد نتائج</h3><p>يمكن تجربة كلمة بحث مختلفة.</p></div>
   </div>
 </section>
 
@@ -95,17 +108,17 @@
         <h1 id="product-title"></h1>
         <div class="rate" id="product-rate"></div>
         <p class="pdp-desc" id="product-desc"></p>
-        <div class="best-box"><div><small id="best-small">اشتري من</small><b id="best-main">متاجر مصر المعروفة</b></div><a class="btn primary shine" id="best-visit" href="#" target="_blank" rel="sponsored nofollow noopener">اذهب للمتجر</a></div>
-        <div class="cta-row"><button class="btn primary" id="order-now" type="button">اطلب الآن</button><button class="btn ghost" id="add-cart" type="button">أضف للسلة</button></div>
-        <div class="cta-row"><button class="btn ghost sm" id="fav-pdp" type="button" data-fav="">أضف للمفضلة</button><button class="btn ghost sm" id="share-btn" type="button">مشاركة اللينك</button></div>
+        <div class="best-box"><div><small id="best-small">الشراء من</small><b id="best-main">متاجر مصر المعروفة</b></div><a class="btn primary shine" id="best-visit" href="#" target="_blank" rel="sponsored nofollow noopener">الانتقال للمتجر</a></div>
+        <div class="cta-row"><button class="btn primary" id="order-now" type="button">الطلب الآن</button><button class="btn ghost" id="add-cart" type="button">إضافة للسلة</button></div>
+        <div class="cta-row"><button class="btn ghost sm" id="fav-pdp" type="button" data-fav="">إضافة للمفضلة</button><button class="btn ghost sm" id="share-btn" type="button">مشاركة اللينك</button></div>
         <ul class="specs" id="product-specs"></ul>
       </div>
     </div>
     <div class="panel">
-      <div class="panel-head"><h2>قارن الأسعار واطلب</h2><span class="tag">3 متاجر</span></div>
+      <div class="panel-head"><h2>مقارنة الأسعار والطلب</h2><span class="tag">3 متاجر</span></div>
       <p class="small" id="price-meta"></p>
       <div id="offer-rows" class="offers"></div>
-      <div class="note">الأسعار المعروضة إرشادية وبتتغير باستمرار، والسعر النهائي والتوفر بيظهروا في المتجر وقت الشراء. بعض الروابط روابط شراكة وقد نحصل على عمولة دون أي تكلفة إضافية عليك.</div>
+      <div class="note">الأسعار المعروضة إرشادية وبتتغير باستمرار، والسعر النهائي والتوفر بيظهروا في المتجر وقت الشراء.</div>
     </div>
     <div class="section-head"><h2>منتجات مشابهة</h2></div>
     <div class="grid" id="related-grid"></div>
@@ -116,7 +129,7 @@
 <section id="view-compare" class="view hidden">
   <div class="wrap">
     <div class="crumbs"><a href="#/home">الرئيسية</a> / <span>المقارنة</span></div>
-    <div class="list-head"><h2>قارن لحد 3 منتجات</h2>
+    <div class="list-head"><h2>مقارنة حتى 3 منتجات</h2>
       <div class="list-tools">
         <select id="compare-a" class="select" aria-label="المنتج الأول"></select>
         <select id="compare-b" class="select" aria-label="المنتج الثاني"></select>
@@ -124,29 +137,17 @@
       </div>
     </div>
     <div class="table-wrap" id="compare-wrap"></div>
-    <div class="note">الأسعار إرشادية، والسعر النهائي يظهر في المتجر وقت الشراء. بعض الروابط روابط شراكة وقد نحصل على عمولة دون أي تكلفة إضافية عليك.</div>
+    <div class="note">الأسعار إرشادية، والسعر النهائي يظهر في المتجر وقت الشراء.</div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="view-about" class="view hidden">
-  <div class="wrap narrow">
-    <div class="crumbs"><a href="#/home">الرئيسية</a> / <span>عن برايس سكوب</span></div>
-    <h2>عن برايس سكوب</h2>
-    <p class="lead">برايس سكوب بيوفّر عليكي لفّ المتاجر: بنقارن سعر نفس المنتج في أمازون ونون وجوميا ونطلعلك الأرخص في ثواني، وبعدها بنوديكي لصفحة المنتج في المتجر تكمّلي الشراء من هناك. مفيش مدفوعات ولا بيانات بطاقة على الموقع نفسه.</p>
-    <h3>الأسعار بتيجي منين؟</h3>
-    <p class="small">كل سعر معروض هو سعر إرشادي اتأكدنا منه من صفحة المنتج في المتجر، ومكتوب جنبه تاريخ آخر تحديث. مفيش أسعار متخمّنة ولا بتتسحب أوتوماتيك. لو مفيش سعر متأكد منه لمتجر معيّن بنقول "غير متوفر حالياً" بدل ما نعرض رقم مش مضمون.</p>
-    <h3>إزاي تستخدميه؟</h3>
-    <p class="small">دوّري على المنتج، قارني الأسعار والمواصفات (وتقدري تقارني لحد 3 منتجات جنب بعض)، احفظي اللي عاجبك في المفضلة بالقلب، وبعدين اطلبي من المتجر الأرخص وهنوديكي لصفحة المنتج عنده مباشرة.</p>
-  </div>
-</section>
 </main>
 
 <footer class="footer"><div class="wrap">
-  <span>PriceScope · قارني الأسعار واطلبي من المتجر الأرخص</span>
-  <span>بعض الروابط روابط شراكة: قد نحصل على عمولة عند الشراء دون أي تكلفة إضافية عليك. أسماء المتاجر والعلامات ملك لأصحابها.</span>
+  <span>PriceScope © 2026</span>
 </div></footer>
 
+<div class="tray hidden" id="tray"><div class="tray-in wrap"><div class="tray-items" id="tray-items"></div><a class="btn primary sm" id="tray-go" href="#/compare">مقارنة (<span id="tray-n">0</span>)</a><button class="tray-x" id="tray-clear" type="button" aria-label="تفريغ المقارنة">×</button></div></div>
 <div class="scrim hidden" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="طلبك">
   <div class="drawer-head"><h2>طلبك</h2><button id="drawer-close" type="button" aria-label="إغلاق">×</button></div>
@@ -165,6 +166,6 @@ window.AFFILIATE = {
   jumia:  { wrap: '' }
 };
 </script>
-<script src="./app.js?v=12"></script>
+<script src="./app.js?v=13"></script>
 </body>
 </html>

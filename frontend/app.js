@@ -97,7 +97,7 @@ const PriceLayer={data:{},updated:null,
   max(pid){const l=this.all(pid).filter(x=>x.e);return l.length?Math.max(...l.map(x=>x.e.price)):0}
  };
  const priceLabel=e=>"سعر إرشادي · آخر تحديث <bdi>"+e.date+"</bdi>";
- const state={cats:CATS,cat:"",q:"",sort:"featured",favOnly:false};
+ const state={cats:CATS,cat:"",q:"",sort:"featured",favOnly:false,brand:"",store:"",min:0,max:0};
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  const visible=()=>PRODUCTS.filter(p=>state.cats.includes(p.cat));
 
@@ -117,11 +117,30 @@ const PriceLayer={data:{},updated:null,
  const HEART='<svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
  document.addEventListener("click",e=>{const f=e.target.closest&&e.target.closest("[data-fav]");if(!f)return;e.preventDefault();e.stopPropagation();
   const on=Fav.toggle(f.dataset.fav);f.classList.toggle("on",on);
-  if(f.id==="fav-pdp")f.innerHTML=(on?"في المفضلة ":"أضف للمفضلة ")+HEART;
+  if(f.id==="fav-pdp")f.innerHTML=(on?"في المفضلة ":"إضافة للمفضلة ")+HEART;
   toast(on?"اتضافت للمفضلة":"اتشالت من المفضلة");if(state.favOnly)renderList()});
+ // ---- compare tray (up to 3, saved in this browser) ----
+ const Cmp={list:[],
+  load(){try{this.list=JSON.parse(localStorage.getItem("pricescope-cmp")||"[]").filter(id=>PRODUCTS.some(p=>p.id===id)).slice(0,3)}catch{this.list=[]}},
+  save(){try{localStorage.setItem("pricescope-cmp",JSON.stringify(this.list))}catch{}this.tray()},
+  has(id){return this.list.includes(id)},
+  toggle(id){if(this.has(id))this.list=this.list.filter(x=>x!==id);
+   else{if(this.list.length>=3){toast("المقارنة حتى 3 منتجات");return false}this.list.push(id)}
+   this.save();return this.has(id)},
+  clear(){this.list=[];this.save();document.querySelectorAll("[data-cmp]").forEach(x=>x.classList.remove("on"))},
+  tray(){const t=$("tray");if(!t)return;t.classList.toggle("hidden",!this.list.length);
+   $("tray-items").innerHTML=this.list.map(id=>{const p=PRODUCTS.find(x=>x.id===id);return p?`<img src="${PHOTO(p)}" alt="${esc(p.brand+" "+p.name)}">`:""}).join("");
+   $("tray-n").textContent=this.list.length;
+   $("tray-go").href="#/compare/"+this.list.join("/")}
+ };
+ const CMPICON='<svg viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>';
+ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cmp]");if(!b)return;e.preventDefault();e.stopPropagation();
+  const on=Cmp.toggle(b.dataset.cmp);
+  document.querySelectorAll(`[data-cmp="${b.dataset.cmp}"]`).forEach(x=>x.classList.toggle("on",on));
+  if(on||Cmp.has(b.dataset.cmp)===false)toast(on?"اتضافت للمقارنة":"اتشالت من المقارنة")});
  function card(p){
   const a=document.createElement("a");a.className="card rv";a.href="#/product/"+p.id;const bp=PriceLayer.best(p.id);
-  a.innerHTML=`<div class="card-img"><img src="${PHOTO(p)}" alt="${esc(p.brand+" "+p.name)}" loading="lazy" style="object-position:${p.pos||"center"}"><button class="fav${Fav.has(p.id)?" on":""}" data-fav="${p.id}" aria-label="مفضلة">${HEART}</button></div>
+  a.innerHTML=`<div class="card-img"><img src="${PHOTO(p)}" alt="${esc(p.brand+" "+p.name)}" loading="lazy" style="object-position:${p.pos||"center"}"><button class="fav${Fav.has(p.id)?" on":""}" data-fav="${p.id}" aria-label="إضافة للمفضلة">${HEART}</button><button class="cmp-btn${Cmp.has(p.id)?" on":""}" data-cmp="${p.id}" aria-label="إضافة للمقارنة">${CMPICON}</button></div>
   <div class="card-body"><span class="brand-tag">${esc(p.brand)}</span><h3>${esc(p.name)}</h3>
   <div class="price-line"><small>${esc(CAT[p.cat].ar)}</small></div>${bp?`<div class="card-best"><small>أرخص سعر</small><b>${fmt(bp.e.price)}</b>${logo(bp.st)}</div>`:""}
   <span class="stores">متوفر في ${STORES.length} متاجر</span></div>`;
@@ -132,6 +151,10 @@ const PriceLayer={data:{},updated:null,
  function filtered(){
   const q=state.q.trim().toLowerCase();
   let l=visible().filter(p=>(!state.favOnly||Fav.has(p.id))&&(!state.cat||p.cat===state.cat)&&(!q||(p.brand+" "+p.name+" "+CAT[p.cat].ar+" "+p.cat).toLowerCase().includes(q)));
+  if(state.brand)l=l.filter(p=>p.brand===state.brand);
+  if(state.store)l=l.filter(p=>PriceLayer.get(p.id,state.store));
+  if(state.min>0)l=l.filter(p=>bestPrice(p)>=state.min);
+  if(state.max>0)l=l.filter(p=>bestPrice(p)<=state.max);
   if(state.sort==="name")l.sort((a,b)=>(a.brand+a.name).localeCompare(b.brand+b.name));
   else if(state.sort==="price-asc")l.sort((a,b)=>bestPrice(a)-bestPrice(b));
   else if(state.sort==="price-desc")l.sort((a,b)=>bestPrice(b)-bestPrice(a));
@@ -142,23 +165,49 @@ const PriceLayer={data:{},updated:null,
   $("hero-cats").innerHTML=state.cats.filter(c=>CAT[c]).map(c=>`<a href="#/category/${c}">${svg(CAT[c].icon,18)}<span>${CAT[c].ar}</span></a>`).join("");
   countUp($("stat-products"),v.length);countUp($("stat-stores"),STORES.length);countUp($("stat-offers"),v.length*STORES.length);
   fillGrid($("home-grid"),v);
+  const deals=v.map(p=>{const l=PriceLayer.all(p.id).filter(x=>x.e);return l.length>1?{p,save:Math.max(...l.map(x=>x.e.price))-Math.min(...l.map(x=>x.e.price))}:null}).filter(Boolean).sort((a,b)=>b.save-a.save).slice(0,4).map(x=>x.p);
+  $("deals-sec").classList.toggle("hidden",!deals.length);fillGrid($("deals-grid"),deals);
+  let rec=[];try{rec=JSON.parse(localStorage.getItem("pricescope-recent")||"[]")}catch{}
+  rec=rec.map(id=>PRODUCTS.find(p=>p.id===id)).filter(p=>p&&v.includes(p)).slice(0,4);
+  $("recent-sec").classList.toggle("hidden",!rec.length);fillGrid($("recent-grid"),rec);
   const hs=STORES.map(st=>`<div class="hs">${logo(st)}</div>`).join("");
   const hs2=STORES.map(st=>`<div class="hs" aria-hidden="true">${logo(st)}</div>`).join("");
   $("home-stores").innerHTML=`<div class="mq">${hs}${hs2}</div>`;
  }
+ function renderFilters(){
+  const brands=[...new Set(visible().map(p=>p.brand))].sort();
+  $("f-brands").innerHTML=`<button class="chip${state.brand?"":" on"}" data-b="">الكل</button>`+brands.map(b=>`<button class="chip${state.brand===b?" on":""}" data-b="${esc(b)}">${esc(b)}</button>`).join("");
+  document.querySelectorAll("#f-brands .chip").forEach(b=>b.onclick=()=>{state.brand=b.dataset.b;renderList()});
+  $("f-stores").innerHTML=`<button class="chip${state.store?"":" on"}" data-s="">الكل</button>`+STORES.map(st=>`<button class="chip${state.store===st.id?" on":""}" data-s="${st.id}">${logo(st)}</button>`).join("");
+  document.querySelectorAll("#f-stores .chip").forEach(b=>b.onclick=()=>{state.store=b.dataset.s;renderList()});
+  $("f-min").value=state.min||"";$("f-max").value=state.max||"";
+ }
+ $("f-apply").onclick=()=>{state.min=Math.max(0,+$("f-min").value||0);state.max=Math.max(0,+$("f-max").value||0);renderList()};
  function renderList(){
+  renderFilters();
   $("cat-chips").innerHTML=`<button class="chip${state.cat?"":" on"}" data-c="">الكل</button>`+state.cats.filter(c=>CAT[c]).map(c=>`<button class="chip${state.cat===c?" on":""}" data-c="${c}">${svg(CAT[c].icon,16)}${CAT[c].ar}</button>`).join("");
   document.querySelectorAll("#cat-chips .chip").forEach(b=>b.onclick=()=>{location.hash=b.dataset.c?"#/category/"+b.dataset.c:"#/products"});
   const l=filtered();
   $("list-title").textContent=state.favOnly?"المفضلة":state.q?`نتائج البحث عن "${state.q}"`:(state.cat?CAT[state.cat].ar:"كل المنتجات");
   $("list-count").textContent=l.length+" منتج";
   fillGrid($("list-grid"),l);reveal();
-  if(state.favOnly)$("no-results").querySelector("p").textContent="دوسي على القلب في أي منتج عشان يتسجّل هنا.";
+  if(state.favOnly)$("no-results").querySelector("p").textContent="الضغط على القلب في أي منتج يسجّله هنا.";
   $("no-results").classList.toggle("hidden",l.length>0);
  }
  $("sort-select").onchange=e=>{state.sort=e.target.value;renderList()};
  $("top-search").onsubmit=e=>{e.preventDefault();state.q=$("search-input").value;state.cat="";if(location.hash==="#/products")route();else location.hash="#/products"};
- $("search-input").addEventListener("input",e=>{if(!e.target.value&&state.q){state.q="";if(/^#\/products|^#\/category/.test(location.hash))renderList()}});
+ const sugg=$("sugg");
+ const hideSugg=()=>{sugg.classList.add("hidden")};
+ $("search-input").addEventListener("input",e=>{
+  if(!e.target.value&&state.q){state.q="";if(/^#\/products|^#\/category/.test(location.hash))renderList()}
+  const q=e.target.value.trim().toLowerCase();
+  if(!q){hideSugg();sugg.innerHTML="";return}
+  const l=visible().filter(p=>(p.brand+" "+p.name+" "+CAT[p.cat].ar).toLowerCase().includes(q)).slice(0,6);
+  if(!l.length){hideSugg();return}
+  sugg.innerHTML=l.map(p=>{const b=PriceLayer.best(p.id);return `<a href="#/product/${p.id}"><img src="${PHOTO(p)}" alt=""><span>${esc(p.brand+" "+p.name)}<small>${esc(CAT[p.cat].ar)}</small></span>${b?`<b>${fmt(b.e.price)}</b>`:""}</a>`}).join("");
+  sugg.classList.remove("hidden")});
+ sugg.addEventListener("click",()=>{hideSugg();$("search-input").value=""});
+ document.addEventListener("click",e=>{if(!e.target.closest(".top-search"))hideSugg()});
 
  // ---- product ----
 
@@ -177,7 +226,7 @@ const PriceLayer={data:{},updated:null,
    }
    return `<div class="offer rv${isBest?" best":""}"><div class="o-store">${logo(st)}</div>
    <div class="o-mid">${mid}</div>
-   <a class="btn ${isBest||(!best&&i===0)?"primary":"ghost"} sm shine btn-store" href="${esc(storeLink(st,p))}" ${AFFL}>افتح في ${logo(st)}</a></div>`}).join("");
+   <a class="btn ${isBest||(!best&&i===0)?"primary":"ghost"} sm shine btn-store" href="${esc(storeLink(st,p))}" ${AFFL}>عرض في ${logo(st)}</a></div>`}).join("");
   const bs=el.querySelectorAll(".bar-track i");requestAnimationFrame(()=>bs.forEach(b=>b.classList.add("grow")));
   reveal(el);
  }
@@ -188,11 +237,11 @@ const PriceLayer={data:{},updated:null,
    const save=mx-best.e.price;
    $("best-small").textContent="أرخص سعر مسجّل";
    $("best-main").innerHTML=`${fmt(best.e.price)} <span class="at">في ${logo(best.st)}</span>${all.length>1&&save>0?`<span class="save">توفّر ${fmt(save)}</span>`:""}`;
-   $("best-visit").href=storeLink(best.st,p);$("best-visit").innerHTML="اطلب من "+logo(best.st);
+   $("best-visit").href=storeLink(best.st,p);$("best-visit").innerHTML="الطلب من "+logo(best.st);
   }else{
-   $("best-small").textContent="اشتري من";
+   $("best-small").textContent="الشراء من";
    $("best-main").textContent="متاجر مصر المعروفة";
-   const st=STORES[0];$("best-visit").href=storeLink(st,p);$("best-visit").innerHTML="اطلب من "+logo(st);
+   const st=STORES[0];$("best-visit").href=storeLink(st,p);$("best-visit").innerHTML="الطلب من "+logo(st);
   }
   $("price-meta").textContent=PriceLayer.updated?"آخر تحديث لقاعدة الأسعار: "+PriceLayer.updated+" · الأسعار إرشادية وبتتغير":"الأسعار إرشادية وبتتغير.";
  }
@@ -201,7 +250,8 @@ const PriceLayer={data:{},updated:null,
  async function showProduct(id){
   const p=PRODUCTS.find(x=>x.id===id);if(!p){location.hash="#/products";return}
   document.title=p.brand+" "+p.name+" | PriceScope";$("add-cart").dataset.id=p.id;$("order-now").dataset.id=p.id;
-  const fb=$("fav-pdp");fb.dataset.fav=p.id;fb.classList.toggle("on",Fav.has(p.id));fb.innerHTML=(Fav.has(p.id)?"في المفضلة ":"أضف للمفضلة ")+HEART;
+  const fb=$("fav-pdp");fb.dataset.fav=p.id;fb.classList.toggle("on",Fav.has(p.id));fb.innerHTML=(Fav.has(p.id)?"في المفضلة ":"إضافة للمفضلة ")+HEART;
+  try{let r=JSON.parse(localStorage.getItem("pricescope-recent")||"[]").filter(x=>x!==p.id&&PRODUCTS.some(q=>q.id===x));r.unshift(p.id);localStorage.setItem("pricescope-recent",JSON.stringify(r.slice(0,8)))}catch{}
   $("crumb-cat").textContent=CAT[p.cat].ar;$("crumb-cat").href="#/category/"+p.cat;$("crumb-name").textContent=p.brand+" "+p.name;
   $("product-img").src=PHOTO(p);$("product-img").alt=p.brand+" "+p.name;
   $("product-credit").innerHTML=`صورة: <a href="${p.credit.url}" target="_blank" rel="noopener">${esc(p.credit.author)}</a> · ${esc(p.credit.license)}`;
@@ -229,7 +279,7 @@ const PriceLayer={data:{},updated:null,
   const priceCell=(p,i)=>{const b=bests[i];if(!b)return '<td><small class="muted">غير متوفر حالياً</small></td>';const win=b.e.price===min;
    return `<td class="${win?"win":""}"><div class="cmp-best"><b>${fmt(b.e.price)}</b>${logo(b.st)}</div>${win?'<span class="best-tag">الأوفر</span>':""}</td>`};
   const buy=p=>STORES.map(st=>`<a class="btn ghost sm btn-store" href="${esc(storeLink(st,p))}" ${AFFL}>${logo(st)}</a>`).join(" ");
-  $("compare-wrap").innerHTML=`<table class="table cmp"><thead><tr><th></th>${cols.map(col).join("")}</tr></thead><tbody><tr class="price-row"><th>أرخص سعر</th>${cols.map(priceCell).join("")}</tr><tr><th>الفئة</th>${cols.map(p=>`<td>${CAT[p.cat].ar}</td>`).join("")}</tr>${rows}<tr><th>اطلب من</th>${cols.map(p=>`<td><div class="buy">${buy(p)}</div></td>`).join("")}</tr></tbody></table>`;
+  $("compare-wrap").innerHTML=`<table class="table cmp"><thead><tr><th></th>${cols.map(col).join("")}</tr></thead><tbody><tr class="price-row"><th>أرخص سعر</th>${cols.map(priceCell).join("")}</tr><tr><th>الفئة</th>${cols.map(p=>`<td>${CAT[p.cat].ar}</td>`).join("")}</tr>${rows}<tr><th>الطلب من</th>${cols.map(p=>`<td><div class="buy">${buy(p)}</div></td>`).join("")}</tr></tbody></table>`;
  }
  const cmpGo=()=>{const a=$("compare-a").value,b=$("compare-b").value,c=$("compare-c").value;location.hash="#/compare/"+a+"/"+b+(c?"/"+c:"")};
  $("compare-a").onchange=cmpGo;$("compare-b").onchange=cmpGo;$("compare-c").onchange=cmpGo;
@@ -262,13 +312,13 @@ const PriceLayer={data:{},updated:null,
   const body=$("drawer-body"),foot=$("drawer-foot"),s=Cart.step;
   document.querySelectorAll("#stepper li").forEach((li,i)=>{li.classList.toggle("on",i+1===s);li.classList.toggle("done",i+1<s)});
   Cart.items.forEach(it=>{if(!Cart.choice[it.id])Cart.choice[it.id]=defStore(prod(it.id))});
-  if(!Cart.items.length){body.innerHTML='<div class="empty-cart"><b>السلة فاضية</b><p>اختار منتج وأضفه عشان تبدأ الطلب.</p></div>';foot.innerHTML='<a class="btn primary" href="#/products" id="go-products">تصفح المنتجات</a>';return}
+  if(!Cart.items.length){body.innerHTML='<div class="empty-cart"><b>السلة فاضية</b><p>أي منتج يتضاف هيظهر هنا.</p></div>';foot.innerHTML='<a class="btn primary" href="#/products" id="go-products">تصفح المنتجات</a>';return}
   if(s===1){
    body.innerHTML=Cart.items.map(it=>{const p=prod(it.id);return `<div class="ci"><img src="${PHOTO(p)}" alt=""><div class="ci-t"><b>${esc(p.brand+" "+p.name)}</b><small>${esc(CAT[p.cat].ar)}</small></div><div class="qty"><button data-q="-1" data-id="${p.id}" aria-label="أقل">−</button><span>${it.qty}</span><button data-q="1" data-id="${p.id}" aria-label="أكثر">+</button></div><button class="rm" data-rm="${p.id}" aria-label="حذف">×</button></div>`}).join("");
    foot.innerHTML='<button class="btn primary" data-go="2">التالي: اختيار المتجر</button>';
   }else if(s===2){
    let tot=0,known=0;
-   body.innerHTML='<p class="small">اختار المتجر لكل منتج. الأرخص مسجّل عليه علامة.</p>'+Cart.items.map(it=>{const p=prod(it.id),b=PriceLayer.best(p.id);
+   body.innerHTML='<p class="small">اختيار المتجر لكل منتج. الأرخص مسجّل عليه علامة.</p>'+Cart.items.map(it=>{const p=prod(it.id),b=PriceLayer.best(p.id);
     const opts=STORES.map(st=>{const e=PriceLayer.get(p.id,st.id),on=Cart.choice[p.id]===st.id;if(on&&e){tot+=e.price*it.qty;known++}
      return `<button class="opt${on?" on":""}" data-pick="${p.id}|${st.id}">${logo(st)}<span><small>${e?fmt(e.price):"غير متوفر حالياً"}</small></span>${b&&b.st.id===st.id?'<em class="best-tag">الأرخص</em>':""}</button>`}).join("");
     return `<div class="pick"><div class="pick-h"><img src="${PHOTO(p)}" alt=""><b>${esc(p.brand+" "+p.name)}</b><small>× ${it.qty}</small></div><div class="opts">${opts}</div></div>`}).join("")+
@@ -277,8 +327,8 @@ const PriceLayer={data:{},updated:null,
   }else{
    const groups={};Cart.items.forEach(it=>{(groups[Cart.choice[it.id]]=groups[Cart.choice[it.id]]||[]).push(it)});
    body.innerHTML=Object.entries(groups).map(([sid,l])=>{const st=STORES.find(x=>x.id===sid);
-    return `<div class="grp"><div class="grp-h">${logo(st)}</div>${l.map(it=>{const p=prod(it.id);return `<div class="gi"><span>${esc(p.brand+" "+p.name)} <small>× ${it.qty}</small></span><a class="btn primary sm shine btn-store" href="${esc(storeLink(st,p))}" ${AFFL}>كمّل في ${logo(st)}</a></div>`}).join("")}</div>`}).join("")+
-    '<div class="note safe"><b>PriceScope مش بياخد فلوس ولا بيانات بطاقة.</b> الضغط على الزر بيفتح صفحة المنتج في المتجر وتكملي الشراء والدفع هناك. بعض الروابط روابط شراكة وقد نحصل على عمولة دون أي تكلفة إضافية عليك.</div>';
+    return `<div class="grp"><div class="grp-h">${logo(st)}</div>${l.map(it=>{const p=prod(it.id);return `<div class="gi"><span>${esc(p.brand+" "+p.name)} <small>× ${it.qty}</small></span><a class="btn primary sm shine btn-store" href="${esc(storeLink(st,p))}" ${AFFL}>المتابعة في ${logo(st)}</a></div>`}).join("")}</div>`}).join("")+
+    '<div class="note safe"><b>PriceScope مش بياخد فلوس ولا بيانات بطاقة.</b> الضغط على الزر بيفتح صفحة المنتج في المتجر والشراء والدفع بيتم هناك.</div>';
    foot.innerHTML='<button class="btn ghost" data-go="2">رجوع</button><button class="btn ghost" id="clear-cart">تفريغ السلة</button>';
   }
  }
@@ -299,7 +349,7 @@ const PriceLayer={data:{},updated:null,
  Cart.load();Cart.badge();$("cart-count").classList.toggle("hidden",!Cart.count());
 
  // ---- router ----
- const VIEWS=["home","products","product","compare","about"];
+ const VIEWS=["home","products","product","compare"];
  function showView(v){VIEWS.forEach(x=>$("view-"+x).classList.toggle("hidden",x!==v));
   const nav=v==="product"?"products":v;document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===nav));window.scrollTo(0,0)}
  async function route(){
@@ -308,17 +358,18 @@ const PriceLayer={data:{},updated:null,
   document.title="PriceScope | قارن الأسعار بذكاء";
   if(page==="product"&&parts[1]){showView("product");await showProduct(parts[1]);reveal();return}
   if(page==="compare"){showView("compare");renderCompare(parts[1],parts[2],parts[3]);reveal();return}
-  if(page==="favorites"){state.favOnly=true;state.cat="";state.q="";$("search-input").value="";showView("products");renderList();return}
-  if(page==="category"&&parts[1]){state.favOnly=false;state.cat=parts[1];state.q="";$("search-input").value="";showView("products");renderList();return}
-  if(page==="products"){state.favOnly=false;state.cat="";showView("products");renderList();return}
-  if(page==="about"){showView("about");return}
+  const resetF=()=>{state.brand="";state.store="";state.min=0;state.max=0};
+  if(page==="favorites"){state.favOnly=true;state.cat="";state.q="";$("search-input").value="";resetF();showView("products");renderList();return}
+  if(page==="category"&&parts[1]){state.favOnly=false;state.cat=parts[1];state.q="";$("search-input").value="";resetF();showView("products");renderList();return}
+  if(page==="products"){state.favOnly=false;state.cat="";resetF();showView("products");renderList();return}
   showView("home");renderHome();reveal();
  }
  window.addEventListener("hashchange",route);
  $("fav-btn").onclick=()=>{location.hash="#/favorites"};
  $("share-btn").onclick=async()=>{const u=location.href;
   try{if(navigator.share){await navigator.share({title:document.title,url:u});return}}catch{return}
-  try{await navigator.clipboard.writeText(u);toast("اتنسخ اللينك")}catch{toast("انسخي اللينك من شريط العنوان")}};
- Fav.load();Fav.badge();
+  try{await navigator.clipboard.writeText(u);toast("اتنسخ اللينك")}catch{toast("اللينك ظاهر في شريط العنوان")}};
+ Fav.load();Fav.badge();Cmp.load();Cmp.tray();
+ $("tray-clear").onclick=()=>{Cmp.clear();toast("اتفضّت المقارنة")};
  (async()=>{await PriceLayer.load();route()})();
 })();
