@@ -1,166 +1,180 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070a18">
-<meta name="description" content="برايس سكوب، منصة مقارنة أسعار المنتجات بين الموزعين، مبنية بمعمارية الخدمات المصغرة (Microservices).">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="برايس سكوب: قارن أسعار المنتجات بين المتاجر واختار أرخص عرض.">
 <title>PriceScope | قارن الأسعار بذكاء</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body>
-<div class="stars" aria-hidden="true"></div>
-<div class="shell">
-
-<header class="nav">
-  <a class="brand" href="#/home">
-    <span class="rocket svg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
-    <span class="brand-name">Price<span class="brand-accent">Scope</span></span>
-  </a>
-  <nav class="nav-links" aria-label="التنقل الرئيسي">
-    <a href="#/home" data-nav="home" class="active"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></i> الرئيسية</a>
-    <a href="#/compare" data-nav="compare"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m7 7-3 6a3.5 3.5 0 0 0 6 0z"/><path d="m17 7-3 6a3.5 3.5 0 0 0 6 0z"/><path d="M8 21h8"/></svg></i> مقارنة الأسعار</a>
-    <a href="#/products" data-nav="products"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg></i> المنتجات</a>
-    <a href="#/about" data-nav="about"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></i> حول المشروع</a>
-  </nav>
-  <div class="nav-meta">
-    <span class="status-pill" title="حالة الاتصال بالخدمات"><span id="status-dot"></span><span id="status-label">جاري الفحص</span></span>
-    <button id="settings-toggle" class="icon-btn" aria-expanded="false" aria-label="إعدادات الاتصال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-    <button id="theme-toggle" class="icon-btn" aria-label="تبديل المظهر"><span id="theme-icon" class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg></span></button>
-    <span class="icon-btn profile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#/home"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg></span><span>Price<b>Scope</b></span></a>
+    <form class="top-search" id="top-search" role="search">
+      <input id="search-input" type="search" placeholder="ابحث عن منتج أو ماركة…" aria-label="ابحث">
+      <button type="submit" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+    </form>
+    <nav class="nav" aria-label="التنقل">
+      <a href="#/home" data-nav="home">الرئيسية</a>
+      <a href="#/products" data-nav="products">المنتجات</a>
+      <a href="#/compare" data-nav="compare">المقارنة</a>
+      <a href="#/about" data-nav="about">عن المشروع</a>
+    </nav>
+    <span class="status-pill"><span id="status-dot"></span><span id="status-label">جاري الفحص</span></span>
   </div>
 </header>
 
 <main>
-<!-- ============ HOME ============ -->
+<!-- HOME -->
 <section id="view-home" class="view">
   <div class="hero">
-    <div class="hero-text">
-      <h1>قارن الأسعار <em>بذكاء</em></h1>
-      <p>اكتشف أفضل العروض من مختلف الموزعين في مكان واحد.</p>
-      <div class="search-box">
-        <span class="search-icon ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-        <input id="search-input" type="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <span class="eyebrow">مقارنة أسعار بين المتاجر</span>
+        <h1>اعرف أرخص سعر<br>قبل ما تشتري</h1>
+        <p>قارن عروض المتاجر لمنتجات حقيقية من ماركات معروفة، وشوف أفضل سعر في ثواني.</p>
+        <div class="hero-cats" id="hero-cats"></div>
       </div>
-      <div class="hero-actions">
-        <a href="#/compare" class="cta">ابدأ المقارنة <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span></a>
+      <div class="hero-stats">
+        <div><b id="stat-products">0</b><span>منتج</span></div>
+        <div><b id="stat-stores">0</b><span>متجر</span></div>
+        <div><b id="stat-offers">0</b><span>عرض سعر</span></div>
       </div>
-    </div>
-    <div class="hero-visual">
-      <img src="./assets/img/hero-space-cart.webp" alt="عربة تسوق تسبح في الفضاء حول كوكب" loading="eager">
     </div>
   </div>
-
-  <div class="products-sec" id="products-anchor">
-    <div class="section-top">
-      <div class="section-title"><span class="section-icon ic-inv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg></span><h2>أحدث المنتجات</h2></div>
-      <span class="data-chip" id="catalogue-chip">الكتالوج · جاري الاتصال</span>
-    </div>
-    <div class="category-grid" id="products-grid"></div>
-    <div id="no-results" class="empty hidden">
-      <div class="empty-icon ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-      <h3>لا توجد نتائج</h3>
-      <p>جرب كلمة بحث مختلفة.</p>
+  <div class="wrap">
+    <div class="section-head"><h2>منتجات مميزة</h2><a class="link" href="#/products">عرض كل المنتجات ←</a></div>
+    <div class="grid" id="home-grid"></div>
+    <div class="steps">
+      <div><span>1</span><h3>اختار المنتج</h3><p>ابحث أو تصفح الفئات.</p></div>
+      <div><span>2</span><h3>قارن العروض</h3><p>الأسعار من كل المتاجر مرتبة من الأرخص.</p></div>
+      <div><span>3</span><h3>اشتري بأحسن سعر</h3><p>روح للمتجر صاحب أفضل عرض.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============ PRODUCT DETAIL ============ -->
+<!-- LISTING -->
+<section id="view-products" class="view hidden">
+  <div class="wrap">
+    <div class="crumbs"><a href="#/home">الرئيسية</a> / <span>المنتجات</span></div>
+    <div class="list-head">
+      <h2 id="list-title">كل المنتجات</h2>
+      <div class="list-tools">
+        <span class="count" id="list-count"></span>
+        <select id="sort-select" class="select" aria-label="الترتيب">
+          <option value="featured">الأكثر تقييمًا</option>
+          <option value="low">السعر: الأقل أولًا</option>
+          <option value="high">السعر: الأعلى أولًا</option>
+        </select>
+      </div>
+    </div>
+    <div class="chips" id="cat-chips"></div>
+    <div class="grid" id="list-grid"></div>
+    <div id="no-results" class="empty hidden"><h3>لا توجد نتائج</h3><p>جرب كلمة بحث مختلفة.</p></div>
+  </div>
+</section>
+
+<!-- PRODUCT -->
 <section id="view-product" class="view hidden">
-  <button class="back-btn" id="back-to-products">→ العودة إلى المنتجات</button>
-  <div class="product-head">
-    <div class="gallery">
-      <img id="product-img" src="" alt="">
-      <span class="gallery-badge" id="product-img-caption"></span>
-    </div>
-    <div class="product-info">
-      <h2 id="product-title"></h2>
-      <div class="product-en" id="product-en"></div>
-      <p class="product-desc" id="product-desc"></p>
-      <div class="price-range" id="product-range"></div>
-      <div class="feature-chips" id="product-features"></div>
-      <div class="product-actions">
-        <button class="cta small" id="goto-compare"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m7 7-3 6a3.5 3.5 0 0 0 6 0z"/><path d="m17 7-3 6a3.5 3.5 0 0 0 6 0z"/><path d="M8 21h8"/></svg></i> مقارنة الأسعار</button>
-        <span class="heart ic" title="إضافة للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+  <div class="wrap">
+    <div class="crumbs"><a href="#/home">الرئيسية</a> / <a href="#/products" id="crumb-cat">المنتجات</a> / <span id="crumb-name"></span></div>
+    <div class="pdp">
+      <div class="gallery"><img id="product-img" src="" alt=""><div class="credit" id="product-credit"></div></div>
+      <div class="pdp-info">
+        <span class="brand-tag" id="product-brand"></span>
+        <h1 id="product-title"></h1>
+        <div class="rate" id="product-rate"></div>
+        <p class="pdp-desc" id="product-desc"></p>
+        <div class="best-box">
+          <div><small>أفضل سعر</small><b id="best-price" dir="ltr"></b></div>
+          <div><small>عند</small><b id="best-store"></b></div>
+          <a class="btn primary" id="best-visit" href="#" target="_blank" rel="noopener sponsored">اذهب للمتجر</a>
+        </div>
+        <ul class="specs" id="product-specs"></ul>
       </div>
     </div>
+    <div class="panel">
+      <div class="panel-head"><h2>مقارنة الأسعار</h2><span class="tag" id="offers-chip"></span></div>
+      <div id="offer-rows" class="offers"></div>
+      <div class="note">الأسعار والتقييمات للمتاجر بيانات تجريبية لأغراض العرض، وليست عروض شراء حقيقية. المنتجات وصورها حقيقية.</div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>تاريخ السعر (تجريبي)</h2></div>
+      <div id="spark" class="spark"></div>
+    </div>
+    <div class="section-head"><h2>منتجات مشابهة</h2></div>
+    <div class="grid" id="related-grid"></div>
   </div>
-  <div class="section-top">
-    <div class="section-title"><span class="section-icon ic-inv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 5 3h14l2 6"/><path d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></svg></span><h2>الوكلاء المتوفرون</h2></div>
-    <span class="data-chip" id="dealers-chip"></span>
-  </div>
-  <div id="dealer-rows" class="dealer-list"></div>
 </section>
 
-<!-- ============ COMPARE ============ -->
+<!-- COMPARE -->
 <section id="view-compare" class="view hidden">
-  <div class="section-top">
-    <div class="section-title"><span class="section-icon ic-inv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m7 7-3 6a3.5 3.5 0 0 0 6 0z"/><path d="m17 7-3 6a3.5 3.5 0 0 0 6 0z"/><path d="M8 21h8"/></svg></span><h2>مقارنة الأسعار</h2></div>
-    <div class="compare-controls">
-      <select id="compare-product" class="select" aria-label="اختار المنتج"></select>
-      <select id="dealer-filter" class="select" aria-label="اختار الوكيل">
-        <option value="">جميع الوكلاء</option>
-      </select>
-    </div>
-  </div>
-  <div class="compare-table-wrap">
-    <div class="table-title"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></i> أسعار المنتج من <span id="table-dealer-label">جميع الوكلاء</span></div>
-    <table class="compare-table">
-      <thead><tr><th>الوكيل</th><th>السعر</th><th>التوفر</th><th>التقييم</th></tr></thead>
-      <tbody id="compare-tbody"></tbody>
-    </table>
-  </div>
-  <div class="disclaimer"><span>ⓘ</span><span>عرض توضيحي للبورتفوليو. الأسعار والتقييمات بيانات تجريبية لأغراض العرض، وليست عروض شراء حقيقية.</span></div>
-</section>
-
-<!-- ============ ABOUT ============ -->
-<section id="view-about" class="view hidden">
-  <div class="architecture">
-    <div class="architecture-heading">
-      <span class="eyebrow">تحت الغطاء</span>
-      <h2>تجربة واحدة.<br>تلات خدمات مصغّرة.</h2>
-      <p>برايس سكوب مشروع بورتفوليو بيعرض ازاي خدمات مستقلة، بتتطور وتتنشر لوحدها، تقدر تشتغل مع بعض كتطبيق واحد متكامل عن طريق REST APIs.</p>
-      <div class="tech-chips">
-        <span>Python · Flask</span><span>Node.js · Express</span><span>HTML · CSS · JS</span><span>IBM Cloud Code Engine</span><span>Docker</span><span>GitHub Actions</span>
+  <div class="wrap">
+    <div class="crumbs"><a href="#/home">الرئيسية</a> / <span>المقارنة</span></div>
+    <div class="list-head"><h2>مقارنة الأسعار</h2>
+      <div class="list-tools">
+        <select id="compare-product" class="select" aria-label="المنتج"></select>
+        <select id="dealer-filter" class="select" aria-label="المتجر"><option value="">كل المتاجر</option></select>
       </div>
     </div>
-    <div class="service-list">
-      <div class="service"><span class="service-no">01</span><div><b>كتالوج المنتجات</b><small>Python · Flask · بيانات المنتجات والموزعين</small></div><span class="service-state" id="product-service-state">جاري الفحص</span></div>
-      <div class="service"><span class="service-no">02</span><div><b>أسعار الموزعين</b><small>Node.js · Express · واجهة الأسعار</small></div><span class="service-state" id="pricing-service-state">غير متصل</span></div>
-      <div class="service"><span class="service-no">03</span><div><b>واجهة برايس سكوب</b><small>HTML · CSS · JavaScript</small></div><span class="service-state good">جاهزة</span></div>
+    <div class="compare-card" id="compare-card"></div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>المتجر</th><th>السعر</th><th>الفرق عن الأرخص</th><th>التوفر</th><th>التقييم</th></tr></thead>
+        <tbody id="compare-tbody"></tbody>
+      </table>
     </div>
+    <div class="note">الأسعار والتقييمات للمتاجر بيانات تجريبية لأغراض العرض.</div>
   </div>
 </section>
 
-<!-- ============ SETTINGS ============ -->
-<section id="connections" class="settings-panel hidden">
-  <div class="panel-heading"><div><span class="eyebrow">إعدادات الخدمات</span><h2>توصيل الـ APIs</h2></div><button id="close-settings" class="close" aria-label="إغلاق الإعدادات">×</button></div>
-  <p>روابط الخدمات المنشورة (مثلًا على IBM Cloud Code Engine) بتتحط في ثوابت API_POINTS داخل index.html، أو من هنا للتجربة المحلية.</p>
-  <label for="products-url">خدمة كتالوج المنتجات <span>Python / Flask</span></label>
-  <input id="products-url" type="url" dir="ltr" placeholder="اتركه فارغًا لاستخدام نفس المصدر">
-  <label for="pricing-url">خدمة أسعار الموزعين <span>Node.js / Express</span></label>
-  <input id="pricing-url" type="url" dir="ltr" placeholder="https://your-pricing-service...">
-  <div class="panel-actions"><button id="save-settings" class="cta small">حفظ الاتصالات</button><button id="reset-settings" class="secondary">إعادة ضبط</button></div>
+<!-- ABOUT -->
+<section id="view-about" class="view hidden">
+  <div class="wrap narrow">
+    <div class="crumbs"><a href="#/home">الرئيسية</a> / <span>عن المشروع</span></div>
+    <h2>تحت الغطاء: تلات خدمات مصغّرة</h2>
+    <p class="lead">برايس سكوب مشروع بورتفوليو بيعرض ازاي خدمات مستقلة تتنشر لوحدها وتشتغل مع بعض عن طريق REST APIs.</p>
+    <div class="services">
+      <div class="service"><span>01</span><div><b>كتالوج المنتجات</b><small>Python · Flask</small></div><em id="product-service-state" class="state">جاري الفحص</em></div>
+      <div class="service"><span>02</span><div><b>أسعار الموزعين</b><small>Node.js · Express</small></div><em id="pricing-service-state" class="state">غير متصل</em></div>
+      <div class="service"><span>03</span><div><b>واجهة برايس سكوب</b><small>HTML · CSS · JavaScript</small></div><em class="state good">جاهزة</em></div>
+    </div>
+    <div class="tech"><span>Docker</span><span>IBM Cloud Code Engine</span><span>GitHub Actions</span><span>GitHub Pages</span></div>
+    <h3>بيانات خدمة الأسعار</h3>
+    <p class="small" id="api-note">أسعار الموزعين لكل فئة كما ترجعها الخدمة (أو العينة التجريبية المطابقة لها).</p>
+    <div id="api-cats" class="api-cats"></div>
+    <h3>مصادر الصور</h3>
+    <p class="small">صور المنتجات من Wikimedia Commons بتراخيص حرة، والحقوق لأصحابها:</p>
+    <ul class="credits" id="credits"></ul>
+    <button id="settings-toggle" class="btn ghost">إعدادات اتصال الخدمات</button>
+    <section id="connections" class="settings hidden">
+      <p>روابط الخدمات المنشورة بتتحط في API_POINTS داخل index.html، أو من هنا للتجربة.</p>
+      <label for="products-url">خدمة الكتالوج (Python / Flask)</label>
+      <input id="products-url" type="url" dir="ltr" placeholder="https://…">
+      <label for="pricing-url">خدمة الأسعار (Node.js / Express)</label>
+      <input id="pricing-url" type="url" dir="ltr" placeholder="https://…">
+      <div class="row"><button id="save-settings" class="btn primary">حفظ</button><button id="reset-settings" class="btn ghost">إعادة ضبط</button><button id="close-settings" class="btn ghost">إغلاق</button></div>
+    </section>
+  </div>
 </section>
 </main>
 
-<footer>
-  <a class="brand footer-brand" href="#/home"><span class="rocket svg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span><span class="brand-name">Price<span class="brand-accent">Scope</span></span></a>
-  <span>مشروع بورتفوليو، معمارية الخدمات المصغّرة</span>
-  <span>Python + Node.js · مبني على مشروع IBM التعليمي (رخصة Apache 2.0)</span>
-</footer>
-</div>
+<footer class="footer"><div class="wrap">
+  <span>PriceScope · مشروع بورتفوليو بمعمارية الخدمات المصغّرة</span>
+  <span>مبني على مشروع IBM التعليمي (Apache 2.0). الأسعار تجريبية.</span>
+</div></footer>
 
-<!-- API Points -->
 <script>
-//Deployed backend endpoints. Leave empty to use same origin / local settings.
+//Deployed backend endpoints. Leave empty to use demo data.
 const API_PRODUCTS = ''; // مثال: 'https://product-catalogue.xxxx.eu-de.codeengine.appdomain.cloud'
 const API_PRICING  = ''; // مثال: 'https://dealer-pricing.xxxx.eu-de.codeengine.appdomain.cloud'
 window.API_POINTS = { products: API_PRODUCTS, pricing: API_PRICING };
 </script>
-<script src="./app.js?v=5"></script>
+<script src="./app.js?v=7"></script>
 </body>
 </html>

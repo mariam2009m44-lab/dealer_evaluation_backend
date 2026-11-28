@@ -1,233 +1,220 @@
 (() => {
  const $=id=>document.getElementById(id);
- const ICONS={
-  scale:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m7 7-3 6a3.5 3.5 0 0 0 6 0z"/><path d="m17 7-3 6a3.5 3.5 0 0 0 6 0z"/><path d="M8 21h8"/></svg>',
-  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>',
-  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
-  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
-  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>'
+ const C=(u,a,l)=>({author:a,license:l,url:u});
+ const CAT={
+  Headphones:{ar:"سماعات",icon:'<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/>'},
+  Laptop:{ar:"لابتوب",icon:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>'},
+  Mouse:{ar:"ماوس",icon:'<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/>'},
+  Printer:{ar:"طابعات",icon:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="7" y="14" width="10" height="7"/>'}
  };
-
- // Demo fallback mirrors the real backend sample data exactly
- // (products_list/products.json and dealer_details/utils/dealers.json)
+ const svg=(p,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+ // Real products. Photos: Wikimedia Commons (free licenses). Store prices are demo values.
+ const PRODUCTS=[
+  {id:"airpods-max",cat:"Headphones",brand:"Apple",name:"AirPods Max",img:"airpods-max.jpg",rating:4.6,reviews:"18K",
+   desc:"سماعات أوفر إير لاسلكية بعزل ضوضاء فعّال وصوت مكاني.",specs:["عزل ضوضاء نشط","شريحة Apple H1","بطارية حتى 20 ساعة","اتصال Bluetooth 5.0"],
+   offers:[["Binglee",489],["DXC Electronics",529],["Bobay",499]],credit:C("https://commons.wikimedia.org/wiki/File:Apple_AirPods_Max_2.jpg","SimonWaldherr","CC BY-SA 4.0")},
+  {id:"bose-qc35",cat:"Headphones",brand:"Bose",name:"QuietComfort 35 II",img:"bose-qc35.jpg",rating:4.7,reviews:"41K",
+   desc:"سماعات لاسلكية مريحة بعزل ضوضاء من بوز ودعم المساعد الصوتي.",specs:["عزل ضوضاء بثلاث مستويات","بطارية حتى 20 ساعة","ميكروفونات للمكالمات","Bluetooth + NFC"],
+   offers:[["Binglee",249],["DXC Electronics",229],["Bobay",239]],credit:C("https://commons.wikimedia.org/wiki/File:Bose_QuietComfort_35_II_Wireless_Headphones.jpg","Carsonjp21","CC BY-SA 4.0")},
+  {id:"macbook-air-m1",cat:"Laptop",brand:"Apple",name:"MacBook Air M1",img:"macbook-air-m1.jpg",rating:4.8,reviews:"52K",
+   desc:"لابتوب رفيع وخفيف بمعالج M1 وبطارية تدوم يوم كامل.",specs:["معالج Apple M1","شاشة Retina 13.3 بوصة","ذاكرة 8GB / تخزين 256GB","بطارية حتى 18 ساعة"],
+   offers:[["Tech City",899],["Ez PC",969],["GH Computers",999]],credit:C("https://commons.wikimedia.org/wiki/File:MacBook_M1.jpg","Wilfredor","CC0")},
+  {id:"dell-xps",cat:"Laptop",brand:"Dell",name:"XPS 13",img:"dell-xps.jpg",pos:"left center",rating:4.5,reviews:"23K",
+   desc:"لابتوب ويندوز فاخر بشاشة بحواف رفيعة وأداء ممتاز للعمل والدراسة.",specs:["شاشة InfinityEdge","معالج Intel Core","تخزين SSD سريع","هيكل ألمنيوم خفيف"],
+   offers:[["Tech City",1049],["Ez PC",1099],["GH Computers",1199]],credit:C("https://commons.wikimedia.org/wiki/File:DELL_XPS_13_and_15_(37080596413).jpg","Tinh tế Photo","CC0")},
+  {id:"mx-master-3s",cat:"Mouse",brand:"Logitech",name:"MX Master 3S",img:"mx-master-3s.jpg",rating:4.8,reviews:"30K",
+   desc:"ماوس لاسلكي مريح للمحترفين بعجلة MagSpeed صامتة ودقة 8000 DPI.",specs:["مستشعر 8000 DPI","نقرات صامتة","شحن USB-C","اتصال بـ 3 أجهزة"],
+   offers:[["DXC Electronics",89],["Tech City",99]],credit:C("https://commons.wikimedia.org/wiki/File:Logitech_MX_Master_3S_HS03.jpg","Hayden Schiff","CC BY 4.0")},
+  {id:"magic-mouse",cat:"Mouse",brand:"Apple",name:"Magic Mouse",img:"magic-mouse.jpg",rating:4.2,reviews:"14K",
+   desc:"ماوس أبل بسطح لمس متعدد الإيماءات وتصميم أنيق.",specs:["سطح Multi-Touch","بطارية قابلة للشحن","Bluetooth","تصميم ألمنيوم"],
+   offers:[["DXC Electronics",79],["Tech City",85]],credit:C("https://commons.wikimedia.org/wiki/File:Magic_Mouse.jpg","Yutaka Tsutano","CC BY 2.0")},
+  {id:"razer-deathadder",cat:"Mouse",brand:"Razer",name:"DeathAdder Elite",img:"razer-deathadder.jpg",rating:4.5,reviews:"26K",
+   desc:"ماوس ألعاب سلكي بتصميم مريح للكف ومستشعر عالي الدقة.",specs:["مستشعر 16000 DPI","7 أزرار قابلة للبرمجة","إضاءة RGB","اتصال سلكي"],
+   offers:[["DXC Electronics",54],["Tech City",59]],credit:C("https://commons.wikimedia.org/wiki/File:Razer_DeathAdder_Elite-front_oblique-ar_16to10-fs_PNr%C2%B00465.jpg","D-Kuru","CC BY-SA 3.0 AT")},
+  {id:"hp-laserjet-1020",cat:"Printer",brand:"HP",name:"LaserJet 1020",img:"hp-laserjet-1020.jpg",rating:4.4,reviews:"9K",
+   desc:"طابعة ليزر أبيض وأسود صغيرة وسريعة للمنزل والمكتب.",specs:["طباعة ليزر أسود وأبيض","حتى 14 صفحة/دقيقة","دقة 600 dpi","اتصال USB"],
+   offers:[["Binglee",119],["DXC Electronics",139],["Bobay",129],["GH Computers",149]],credit:C("https://commons.wikimedia.org/wiki/File:HP_LaserJet_1020_printer.jpg","Joydeep","CC BY-SA 3.0")}
+ ];
+ const PHOTO=p=>"./assets/photos/"+p.img;
  const DEMO_PRODUCTS=["Headphones","Laptop","Mouse","Printer"];
+ // Mirrors products_list/products.json and dealer_details/utils/dealers.json exactly
  const DEMO_PRICES={
   Headphones:[{key:"Binglee",value:"$30"},{key:"DXC Electronics",value:"$20"},{key:"Bobay",value:"$20"}],
   Laptop:[{key:"Tech City",value:"$850"},{key:"Ez PC",value:"$1000"},{key:"GH Computers",value:"$1500"}],
   Mouse:[{key:"DXC Electronics",value:"$20"},{key:"Tech City",value:"$20"}],
   Printer:[{key:"Binglee",value:"$75"},{key:"DXC Electronics",value:"$85"},{key:"Bobay",value:"$80"},{key:"GH Computers",value:"$95"}]
  };
- const PRODUCT_META={
-  Headphones:{ar:"سماعات رأس",en:"Headphones",desc:"صوت نقي وعزل ضوضاء لتجربة استماع مميزة في أي مكان.",features:["عزل ضوضاء متقدم","عمر بطارية طويل","بلوتوث 5.3"],img:"./assets/img/product-headphones.webp"},
-  Laptop:{ar:"لابتوب",en:"Laptop",desc:"أداء قوي وشاشة مذهلة للعمل والدراسة والترفيه أينما كنت.",features:["معالج سريع","شاشة عالية الدقة","تصميم خفيف"],img:"./assets/img/product-laptop.webp"},
-  Mouse:{ar:"ماوس",en:"Mouse",desc:"دقة عالية وتصميم مريح للاستخدام اليومي الطويل.",features:["مستشعر دقيق","اتصال لاسلكي","بطارية تدوم"],img:"./assets/img/product-mouse.webp"},
-  Printer:{ar:"طابعة",en:"Printer",desc:"طباعة سريعة وواضحة بجودة احترافية للمنزل والمكتب.",features:["طباعة لاسلكية","دقة عالية","توفير في الحبر"],img:"./assets/img/product-printer.webp"}
- };
- const DEALER_COLORS={"Binglee":"#f59e0b","DXC Electronics":"#0ea5e9","Bobay":"#ef4444","Tech City":"#22c55e","Ez PC":"#a855f7","GH Computers":"#ec4899"};
+ const DEALER_COLORS={"Binglee":"#f59e0b","DXC Electronics":"#0ea5e9","Bobay":"#ef4444","Tech City":"#16a34a","Ez PC":"#8b5cf6","GH Computers":"#db2777"};
  const RATINGS={"Binglee":[4.7,"12K"],"DXC Electronics":[4.5,"8K"],"Bobay":[4.3,"6K"],"Tech City":[4.6,"9K"],"Ez PC":[4.2,"4K"],"GH Computers":[4.4,"7K"]};
-
- const root=document.documentElement;
  const apiPoints=window.API_POINTS||{products:"",pricing:""};
  const base={
   products:(localStorage.getItem("pricescope-products-url")??apiPoints.products??"").trim().replace(/\/+$/,""),
   pricing:(localStorage.getItem("pricescope-pricing-url")??apiPoints.pricing??"").trim().replace(/\/+$/,"")
  };
- const state={catalogue:[],current:null,priceCache:{},liveCatalog:false,livePricing:{}};
+ const state={cats:[...DEMO_PRODUCTS],priceCache:{},livePricing:{},live:false,cat:"",q:"",sort:"featured"};
+ const usd=n=>"$"+Number(n).toLocaleString("en-US");
+ const pn=s=>{const n=parseFloat(String(s).replace(/[^0-9.]/g,""));return isNaN(n)?Infinity:n};
+ const best=p=>Math.min(...p.offers.map(o=>o[1]));
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const stars=r=>{const f=Math.round(r);return "★".repeat(f)+"☆".repeat(5-f)};
+ const dc=d=>DEALER_COLORS[d]||"#64748b";
+ const ro=d=>RATINGS[d]||[4.0,"1K"];
+ const logo=d=>`<span class="dlogo" style="background:${dc(d)}">${esc((d||"D")[0].toUpperCase())}</span>`;
+ async function getJson(u){const r=await fetch(u,{headers:{Accept:"application/json"}});if(!r.ok)throw Error("HTTP "+r.status);return r.json()}
 
- // ---- Theme ----
- function applyTheme(t){root.setAttribute("data-theme",t);$("theme-icon").innerHTML=t==="dark"?ICONS.sun:ICONS.moon;localStorage.setItem("pricescope-theme",t)}
- applyTheme(new URLSearchParams(location.search).get("theme")||localStorage.getItem("pricescope-theme")||"dark");
- $("theme-toggle").addEventListener("click",()=>applyTheme(root.getAttribute("data-theme")==="dark"?"light":"dark"));
-
- // ---- Helpers ----
- function priceNumber(s){const n=parseFloat(String(s).replace(/[^0-9.]/g,""));return isNaN(n)?Infinity:n}
- function stars(r){const full=Math.round(r);let out="";for(let i=1;i<=5;i++)out+=i<=full?"★":"☆";return out}
- function meta(p){return PRODUCT_META[p]||{ar:p,en:p,desc:"",features:[],img:"./assets/img/product-headphones.webp"}}
- function dealerColor(d){return DEALER_COLORS[d]||"#64748b"}
- function ratingOf(d){return RATINGS[d]||[4.0,"1K"]}
- async function getJson(url){const res=await fetch(url,{headers:{Accept:"application/json"}});if(!res.ok)throw Error("HTTP "+res.status);return res.json()}
-
- // ---- Data ----
+ // ---- data ----
  async function loadCatalogue(){
-  $("catalogue-chip").textContent="الكتالوج · جاري الاتصال";
   try{
-   const payload=await getJson((base.products||"")+"/products");
-   const list=Array.isArray(payload.products)?payload.products:[];
-   if(!list.length)throw Error("Empty catalog");
-   state.catalogue=list;state.liveCatalog=true;
+   const j=await getJson((base.products||"")+"/products");
+   const l=Array.isArray(j.products)?j.products:[];if(!l.length)throw Error("empty");
+   state.cats=l;state.live=true;
    $("status-label").textContent="الخدمات متصلة";$("status-dot").className="online";
-   $("catalogue-chip").textContent="الكتالوج · API مباشر";$("catalogue-chip").classList.add("live");
-   $("product-service-state").textContent="متصلة";$("product-service-state").className="service-state good";
+   $("product-service-state").textContent="متصلة";$("product-service-state").className="state good";
   }catch{
-   state.catalogue=[...DEMO_PRODUCTS];state.liveCatalog=false;
-   $("status-label").textContent="وضع تجريبي";$("status-dot").className="offline";
-   $("catalogue-chip").textContent="الكتالوج · بيانات تجريبية";
-   $("product-service-state").textContent="وضع تجريبي";$("product-service-state").className="service-state";
+   state.live=false;$("status-label").textContent="وضع تجريبي";$("status-dot").className="offline";
+   $("product-service-state").textContent="وضع تجريبي";$("product-service-state").className="state";
   }
-  renderProductsGrid();fillCompareSelects();
-  // warm price cache for cards
-  state.catalogue.forEach(p=>loadPrices(p).then(()=>renderProductsGrid()));
  }
- async function loadPrices(product){
-  if(state.priceCache[product])return state.priceCache[product];
+ async function loadPrices(cat){
+  if(state.priceCache[cat])return state.priceCache[cat];
   try{
-   if(!base.pricing)throw Error("No pricing service URL");
-   const data=await getJson(base.pricing+"/allprice/"+encodeURIComponent(product));
-   if(!Array.isArray(data.prices)||!data.prices.length)throw Error("No prices");
-   state.priceCache[product]=data.prices.map(p=>({...p}));state.livePricing[product]=true;
-   $("pricing-service-state").textContent="متصلة";$("pricing-service-state").className="service-state good";
-  }catch{
-   state.priceCache[product]=(DEMO_PRICES[product]||[]).map(x=>({...x}));state.livePricing[product]=false;
+   if(!base.pricing)throw Error("no url");
+   const d=await getJson(base.pricing+"/allprice/"+encodeURIComponent(cat));
+   if(!Array.isArray(d.prices)||!d.prices.length)throw Error("none");
+   state.priceCache[cat]=d.prices.map(x=>({...x}));state.livePricing[cat]=true;
+   $("pricing-service-state").textContent="متصلة";$("pricing-service-state").className="state good";
+  }catch{state.priceCache[cat]=(DEMO_PRICES[cat]||[]).map(x=>({...x}));state.livePricing[cat]=false}
+  return state.priceCache[cat];
+ }
+ const visible=()=>PRODUCTS.filter(p=>state.cats.includes(p.cat));
+
+ // ---- cards ----
+ function card(p){
+  const a=document.createElement("a");a.className="card";a.href="#/product/"+p.id;
+  a.innerHTML=`<div class="card-img"><img src="${PHOTO(p)}" alt="${esc(p.brand+" "+p.name)}" loading="lazy" style="object-position:${p.pos||"center"}"></div>
+  <div class="card-body"><span class="brand-tag">${esc(p.brand)}</span><h3>${esc(p.name)}</h3>
+  <div class="rate"><span class="stars">${stars(p.rating)}</span><b>${p.rating.toFixed(1)}</b><small dir="ltr">(${p.reviews})</small></div>
+  <div class="price-line"><small>يبدأ من</small><b dir="ltr">${usd(best(p))}</b></div>
+  <span class="stores">${p.offers.length} متاجر</span></div>`;
+  return a;
+ }
+ function fillGrid(el,list){el.innerHTML="";list.forEach(p=>el.append(card(p)))}
+ function filtered(){
+  const q=state.q.trim().toLowerCase();
+  let l=visible().filter(p=>(!state.cat||p.cat===state.cat)&&(!q||(p.brand+" "+p.name+" "+CAT[p.cat].ar+" "+p.cat).toLowerCase().includes(q)));
+  if(state.sort==="low")l.sort((a,b)=>best(a)-best(b));else if(state.sort==="high")l.sort((a,b)=>best(b)-best(a));else l.sort((a,b)=>b.rating-a.rating);
+  return l;
+ }
+ function renderHome(){
+  const v=visible();
+  $("hero-cats").innerHTML=state.cats.filter(c=>CAT[c]).map(c=>`<a href="#/category/${c}">${svg(CAT[c].icon,18)}<span>${CAT[c].ar}</span></a>`).join("");
+  const stores=new Set();let offers=0;v.forEach(p=>p.offers.forEach(o=>{stores.add(o[0]);offers++}));
+  $("stat-products").textContent=v.length;$("stat-stores").textContent=stores.size;$("stat-offers").textContent=offers;
+  fillGrid($("home-grid"),[...v].sort((a,b)=>b.rating-a.rating).slice(0,8));
+ }
+ function renderList(){
+  $("cat-chips").innerHTML=`<button class="chip${state.cat?"":" on"}" data-c="">الكل</button>`+state.cats.filter(c=>CAT[c]).map(c=>`<button class="chip${state.cat===c?" on":""}" data-c="${c}">${svg(CAT[c].icon,16)}${CAT[c].ar}</button>`).join("");
+  document.querySelectorAll("#cat-chips .chip").forEach(b=>b.onclick=()=>{location.hash=b.dataset.c?"#/category/"+b.dataset.c:"#/products"});
+  const l=filtered();
+  $("list-title").textContent=state.q?`نتائج البحث عن "${state.q}"`:(state.cat?CAT[state.cat].ar:"كل المنتجات");
+  $("list-count").textContent=l.length+" منتج";
+  fillGrid($("list-grid"),l);$("no-results").classList.toggle("hidden",l.length>0);
+ }
+ $("sort-select").onchange=e=>{state.sort=e.target.value;renderList()};
+ $("top-search").onsubmit=e=>{e.preventDefault();state.q=$("search-input").value;state.cat="";if(location.hash==="#/products")route();else location.hash="#/products"};
+ $("search-input").addEventListener("input",e=>{if(!e.target.value&&state.q){state.q="";if(/^#\/products|^#\/category/.test(location.hash))renderList()}});
+
+ // ---- product ----
+ function offerRows(el,rows,key,val){
+  el.innerHTML="";const low=Math.min(...rows.map(r=>val(r)));
+  rows.forEach((r,i)=>{
+   const d=key(r),price=val(r),[rt,cnt]=ro(d),isB=price===low;
+   const row=document.createElement("div");row.className="offer"+(isB?" best":"");
+   row.innerHTML=`<div class="o-store">${logo(d)}<div><b>${esc(d)}</b><small>موزع معتمد</small></div></div>
+   <div class="o-rate"><span class="stars">${stars(rt)}</span> <small dir="ltr">${rt.toFixed(1)} (${cnt})</small></div>
+   <div class="o-stock">متوفر</div>
+   <div class="o-price"><b dir="ltr">${usd(price)}</b>${isB?'<span class="best-tag">أفضل سعر</span>':`<small dir="ltr">+${usd(price-low)}</small>`}</div>
+   <button class="btn ${isB?"primary":"ghost"} sm" type="button">زيارة المتجر</button>`;
+   row.querySelector("button").onclick=()=>{$("offers-chip").textContent="روابط المتاجر تجريبية في نسخة العرض"};
+   el.append(row);
+  });
+ }
+ function spark(p){
+  const b=best(p),pts=[];let s=p.id.length*7;
+  for(let i=0;i<12;i++){s=(s*9301+49297)%233280;pts.push(b*(1.12-0.12*(i/11)+(s/233280-0.5)*0.05))}
+  pts[11]=b;const mx=Math.max(...pts),mn=Math.min(...pts),W=600,H=120;
+  const xy=pts.map((v,i)=>[10+i*(W-20)/11,10+(H-20)*(1-(v-mn)/((mx-mn)||1))]);
+  const path=xy.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
+  $("spark").innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${path} L${W-10} ${H} L10 ${H} Z" fill="rgba(37,99,235,.10)"/><path d="${path}" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${xy[11][0]}" cy="${xy[11][1]}" r="4.5" fill="#2563eb"/></svg><div class="spark-l"><span>قبل 12 أسبوع</span><span>اليوم: <b dir="ltr">${usd(b)}</b></span></div>`;
+ }
+ async function showProduct(id){
+  const p=PRODUCTS.find(x=>x.id===id);if(!p){location.hash="#/products";return}
+  document.title=p.brand+" "+p.name+" | PriceScope";
+  const sorted=[...p.offers].sort((a,b)=>a[1]-b[1]);
+  $("crumb-cat").textContent=CAT[p.cat].ar;$("crumb-cat").href="#/category/"+p.cat;$("crumb-name").textContent=p.brand+" "+p.name;
+  $("product-img").src=PHOTO(p);$("product-img").alt=p.brand+" "+p.name;
+  $("product-credit").innerHTML=`صورة: <a href="${p.credit.url}" target="_blank" rel="noopener">${esc(p.credit.author)}</a> · ${esc(p.credit.license)}`;
+  $("product-brand").textContent=p.brand;$("product-title").textContent=p.name;
+  $("product-rate").innerHTML=`<span class="stars">${stars(p.rating)}</span><b>${p.rating.toFixed(1)}</b><small dir="ltr">(${p.reviews} تقييم)</small>`;
+  $("product-desc").textContent=p.desc;
+  $("best-price").textContent=usd(sorted[0][1]);$("best-store").textContent=sorted[0][0];
+  $("best-visit").onclick=e=>{e.preventDefault();$("offers-chip").textContent="روابط المتاجر تجريبية في نسخة العرض";document.getElementById("offer-rows").scrollIntoView({behavior:"smooth",block:"center"})};
+  $("product-specs").innerHTML=p.specs.map(s=>`<li>${esc(s)}</li>`).join("");
+  $("offers-chip").textContent=sorted.length+" متاجر · أسعار تجريبية";
+  offerRows($("offer-rows"),sorted,r=>r[0],r=>r[1]);
+  spark(p);
+  fillGrid($("related-grid"),visible().filter(x=>x.cat===p.cat&&x.id!==p.id).concat(visible().filter(x=>x.cat!==p.cat)).slice(0,4));
+  
+ }
+
+ // ---- compare ----
+ function fillCompareSelect(sel){const s=$("compare-product");s.innerHTML="";visible().forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.brand+" "+p.name;s.append(o)});if(sel)s.value=sel}
+ function renderCompare(id,dealer){
+  const p=PRODUCTS.find(x=>x.id===id)||visible()[0];if(!p)return;
+  $("compare-product").value=p.id;
+  const sorted=[...p.offers].sort((a,b)=>a[1]-b[1]);
+  const f=$("dealer-filter");const prev=dealer!==undefined?dealer:f.value;
+  f.innerHTML='<option value="">كل المتاجر</option>'+sorted.map(o=>`<option value="${esc(o[0])}">${esc(o[0])}</option>`).join("");
+  f.value=sorted.some(o=>o[0]===prev)?prev:"";
+  $("compare-card").innerHTML=`<img src="${PHOTO(p)}" alt="${esc(p.name)}"><div><span class="brand-tag">${esc(p.brand)}</span><h3>${esc(p.name)}</h3><div class="rate"><span class="stars">${stars(p.rating)}</span><b>${p.rating.toFixed(1)}</b></div></div><div class="cc-price"><small>أفضل سعر</small><b dir="ltr">${usd(sorted[0][1])}</b><span>${esc(sorted[0][0])}</span></div><a class="btn ghost" href="#/product/${p.id}">تفاصيل المنتج</a>`;
+  const rows=f.value?sorted.filter(o=>o[0]===f.value):sorted,low=sorted[0][1];
+  $("compare-tbody").innerHTML=rows.map(o=>{const [rt,c]=ro(o[0]);const isB=o[1]===low;
+   return `<tr class="${isB?"best-row":""}"><td><div class="cell-store">${logo(o[0])}<span>${esc(o[0])}</span></div></td><td class="cell-price" dir="ltr">${usd(o[1])}${isB?' <span class="best-tag">أفضل سعر</span>':""}</td><td dir="ltr">${isB?"-":"+"+usd(o[1]-low)}</td><td><span class="good-dot">متوفر</span></td><td><span class="stars">★</span> <span dir="ltr">${rt.toFixed(1)} (${c})</span></td></tr>`}).join("");
+ }
+ $("compare-product").onchange=e=>{location.hash="#/compare/"+e.target.value};
+ $("dealer-filter").onchange=()=>renderCompare($("compare-product").value);
+
+ // ---- about / settings ----
+ $("credits").innerHTML=PRODUCTS.map(p=>`<li>${esc(p.brand+" "+p.name)}: <a href="${p.credit.url}" target="_blank" rel="noopener">${esc(p.credit.author)}</a>, ${esc(p.credit.license)}</li>`).join("");
+ async function renderApiCats(){
+  const el=$("api-cats");el.innerHTML="";
+  for(const c of state.cats){
+   const rows=[...(await loadPrices(c))].sort((x,y)=>pn(x.value)-pn(y.value));
+   const d=document.createElement("div");d.className="api-cat";
+   d.innerHTML=`<h4>${esc(CAT[c]?CAT[c].ar:c)} <small>${state.livePricing[c]?"API مباشر":"عينة تجريبية"}</small></h4>`+rows.map(r=>`<div><span>${esc(r.key)}</span><b dir="ltr">${esc(r.value)}</b></div>`).join("");
+   el.append(d);
   }
-  return state.priceCache[product];
  }
+ const toggleSettings=()=>{const el=$("connections"),show=el.classList.contains("hidden");el.classList.toggle("hidden",!show);if(show){$("products-url").value=base.products;$("pricing-url").value=base.pricing}};
+ $("settings-toggle").onclick=toggleSettings;$("close-settings").onclick=toggleSettings;
+ $("save-settings").onclick=()=>{localStorage.setItem("pricescope-products-url",$("products-url").value.trim().replace(/\/+$/,""));localStorage.setItem("pricescope-pricing-url",$("pricing-url").value.trim().replace(/\/+$/,""));location.hash="#/home";location.reload()};
+ $("reset-settings").onclick=()=>{localStorage.removeItem("pricescope-products-url");localStorage.removeItem("pricescope-pricing-url");location.hash="#/home";location.reload()};
 
- // ---- Home: product cards ----
- function minPrice(p){const list=state.priceCache[p];if(!list||!list.length)return null;return Math.min(...list.map(x=>priceNumber(x.value)))}
- function renderProductsGrid(){
-  const q=($("search-input").value||"").trim().toLowerCase();
-  const grid=$("products-grid");grid.innerHTML="";
-  let shown=0;
-  state.catalogue.forEach(p=>{
-   const m=meta(p);
-   if(q&&!(m.ar.toLowerCase().includes(q)||m.en.toLowerCase().includes(q)))return;
-   shown++;
-   const card=document.createElement("div");card.className="category-card";
-   const img=document.createElement("img");img.src=m.img;img.alt=m.ar;img.loading="lazy";
-   const name=document.createElement("span");name.className="cat-name";name.textContent=m.ar;
-   const price=document.createElement("span");price.className="cat-price";
-   const low=minPrice(p);
-   price.innerHTML=low!==null&&low!==Infinity?`<small>يبدأ من</small> <span dir="ltr">$${low.toLocaleString("en-US")}</span>`:"<small>السعر عند المقارنة</small>";
-   const btn=document.createElement("button");btn.className="cat-btn";btn.type="button";btn.innerHTML='<i class="ic">'+ICONS.scale+'</i> مقارنة الأسعار';
-   btn.addEventListener("click",()=>{location.hash="#/product/"+encodeURIComponent(p)});
-   const imgBtn=document.createElement("button");imgBtn.className="card-hit";imgBtn.type="button";imgBtn.setAttribute("aria-label",m.ar);
-   card.append(img,name,price,btn);
-   card.addEventListener("click",e=>{if(e.target===btn)return;location.hash="#/product/"+encodeURIComponent(p)});
-   grid.append(card);
-  });
-  $("no-results").classList.toggle("hidden",shown>0);
- }
- $("search-input").addEventListener("input",renderProductsGrid);
-
- // ---- Product detail ----
- async function showProduct(product){
-  state.current=product;
-  const m=meta(product);
-  $("product-img").src=m.img;$("product-img").alt=m.ar;
-  $("product-img-caption").textContent=m.en;
-  $("product-title").textContent=m.ar;
-  $("product-en").textContent=m.en;
-  $("product-desc").textContent=m.desc;
-  const chips=$("product-features");chips.innerHTML="";
-  m.features.forEach(f=>{const s=document.createElement("span");s.textContent=f;chips.append(s)});
-  $("product-range").textContent="…";
-  $("dealers-chip").textContent="جاري تحميل الأسعار";
-  $("dealer-rows").innerHTML="";
-  const prices=await loadPrices(product);
-  const sorted=[...prices].sort((a,b)=>priceNumber(a.value)-priceNumber(b.value));
-  if(sorted.length){
-   const vals=sorted.map(x=>priceNumber(x.value));
-   $("product-range").textContent="$"+Math.min(...vals).toLocaleString("en-US")+" – $"+Math.max(...vals).toLocaleString("en-US");
-  }else{$("product-range").textContent=""}
-  $("dealers-chip").textContent=(state.livePricing[product]?"API مباشر · ":"بيانات تجريبية · ")+sorted.length+" وكلاء";
-  renderDealerRows(sorted);
- }
- function renderDealerRows(sorted){
-  const wrap=$("dealer-rows");wrap.innerHTML="";
-  const low=sorted.length?priceNumber(sorted[0].value):Infinity;
-  sorted.forEach((item,i)=>{
-   const isBest=priceNumber(item.value)===low;
-   const [rating,count]=ratingOf(item.key);
-   const row=document.createElement("div");row.className="dealer-row"+(isBest?" best":"");row.style.animationDelay=i*60+"ms";
-   const logo=document.createElement("span");logo.className="dealer-logo";logo.style.background=dealerColor(item.key);logo.textContent=(item.key||"D")[0].toUpperCase();
-   const nameBox=document.createElement("div");nameBox.className="dealer-idname";
-   const name=document.createElement("div");name.className="dealer-name";name.textContent=item.key||"موزع";
-   const sub=document.createElement("div");sub.className="dealer-sub";sub.textContent="موزع معتمد";
-   nameBox.append(name,sub);
-   const priceBox=document.createElement("div");
-   const price=document.createElement("div");price.className="dealer-price";price.textContent=item.value;
-   priceBox.append(price);
-   if(isBest){const tag=document.createElement("span");tag.className="best-tag";tag.textContent="✦ أفضل سعر";priceBox.append(tag)}
-   const avail=document.createElement("span");avail.className="avail-badge";avail.textContent="متوفر ✓";
-   const ratingBox=document.createElement("div");ratingBox.className="dealer-rating";
-   const starsEl=document.createElement("span");starsEl.className="stars-row";starsEl.textContent=stars(rating)+" "+rating.toFixed(1);
-   const num=document.createElement("span");num.className="rating-num";num.innerHTML='تقييم <bdi dir="ltr">('+count+')</bdi>';
-   ratingBox.append(starsEl,num);
-   const visit=document.createElement("button");visit.className="visit-btn";visit.type="button";visit.textContent="زيارة المتجر ↗";visit.title="رابط تجريبي لأغراض العرض";
-   visit.addEventListener("click",()=>{$("dealers-chip").textContent="روابط زيارة المتاجر تجريبية في نسخة العرض"});
-   row.append(logo,nameBox,priceBox,avail,ratingBox,visit);
-   wrap.append(row);
-  });
- }
- $("back-to-products").addEventListener("click",()=>{location.hash="#/products"});
- $("goto-compare").addEventListener("click",()=>{if(state.current)location.hash="#/compare/"+encodeURIComponent(state.current)});
-
- // ---- Compare ----
- function fillCompareSelects(){
-  const sel=$("compare-product");sel.innerHTML="";
-  state.catalogue.forEach(p=>{const op=document.createElement("option");op.value=p;op.textContent=meta(p).ar+" · "+p;sel.append(op)});
-  if(state.current)sel.value=state.current;
- }
- async function renderCompare(product){
-  if(!product)return;
-  const prices=await loadPrices(product);
-  const sorted=[...prices].sort((a,b)=>priceNumber(a.value)-priceNumber(b.value));
-  const filter=$("dealer-filter");
-  const prev=filter.value;filter.innerHTML="";
-  const all=document.createElement("option");all.value="";all.textContent="جميع الوكلاء";filter.append(all);
-  sorted.forEach(x=>{const op=document.createElement("option");op.value=x.key;op.textContent=x.key;filter.append(op)});
-  filter.value=[...filter.options].some(o=>o.value===prev)?prev:"";
-  drawCompareTable(sorted,filter.value);
- }
- function drawCompareTable(sorted,dealer){
-  const tbody=$("compare-tbody");tbody.innerHTML="";
-  const rows=dealer?sorted.filter(x=>x.key===dealer):sorted;
-  $("table-dealer-label").textContent=dealer||"جميع الوكلاء";
-  const low=rows.length?Math.min(...rows.map(x=>priceNumber(x.value))):Infinity;
-  rows.forEach(item=>{
-   const isBest=priceNumber(item.value)===low;
-   const [rating,count]=ratingOf(item.key);
-   const tr=document.createElement("tr");if(isBest)tr.className="best-row";
-   const tdD=document.createElement("td");
-   const cell=document.createElement("div");cell.className="cell-dealer";
-   const logo=document.createElement("span");logo.className="dealer-logo";logo.style.background=dealerColor(item.key);logo.textContent=(item.key||"D")[0].toUpperCase();
-   const nm=document.createElement("span");nm.textContent=item.key;
-   cell.append(logo,nm);tdD.append(cell);
-   const tdP=document.createElement("td");tdP.className="cell-price";tdP.textContent=item.value+(isBest?" ✦":"");
-   const tdA=document.createElement("td");const badge=document.createElement("span");badge.className="avail-badge";badge.textContent="متوفر ✓";tdA.append(badge);
-   const tdR=document.createElement("td");tdR.innerHTML=`<span class="stars-row" dir="ltr">★ ${rating.toFixed(1)}</span> <span class="rating-num" dir="ltr">(${count})</span>`;
-   tr.append(tdD,tdP,tdA,tdR);tbody.append(tr);
-  });
-  if(!rows.length){const tr=document.createElement("tr");const td=document.createElement("td");td.colSpan=4;td.textContent="لا توجد أسعار متاحة لهذا المنتج.";td.style.textAlign="center";td.style.color="var(--muted)";tr.append(td);tbody.append(tr)}
- }
- $("compare-product").addEventListener("change",e=>renderCompare(e.target.value));
- $("dealer-filter").addEventListener("change",()=>{const p=$("compare-product").value;renderCompare(p)});
-
- // ---- Settings ----
- function toggleSettings(){const panel=$("connections");const visible=panel.classList.contains("hidden");panel.classList.toggle("hidden",!visible);$("settings-toggle").setAttribute("aria-expanded",String(visible));if(visible){$("products-url").value=base.products;$("pricing-url").value=base.pricing;panel.scrollIntoView({behavior:"smooth",block:"nearest"})}}
- $("settings-toggle").addEventListener("click",toggleSettings);
- $("close-settings").addEventListener("click",toggleSettings);
- $("save-settings").addEventListener("click",()=>{localStorage.setItem("pricescope-products-url",$("products-url").value.trim().replace(/\/+$/,""));localStorage.setItem("pricescope-pricing-url",$("pricing-url").value.trim().replace(/\/+$/,""));location.hash="#/home";location.reload()});
- $("reset-settings").addEventListener("click",()=>{localStorage.removeItem("pricescope-products-url");localStorage.removeItem("pricescope-pricing-url");location.hash="#/home";location.reload()});
-
- // ---- Router ----
- const VIEWS=["home","product","compare","about"];
+ // ---- router ----
+ const VIEWS=["home","products","product","compare","about"];
  function showView(v){VIEWS.forEach(x=>$("view-"+x).classList.toggle("hidden",x!==v));
-  document.querySelectorAll(".nav-links a").forEach(a=>a.classList.toggle("active",a.dataset.nav===v||(v==="product"&&a.dataset.nav==="products")));
-  window.scrollTo({top:0,behavior:"smooth"});
- }
+  const nav=v==="product"?"products":v;document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active",a.dataset.nav===nav));window.scrollTo(0,0)}
  async function route(){
-  const h=location.hash||"#/home";
-  const parts=h.replace(/^#\//,"").split("/").map(decodeURIComponent);
+  const parts=(location.hash||"#/home").replace(/^#\//,"").split("/").map(decodeURIComponent);
   const page=parts[0]||"home";
+  document.title="PriceScope | قارن الأسعار بذكاء";
   if(page==="product"&&parts[1]){showView("product");await showProduct(parts[1]);return}
-  if(page==="compare"){showView("compare");fillCompareSelects();const p=parts[1]||state.current||state.catalogue[0];if(p){$("compare-product").value=p;await renderCompare(p)}return}
-  if(page==="about"){showView("about");return}
-  if(page==="products"){showView("home");document.getElementById("products-anchor").scrollIntoView({behavior:"smooth"});return}
-  showView("home");
+  if(page==="compare"){showView("compare");fillCompareSelect();renderCompare(parts[1]||visible()[0].id);return}
+  if(page==="category"&&parts[1]){state.cat=parts[1];state.q="";$("search-input").value="";showView("products");renderList();return}
+  if(page==="products"){state.cat="";showView("products");renderList();return}
+  if(page==="about"){showView("about");renderApiCats();return}
+  showView("home");renderHome();
  }
  window.addEventListener("hashchange",route);
-
- // ---- Init ----
- (async()=>{await loadCatalogue();await route()})();
+ (async()=>{await loadCatalogue();route();state.cats.forEach(c=>loadPrices(c))})();
 })();
