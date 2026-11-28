@@ -185,7 +185,7 @@
  $("dealer-filter").onchange=()=>renderCompare($("compare-product").value);
 
  // ---- about / settings ----
- $("credits").innerHTML=PRODUCTS.map(p=>`<li>${esc(p.brand+" "+p.name)}: <a href="${p.credit.url}" target="_blank" rel="noopener">${esc(p.credit.author)}</a>, ${esc(p.credit.license)}</li>`).join("");
+ $("credits").innerHTML="صور المنتجات من Wikimedia Commons بتراخيص حرة: "+PRODUCTS.map(p=>`<a href="${p.credit.url}" target="_blank" rel="noopener">${esc(p.brand+" "+p.name)}</a> (${esc(p.credit.author)}, ${esc(p.credit.license)})`).join(" · ");
  async function renderApiCats(){
   const el=$("api-cats");el.innerHTML="";
   for(const c of state.cats){
@@ -195,10 +195,6 @@
    el.append(d);
   }
  }
- const toggleSettings=()=>{const el=$("connections"),show=el.classList.contains("hidden");el.classList.toggle("hidden",!show);if(show){$("products-url").value=base.products;$("pricing-url").value=base.pricing}};
- $("settings-toggle").onclick=toggleSettings;$("close-settings").onclick=toggleSettings;
- $("save-settings").onclick=()=>{localStorage.setItem("pricescope-products-url",$("products-url").value.trim().replace(/\/+$/,""));localStorage.setItem("pricescope-pricing-url",$("pricing-url").value.trim().replace(/\/+$/,""));location.hash="#/home";location.reload()};
- $("reset-settings").onclick=()=>{localStorage.removeItem("pricescope-products-url");localStorage.removeItem("pricescope-pricing-url");location.hash="#/home";location.reload()};
 
  // ---- router ----
  const VIEWS=["home","products","product","compare","about"];
