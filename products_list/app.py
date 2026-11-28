@@ -3,32 +3,19 @@ from pathlib import Path
 import json
 import os
 
-from flask import Flask, jsonify, send_from_directory
+from flask import Flask, jsonify
 from flask_cors import CORS
 
 app = Flask(__name__)
 CORS(app)
 
 DATA_FILE = Path(__file__).with_name("products.json")
-FRONTEND_DIR = Path(__file__).with_name("static")
 
 
 def load_products():
     """Load the product catalogue from the bundled JSON data file."""
     with DATA_FILE.open(encoding="utf-8") as product_file:
         return json.load(product_file).get("products", [])
-
-
-@app.get("/")
-def frontend():
-    return send_from_directory(FRONTEND_DIR, "index.html")
-
-
-@app.get("/<path:asset_path>")
-def frontend_assets(asset_path):
-    if asset_path in {"styles.css", "app.js"}:
-        return send_from_directory(FRONTEND_DIR, asset_path)
-    return jsonify({"message": "Not found"}), 404
 
 
 @app.get("/health")
