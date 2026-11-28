@@ -1,3 +1,4 @@
+// Adapted from IBM Developer Skills Network course starter; modified for portfolio learning by repository owner (November 2026).
 const express = require("express");
 const cors = require("cors");
 
