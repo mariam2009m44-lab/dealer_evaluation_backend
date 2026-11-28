@@ -359,3 +359,13 @@ body.noscroll{overflow:hidden}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.card{transform:none!important}.mq{flex-wrap:wrap;width:auto}.home-stores{-webkit-mask-image:none;mask-image:none}}
 
 .deal-save{position:absolute;inset-inline-end:10px;bottom:10px;margin:0;background:var(--good,#16a34a);color:#fff;font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:2}
+
+#install-sheet{position:fixed;inset-inline:0;bottom:0;z-index:60;padding:12px;display:flex;justify-content:center;pointer-events:none}
+#install-sheet .sheet-card{pointer-events:auto;display:flex;gap:12px;align-items:center;background:#0f172a;color:#f8fafc;border-radius:18px;padding:14px 16px;max-width:560px;width:100%;box-shadow:0 12px 40px rgba(15,23,42,.35);animation:sheetup .4s ease}
+#install-sheet img{border-radius:14px;flex-shrink:0}
+#install-sheet .sheet-t{flex:1;min-width:0}
+#install-sheet .sheet-t b{font-size:.95rem}
+#install-sheet .sheet-t p{margin:2px 0 0;font-size:.8rem;color:#cbd5e1}
+#install-sheet .sheet-a{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+#install-sheet .btn.ghost{color:#e2e8f0;border-color:#334155}
+@keyframes sheetup{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}

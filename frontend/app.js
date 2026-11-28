@@ -382,7 +382,22 @@ const PriceLayer={data:{},updated:null,
  let deferredInstall=null;
  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("install-btn").classList.remove("hidden")});
  $("install-btn").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch{}deferredInstall=null;$("install-btn").classList.add("hidden")};
- window.addEventListener("appinstalled",()=>{deferredInstall=null;$("install-btn").classList.add("hidden")});
+ window.addEventListener("appinstalled",()=>{deferredInstall=null;$("install-btn").classList.add("hidden");hideSheet(3650)});
+ // install banner: first visits, after a moment; dismissed state remembered for 7 days
+ const SHEET_DAYS=7;
+ const sheetDismissed=()=>{try{const t=+localStorage.getItem("pricescope-sheet-dismissed")||0;return Date.now()-t<SHEET_DAYS*864e5}catch{return false}};
+ function hideSheet(){$("install-sheet").classList.add("hidden");try{localStorage.setItem("pricescope-sheet-dismissed",String(Date.now()))}catch{}}
+ const inStandalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent);
+ function maybeSheet(){
+  if(inStandalone||sheetDismissed())return;
+  if(!deferredInstall&&!isIOS)return;
+  if(isIOS){$("sheet-msg").classList.add("hidden");$("sheet-ios").classList.remove("hidden");$("sheet-install").classList.add("hidden")}
+  $("install-sheet").classList.remove("hidden");
+ }
+ setTimeout(maybeSheet,4000);
+ $("sheet-dismiss").onclick=()=>hideSheet();
+ $("sheet-install").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch{}deferredInstall=null;$("install-btn").classList.add("hidden");hideSheet()};
  Fav.load();Fav.badge();Cmp.load();Cmp.tray();
  $("tray-clear").onclick=()=>{Cmp.clear();toast("اتفضّت المقارنة")};
  (async()=>{await PriceLayer.load();route()})();

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=15">
+<link rel="stylesheet" href="./styles.css?v=16">
 </head>
 <body>
 <header class="topbar">
@@ -174,9 +174,24 @@ window.AFFILIATE = {
   jumia:  { wrap: '' }
 };
 </script>
-<script src="./app.js?v=15"></script>
+<script src="./app.js?v=16"></script>
 <script>
 if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(()=>{})});
 </script>
+
+<div id="install-sheet" class="hidden" role="dialog" aria-label="تثبيت التطبيق">
+  <div class="sheet-card">
+    <img src="./assets/icons/icon-192.png" alt="" width="56" height="56">
+    <div class="sheet-t">
+      <b>تطبيق PriceScope</b>
+      <p id="sheet-msg">تصفح أسرع من الشاشة الرئيسية. التثبيت مجاني وياخد ثواني.</p>
+      <p id="sheet-ios" class="hidden">من زر المشاركة <b>⎋</b> في المتصفح، اختيار «إضافة إلى الشاشة الرئيسية».</p>
+    </div>
+    <div class="sheet-a">
+      <button class="btn primary sm" id="sheet-install" type="button">تثبيت التطبيق</button>
+      <button class="btn ghost sm" id="sheet-dismiss" type="button">ليس الآن</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
