@@ -165,8 +165,9 @@ const PriceLayer={data:{},updated:null,
   $("hero-cats").innerHTML=state.cats.filter(c=>CAT[c]).map(c=>`<a href="#/category/${c}">${svg(CAT[c].icon,18)}<span>${CAT[c].ar}</span></a>`).join("");
   countUp($("stat-products"),v.length);countUp($("stat-stores"),STORES.length);countUp($("stat-offers"),v.length*STORES.length);
   fillGrid($("home-grid"),v);
-  const deals=v.map(p=>{const l=PriceLayer.all(p.id).filter(x=>x.e);return l.length>1?{p,save:Math.max(...l.map(x=>x.e.price))-Math.min(...l.map(x=>x.e.price))}:null}).filter(Boolean).sort((a,b)=>b.save-a.save).slice(0,4).map(x=>x.p);
-  $("deals-sec").classList.toggle("hidden",!deals.length);fillGrid($("deals-grid"),deals);
+  const deals=v.map(p=>{const l=PriceLayer.all(p.id).filter(x=>x.e);return l.length>1?{p,save:Math.max(...l.map(x=>x.e.price))-Math.min(...l.map(x=>x.e.price))}:null}).filter(Boolean).sort((a,b)=>b.save-a.save).slice(0,4);
+  $("deals-sec").classList.toggle("hidden",!deals.length);fillGrid($("deals-grid"),deals.map(x=>x.p));
+  [...$("deals-grid").children].forEach((c,i)=>{const s=deals[i]&&deals[i].save;if(s>0){const b=document.createElement("span");b.className="deal-save";b.textContent="وفر "+fmt(s);const m=c.querySelector(".card-img");if(m)m.append(b)}});
   let rec=[];try{rec=JSON.parse(localStorage.getItem("pricescope-recent")||"[]")}catch{}
   rec=rec.map(id=>PRODUCTS.find(p=>p.id===id)).filter(p=>p&&v.includes(p)).slice(0,4);
   $("recent-sec").classList.toggle("hidden",!rec.length);fillGrid($("recent-grid"),rec);

@@ -357,3 +357,5 @@ body.noscroll{overflow:hidden}
 .anim .tray:not(.hidden){animation:trayup .35s var(--ease)}
 @keyframes trayup{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.card{transform:none!important}.mq{flex-wrap:wrap;width:auto}.home-stores{-webkit-mask-image:none;mask-image:none}}
+
+.deal-save{position:absolute;inset-inline-end:10px;bottom:10px;background:var(--good,#16a34a);color:#fff;font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:2}
