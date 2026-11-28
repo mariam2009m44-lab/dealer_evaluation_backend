@@ -165,20 +165,6 @@
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>
-// Affiliate settings (see AFFILIATE.md). Leave empty until the programs approve you.
-// amazon.tag = your Amazon Associates tracking ID. wrap = a tracking-link template containing {url} (for Jumia/Noon/networks).
-window.AFFILIATE = {
-  amazon: { tag: '' },
-  noon:   { wrap: '' },
-  jumia:  { wrap: '' }
-};
-</script>
-<script src="./app.js?v=16"></script>
-<script>
-if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(()=>{})});
-</script>
-
 <div id="install-sheet" class="hidden" role="dialog" aria-label="تثبيت التطبيق">
   <div class="sheet-card">
     <img src="./assets/icons/icon-192.png" alt="" width="56" height="56">
@@ -193,5 +179,20 @@ if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.se
     </div>
   </div>
 </div>
+
+<script>
+// Affiliate settings (see AFFILIATE.md). Leave empty until the programs approve you.
+// amazon.tag = your Amazon Associates tracking ID. wrap = a tracking-link template containing {url} (for Jumia/Noon/networks).
+window.AFFILIATE = {
+  amazon: { tag: '' },
+  noon:   { wrap: '' },
+  jumia:  { wrap: '' }
+};
+</script>
+<script src="./app.js?v=16"></script>
+<script>
+if("serviceWorker" in navigator)window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js").catch(()=>{})});
+</script>
+
 </body>
 </html>
