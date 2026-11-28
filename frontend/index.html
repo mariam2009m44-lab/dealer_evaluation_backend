@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=11">
+<link rel="stylesheet" href="./styles.css?v=12">
 </head>
 <body>
 <header class="topbar">
@@ -23,7 +23,7 @@
       <a href="#/home" data-nav="home">الرئيسية</a>
       <a href="#/products" data-nav="products">المنتجات</a>
       <a href="#/compare" data-nav="compare">المقارنة</a>
-      <a href="#/about" data-nav="about">عن المشروع</a>
+      <a href="#/about" data-nav="about">عن برايس سكوب</a>
     </nav>
     <button class="cart-btn" id="fav-btn" type="button" aria-label="المفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><span id="fav-count" class="hidden">0</span></button>
     <button class="cart-btn" id="cart-btn" type="button" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/></svg><span id="cart-count" class="hidden">0</span></button>
@@ -131,20 +131,19 @@
 <!-- ABOUT -->
 <section id="view-about" class="view hidden">
   <div class="wrap narrow">
-    <div class="crumbs"><a href="#/home">الرئيسية</a> / <span>عن المشروع</span></div>
+    <div class="crumbs"><a href="#/home">الرئيسية</a> / <span>عن برايس سكوب</span></div>
     <h2>عن برايس سكوب</h2>
-    <p class="lead">برايس سكوب بيقارن أسعار نفس المنتج في أمازون ونون وجوميا ويطلعلك الأرخص، وبعدين بيوديك لصفحة المنتج في المتجر تكمّلي الشراء من هناك. مفيش مدفوعات ولا بيانات بطاقة على الموقع نفسه.</p>
+    <p class="lead">برايس سكوب بيوفّر عليكي لفّ المتاجر: بنقارن سعر نفس المنتج في أمازون ونون وجوميا ونطلعلك الأرخص في ثواني، وبعدها بنوديكي لصفحة المنتج في المتجر تكمّلي الشراء من هناك. مفيش مدفوعات ولا بيانات بطاقة على الموقع نفسه.</p>
     <h3>الأسعار بتيجي منين؟</h3>
-    <p class="small">كل سعر معروض هو سعر إرشادي اتأكدنا منه بإيدنا من صفحة المنتج في المتجر، ومكتوب جنبه تاريخ آخر تحديث. مفيش أسعار متخمّنة ولا بتتسحب أوتوماتيك. لو مفيش سعر متأكد منه لمتجر معيّن بنقول "غير متوفر حالياً" بدل ما نعرض رقم مش مضمون.</p>
-    <h3>الصور واللوجوهات</h3>
-    <p class="small">صور المنتجات صور حقيقية مرخّصة للاستخدام الحر من ويكيميديا كومونز، ولوجوهات المتاجر من مصادرها الرسمية أو الحرة. كل الحقوق محفوظة لأصحابها وموثّقة في ملف CREDITS في المستودع.</p>
-    <div class="tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
+    <p class="small">كل سعر معروض هو سعر إرشادي اتأكدنا منه من صفحة المنتج في المتجر، ومكتوب جنبه تاريخ آخر تحديث. مفيش أسعار متخمّنة ولا بتتسحب أوتوماتيك. لو مفيش سعر متأكد منه لمتجر معيّن بنقول "غير متوفر حالياً" بدل ما نعرض رقم مش مضمون.</p>
+    <h3>إزاي تستخدميه؟</h3>
+    <p class="small">دوّري على المنتج، قارني الأسعار والمواصفات (وتقدري تقارني لحد 3 منتجات جنب بعض)، احفظي اللي عاجبك في المفضلة بالقلب، وبعدين اطلبي من المتجر الأرخص وهنوديكي لصفحة المنتج عنده مباشرة.</p>
   </div>
 </section>
 </main>
 
 <footer class="footer"><div class="wrap">
-  <span>PriceScope · مشروع بورتفوليو بمعمارية الخدمات المصغّرة</span>
+  <span>PriceScope · قارني الأسعار واطلبي من المتجر الأرخص</span>
   <span>بعض الروابط روابط شراكة: قد نحصل على عمولة عند الشراء دون أي تكلفة إضافية عليك. أسماء المتاجر والعلامات ملك لأصحابها.</span>
 </div></footer>
 
@@ -158,10 +157,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-//Deployed backend endpoints. Leave empty to use demo data.
-const API_PRODUCTS = ''; // مثال: 'https://product-catalogue.xxxx.eu-de.codeengine.appdomain.cloud'
-const API_PRICING  = ''; // مثال: 'https://dealer-pricing.xxxx.eu-de.codeengine.appdomain.cloud'
-window.API_POINTS = { products: API_PRODUCTS, pricing: API_PRICING };
 // Affiliate settings (see AFFILIATE.md). Leave empty until the programs approve you.
 // amazon.tag = your Amazon Associates tracking ID. wrap = a tracking-link template containing {url} (for Jumia/Noon/networks).
 window.AFFILIATE = {
@@ -170,6 +165,6 @@ window.AFFILIATE = {
   jumia:  { wrap: '' }
 };
 </script>
-<script src="./app.js?v=11"></script>
+<script src="./app.js?v=12"></script>
 </body>
 </html>
