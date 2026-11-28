@@ -1,12 +1,13 @@
-FROM python:3.8-slim-buster
+FROM python:3.11-slim
 
+WORKDIR /app
 
-WORKDIR /python-docker
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-COPY requirements.txt requirements.txt
-COPY products.json products.json
-RUN pip3 install -r requirements.txt
+COPY app.py products.json ./
 
-COPY . .
+ENV PORT=5000
+EXPOSE 5000
 
-CMD [ "python3", "-m" , "flask", "run", "--host=0.0.0.0"]
+CMD ["python", "app.py"]
