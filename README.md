@@ -74,7 +74,7 @@ python -m venv .venv
 source .venv/bin/activate
 # Windows PowerShell:
 # .venv\\Scripts\\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements.txt pytest
 python app.py
 ``
 
@@ -108,7 +108,7 @@ docker run --rm -p 8080:8080 -e PORT=8080 dealer-pricing:local
 
 ## Tests
 
-Run the Python test suite from `products_list/`:
+Install the test runner along with the service dependencies, then run the Python test suite from `products_list/`:
 
 ```bash
 python -m pytest
