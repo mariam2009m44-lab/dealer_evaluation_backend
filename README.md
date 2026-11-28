@@ -187,4 +187,4 @@ The starter project is distributed under the Apache License 2.0. See [LICENSE](L
 Product photos are from Wikimedia Commons under free licences. See [CREDITS.md](CREDITS.md) for authors and licences.
 
 ## Stores and affiliate links
-Products link to Amazon.eg, Noon (Egypt) and Jumia (Egypt). No store prices are stored or displayed. See `AFFILIATE.md` to add affiliate tracking.
+Products link to verified product pages on Amazon.eg, Noon (Egypt) and Jumia (Egypt) where available, otherwise to the store's search for the product. No store prices are stored or displayed. See `AFFILIATE.md` to add affiliate tracking.

@@ -1,6 +1,6 @@
 # Affiliate setup (PriceScope)
 
-PriceScope links each product to the product search page on Amazon.eg, Noon (Egypt) and Jumia (Egypt).
+PriceScope links each product to its verified product page on Amazon.eg, Noon (Egypt) and Jumia (Egypt) where one exists (the `links` map on each product in `frontend/app.js`); products without a verified page fall back to the store's search for that product.
 The site does not store or show store prices: the visitor sees the live price on the store itself.
 
 Affiliate settings live in `frontend/index.html`:

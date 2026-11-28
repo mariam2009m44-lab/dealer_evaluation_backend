@@ -11,26 +11,49 @@
  // Real products. Photos: Wikimedia Commons (free licenses). No prices are stored: each store link opens that store's live results.
  const PRODUCTS=[
   {id:"airpods-max",cat:"Headphones",brand:"Apple",name:"AirPods Max",img:"airpods-max.jpg",
+   links:{amazon:"https://www.amazon.eg/-/en/dp/B0DGHBMRBD",noon:"https://www.noon.com/egypt-en/airpods-max-usb-c-orange/N70108369V/p/"},
    desc:"سماعات أوفر إير لاسلكية بعزل ضوضاء فعّال وصوت مكاني.",specs:["عزل ضوضاء نشط","شريحة Apple H1","بطارية حتى 20 ساعة","اتصال Bluetooth 5.0"],
    credit:C("https://commons.wikimedia.org/wiki/File:Apple_AirPods_Max_2.jpg","SimonWaldherr","CC BY-SA 4.0")},
   {id:"bose-qc35",cat:"Headphones",brand:"Bose",name:"QuietComfort 35 II",img:"bose-qc35.jpg",
+   links:{amazon:"https://www.amazon.eg/-/en/dp/B0756GB78C",noon:"https://www.noon.com/egypt-en/quietcomfort-35-series-ii-wireless-headphones-black/N12900365A/p/"},
    desc:"سماعات لاسلكية مريحة بعزل ضوضاء من بوز ودعم المساعد الصوتي.",specs:["عزل ضوضاء بثلاث مستويات","بطارية حتى 20 ساعة","ميكروفونات للمكالمات","Bluetooth + NFC"],
    credit:C("https://commons.wikimedia.org/wiki/File:Bose_QuietComfort_35_II_Wireless_Headphones.jpg","Carsonjp21","CC BY-SA 4.0")},
+  {id:"airpods-pro-2",cat:"Headphones",brand:"Apple",name:"AirPods Pro 2",img:"airpods-pro-2.jpg",
+   links:{amazon:"https://www.amazon.eg/-/en/dp/B0CHXDW3SX",noon:"https://www.noon.com/egypt-en/airpods-pro-2/N53437240A/p/"},
+   desc:"سماعات إيربودز بعزل ضوضاء نشط أقوى مرتين وصوت مكاني مخصص وعلبة شحن MagSafe.",specs:["عزل ضوضاء نشط","شريحة Apple H2","مقاومة للعرق والماء IP54","شحن USB-C وMagSafe"],
+   credit:C("https://commons.wikimedia.org/wiki/File:AirPods_Pro_(2nd_generation).jpg","Hajoon0102","CC BY-SA 4.0")},
+  {id:"jbl-live-650btnc",cat:"Headphones",brand:"JBL",name:"Live 650BTNC",img:"jbl-live-650btnc.jpg",
+   links:{noon:"https://www.noon.com/egypt-en/live-650btnc-wireless-over-ear-headphones-blue/N31275732A/p/"},
+   desc:"سماعات أوفر إير لاسلكية بعزل ضوضاء نشط وصوت JBL القوي وبطارية تدوم طويلاً.",specs:["عزل ضوضاء نشط","بطارية حتى 30 ساعة","صوت JBL Signature","دعم المساعد الصوتي"],
+   credit:C("https://commons.wikimedia.org/wiki/File:JBL_LIVE_650_BTNC_(Over-Ear_Noise_Cancelling_Headphone)._(51127342181).jpg","MIKI Yoshihito","CC BY 2.0")},
   {id:"macbook-air-m1",cat:"Laptop",brand:"Apple",name:"MacBook Air M1",img:"macbook-air-m1.jpg",
+   links:{amazon:"https://www.amazon.eg/-/en/dp/B08N5LNQCX",noon:"https://www.noon.com/egypt-en/macbook-air-mgnd3-13-inch-display-apple-m1-chip-with-8-core-processor-and-7-core-graphics-8gb-unified-memory-256gb-ssd-english-keyboard-international-version-gold/N42284106A/p/"},
    desc:"لابتوب رفيع وخفيف بمعالج M1 وبطارية تدوم يوم كامل.",specs:["معالج Apple M1","شاشة Retina 13.3 بوصة","ذاكرة 8GB / تخزين 256GB","بطارية حتى 18 ساعة"],
    credit:C("https://commons.wikimedia.org/wiki/File:MacBook_M1.jpg","Wilfredor","CC0")},
   {id:"dell-xps",cat:"Laptop",brand:"Dell",name:"XPS 13",img:"dell-xps.jpg",pos:"left center",
+   links:{amazon:"https://www.amazon.eg/-/en/dp/B08HX94GP8",noon:"https://www.noon.com/egypt-en/xps-13/N52365202A/p/",jumia:"https://www.jumia.com.eg/ar/dell-pre-owned-xps13-9310-core-i7-1185g7-ram-16gb-ram-hard-512gb-ssd-intel-iris-r-xe-up-to-8gb-gray-grade-a-windows.-134271868.html"},
    desc:"لابتوب ويندوز فاخر بشاشة بحواف رفيعة وأداء ممتاز للعمل والدراسة.",specs:["شاشة InfinityEdge","معالج Intel Core","تخزين SSD سريع","هيكل ألمنيوم خفيف"],
    credit:C("https://commons.wikimedia.org/wiki/File:DELL_XPS_13_and_15_(37080596413).jpg","Tinh tế Photo","CC0")},
+  {id:"lenovo-ideapad-3",cat:"Laptop",brand:"Lenovo",name:"IdeaPad 3",img:"lenovo-ideapad-3.jpg",
+   links:{amazon:"https://www.amazon.eg/-/en/dp/B0CNDDH39C",noon:"https://www.noon.com/egypt-en/ideapad-3/N70179980V/p/",jumia:"https://www.jumia.com.eg/lenovo-ideapad-3-15itl6-intelr-coretm-i3-1115g4-ram-4gb-1tb-hdd-gpu-integrated-intelr-uhd-15.6-fhd-abyss-blue-dos-51355605.html"},
+   desc:"لابتوب عملي بشاشة 15.6 بوصة وأداء موثوق للشغل والمذاكرة اليومية.",specs:["شاشة 15.6 بوصة FHD","معالج Intel Core","تخزين SSD سريع","تصميم نحيف وخفيف"],
+   credit:C("https://commons.wikimedia.org/wiki/File:Lenovo_Ideapad_3_20240401_121836.jpg","Nasenber3","CC BY-SA 4.0")},
   {id:"mx-master-3s",cat:"Mouse",brand:"Logitech",name:"MX Master 3S",img:"mx-master-3s.jpg",
+   links:{amazon:"https://www.amazon.eg/-/en/dp/B0BS9VVQPD",noon:"https://www.noon.com/egypt-en/mx-master-3s/N70019497V/p/",jumia:"https://www.jumia.com.eg/logitech-mx-master-3s-wireless-performance-mouse-with-ultra-fast-scrolling-graphite-134862596.html"},
    desc:"ماوس لاسلكي مريح للمحترفين بعجلة MagSpeed صامتة ودقة 8000 DPI.",specs:["مستشعر 8000 DPI","نقرات صامتة","شحن USB-C","اتصال بـ 3 أجهزة"],
    credit:C("https://commons.wikimedia.org/wiki/File:Logitech_MX_Master_3S_HS03.jpg","Hayden Schiff","CC BY 4.0")},
   {id:"magic-mouse",cat:"Mouse",brand:"Apple",name:"Magic Mouse",img:"magic-mouse.jpg",
+   links:{amazon:"https://www.amazon.eg/-/en/dp/B09V4LZS9S",noon:"https://www.noon.com/egypt-en/magic-mouse/N11410426A/p/",jumia:"https://www.jumia.com.eg/apple-magic-mouse-multi-touch-surface-black-134172747.html"},
    desc:"ماوس أبل بسطح لمس متعدد الإيماءات وتصميم أنيق.",specs:["سطح Multi-Touch","بطارية قابلة للشحن","Bluetooth","تصميم ألمنيوم"],
    credit:C("https://commons.wikimedia.org/wiki/File:Magic_Mouse.jpg","Yutaka Tsutano","CC BY 2.0")},
   {id:"razer-deathadder",cat:"Mouse",brand:"Razer",name:"DeathAdder Elite",img:"razer-deathadder.jpg",
+   links:{amazon:"https://www.amazon.eg/-/en/dp/B075H9F4PK",noon:"https://www.noon.com/egypt-en/deathadder-elite-gaming-mouse-black-green/N40855928A/p/"},
    desc:"ماوس ألعاب سلكي بتصميم مريح للكف ومستشعر عالي الدقة.",specs:["مستشعر 16000 DPI","7 أزرار قابلة للبرمجة","إضاءة RGB","اتصال سلكي"],
    credit:C("https://commons.wikimedia.org/wiki/File:Razer_DeathAdder_Elite-front_oblique-ar_16to10-fs_PNr%C2%B00465.jpg","D-Kuru","CC BY-SA 3.0 AT")},
+  {id:"logitech-g502-hero",cat:"Mouse",brand:"Logitech",name:"G502 HERO",img:"logitech-g502-hero.jpg",
+   links:{amazon:"https://www.amazon.eg/-/en/dp/B07GBZ4Q68",noon:"https://www.noon.com/egypt-en/g502-hero-high-performance-wired-gaming-mouse-hero-25k-sensor-25-600-dpi-rgb-adjustable-weights-11-programmable-buttons-on-board-memory-pc-and-mac/N21961435A/p/",jumia:"https://www.jumia.com.eg/logitech-g502-hero-high-performance-gaming-mouse-usb-ewr2-910-005471-black-135383404.html"},
+   desc:"ماوس ألعاب أسطوري بمستشعر HERO 25K وأزرار قابلة للبرمجة وأوزان قابلة للتعديل.",specs:["مستشعر HERO 25K","11 زر قابل للبرمجة","أوزان قابلة للتعديل","إضاءة RGB"],
+   credit:C("https://commons.wikimedia.org/wiki/File:Logitech_G502_Hero.jpg","Panthermail","CC BY-SA 4.0")},
   {id:"hp-laserjet-1020",cat:"Printer",brand:"HP",name:"LaserJet 1020",img:"hp-laserjet-1020.jpg",
    desc:"طابعة ليزر أبيض وأسود صغيرة وسريعة للمنزل والمكتب.",specs:["طباعة ليزر أسود وأبيض","حتى 14 صفحة/دقيقة","دقة 600 dpi","اتصال USB"],
    credit:C("https://commons.wikimedia.org/wiki/File:HP_LaserJet_1020_printer.jpg","Joydeep","CC BY-SA 3.0")}
@@ -44,7 +67,7 @@
   Mouse:[{key:"DXC Electronics",value:"$20"},{key:"Tech City",value:"$20"}],
   Printer:[{key:"Binglee",value:"$75"},{key:"DXC Electronics",value:"$85"},{key:"Bobay",value:"$80"},{key:"GH Computers",value:"$95"}]
  };
- // Real stores. Links open each store's own search for the product. Affiliate settings come from window.AFFILIATE (index.html).
+ // Real stores. Each product carries verified direct product-page links where they exist (p.links); otherwise the link opens the store's own search for the product. Affiliate settings come from window.AFFILIATE (index.html).
  const AFF=window.AFFILIATE||{};
  const STORES=[
   {id:"amazon",name:"Amazon.eg",color:"#232f3e",sub:"أمازون مصر",url:q=>"https://www.amazon.eg/s?k="+encodeURIComponent(q)},
@@ -52,7 +75,7 @@
   {id:"jumia",name:"Jumia",color:"#f68b1e",sub:"جوميا مصر",url:q=>"https://www.jumia.com.eg/catalog/?q="+encodeURIComponent(q).replace(/%20/g,"+")}
  ];
  function storeLink(st,p){
-  let u=st.url(p.brand+" "+p.name);const c=AFF[st.id]||{};
+  let u=(p.links&&p.links[st.id])||st.url(p.brand+" "+p.name);const c=AFF[st.id]||{};
   if(st.id==="amazon"&&c.tag)u+="&tag="+encodeURIComponent(c.tag);
   if(c.wrap&&c.wrap.includes("{url}"))u=c.wrap.replace("{url}",encodeURIComponent(u));
   return u;
