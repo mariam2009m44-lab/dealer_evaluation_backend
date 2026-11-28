@@ -29,5 +29,7 @@
  $("settings-toggle").addEventListener("click",toggleSettings);$("close-settings").addEventListener("click",toggleSettings);
  $("save-settings").addEventListener("click",()=>{const product=clean($("products-url").value),pricing=clean($("pricing-url").value);localStorage.setItem("pricescope-products-url",product);localStorage.setItem("pricescope-pricing-url",pricing);location.reload()});
  $("reset-settings").addEventListener("click",()=>{localStorage.removeItem("pricescope-products-url");localStorage.removeItem("pricescope-pricing-url");location.reload()});
+ document.querySelectorAll(".category-card").forEach(card=>card.addEventListener("click",()=>{const value=card.dataset.product;if(productSelect.disabled&&productSelect.options.length===0)return;productSelect.value=value;document.getElementById("compare").scrollIntoView({behavior:"smooth",block:"start"});compareBtn.disabled=!productSelect.value;}));
+ productSelect.addEventListener("change",()=>compareBtn.disabled=!productSelect.value);
  compareBtn.addEventListener("click",compare);loadCatalogue();
 })();
