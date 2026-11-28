@@ -15,5 +15,6 @@
     "cors": "^2.8.5",
     "express": "^4.21.2"
   },
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "modifiedNotice": "Adapted from IBM Developer Skills Network course starter; modified for portfolio learning by repository owner (November 2026)."
 }
