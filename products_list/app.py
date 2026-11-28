@@ -1,33 +1,43 @@
-from flask import Flask
-from flask_cors import CORS
+from pathlib import Path
 import json
+import os
 
-app = Flask("List of products")
+from flask import Flask, jsonify
+from flask_cors import CORS
+
+app = Flask(__name__)
 CORS(app)
 
-@app.route("/products")
-def getProductsList():
-  products = []
-  with open("products.json", "r") as prodfile:
-    data = json.load(prodfile)
-    for product in data["products"]:
-      products.append(product["product"])
-    return {"products":products}
+DATA_FILE = Path(__file__).with_name("products.json")
 
-@app.route("/getdealers/<product>")
-def getDealers(product):
-  products = []
-  ret = False
-  with open("products.json", "r") as prodfile:
-    data = json.load(prodfile)
-    for productMeta in data["products"]:
-      if productMeta["product"] == product:
-        ret = True
-        return {"dealers":productMeta["Dealers"]}
-  if ret == False:
-    return {"message":"Could not find dealers for this product"}
 
-if __name__=="__main__":
-    app.run(debug=True) 
-    # When no port is specified, starts at default port 5000
+def load_products():
+    """Load the product catalogue from the bundled JSON data file."""
+    with DATA_FILE.open(encoding="utf-8") as product_file:
+        return json.load(product_file).get("products", [])
 
+
+@app.get("/health")
+def health():
+    return jsonify({"status": "ok", "service": "product-catalogue"})
+
+
+@app.get("/products")
+def get_products():
+    return jsonify({"products": [item["product"] for item in load_products()]})
+
+
+@app.get("/getdealers/<product>")
+def get_dealers(product):
+    catalogue = load_products()
+    match = next(
+        (item for item in catalogue if item["product"].casefold() == product.casefold()),
+        None,
+    )
+    if match:
+        return jsonify({"dealers": match.get("Dealers", [])})
+    return jsonify({"message": "Could not find dealers for this product"}), 404
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "5000")), debug=False)
