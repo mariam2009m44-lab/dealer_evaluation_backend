@@ -90,6 +90,19 @@ npm start
 
 The service listens on port `8080` by default. Set `PORT` to override it.
 
+## Run both services with Docker Compose
+
+From the repository root, start both services together:
+
+```bash
+docker compose up --build
+```
+
+- Product Catalogue: `http://localhost:5000`
+- Dealer Pricing: `http://localhost:8080`
+
+Stop the stack with `docker compose down`.
+
 ## Container builds
 
 Build from each service's own directory so the Dockerfile's relative paths resolve correctly.
@@ -151,6 +164,9 @@ Deployment status: **not yet verified**. Add the actual Code Engine URLs here af
 │   ├── Dockerfile
 │   └── utils/
 │       └── dealers.json
+├── docs/
+│   └── openapi.yaml
+├── docker-compose.yml
 ├── .github/workflows/
 └── README.md
 ```
