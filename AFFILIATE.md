@@ -1,0 +1,21 @@
+# Affiliate setup (PriceScope)
+
+PriceScope links each product to the product search page on Amazon.eg, Noon (Egypt) and Jumia (Egypt).
+The site does not store or show store prices: the visitor sees the live price on the store itself.
+
+Affiliate settings live in `frontend/index.html`:
+
+```js
+window.AFFILIATE = {
+  amazon: { tag: '' },   // Amazon Associates tracking ID, for example 'yourid-21'
+  noon:   { wrap: '' },  // tracking link template containing {url}
+  jumia:  { wrap: '' }   // tracking link template containing {url}
+};
+```
+
+- `amazon.tag` is added to every Amazon.eg link as `&tag=...`.
+- `wrap` is for programs that give you a tracking-link template. Put `{url}` where the store URL goes.
+- Leave a value empty and that store link stays a normal link (no commission).
+
+Only fill these after the program has approved your account. Read each program's rules first
+(Amazon requires an affiliate disclosure and does not allow showing prices copied from its pages without its API).
