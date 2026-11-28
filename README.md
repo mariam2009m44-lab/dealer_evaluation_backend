@@ -135,6 +135,12 @@ npm test
 
 Continuous integration runs the service checks on pushes and pull requests.
 
+## Portfolio frontend
+
+A small static UI is included in `frontend/`. It loads products from the Python API and dealer prices from the Node API, with configurable API base URLs in its settings panel. Run a static server from that folder (e.g. `python -m http.server 5173`) and open `http://localhost:5173`. It defaults to local API URLs; hosted use requires setting the deployed URLs in the UI.
+
+See [deployment checklist](docs/deployment-checklist.md) for local verification and cloud deployment steps.
+
 ## Deploy to IBM Cloud Code Engine
 
 The course lab deploys each backend as a separate Code Engine application. Follow the lab's prescribed build/deployment process, configure the service port, and verify the health endpoint and API endpoints before connecting the frontend.
