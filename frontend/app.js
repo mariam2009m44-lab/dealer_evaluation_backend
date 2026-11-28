@@ -5,11 +5,20 @@
   Headphones:{ar:"سماعات",icon:'<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/>'},
   Laptop:{ar:"لابتوب",icon:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>'},
   Mouse:{ar:"ماوس",icon:'<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/>'},
+  Phone:{ar:"موبايلات",icon:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'},
   Printer:{ar:"طابعات",icon:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="7" y="14" width="10" height="7"/>'}
  };
  const svg=(p,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
  // Real products. Photos: Wikimedia Commons (free licenses). No prices are stored: each store link opens that store's live results.
  const PRODUCTS=[
+  {id:"samsung-a56",cat:"Phone",brand:"Samsung",name:"Galaxy A56 5G",img:"samsung-a56.jpg",
+   links:{amazon:"https://www.amazon.eg/dp/B0DZHP3Q8M",noon:"https://www.noon.com/egypt-en/galaxy-a56-5g-dual-sim-awesome-light-gray-8gb-ram-256gb-middle-east-version/N70158928V/p/",jumia:"https://www.jumia.com.eg/samsung-galaxy-a56-5g-256gb8gb-awesome-graphite-133911555.html"},
+   desc:"موبايل سامسونج بشاشة 120Hz وبطارية تدوم طويلاً و6 تحديثات مضمونة لنظام التشغيل.",specs:["شاشة 6.7 بوصة Super AMOLED 120Hz","تخزين 256GB ورام 8GB","بطارية 5000mAh بشحن 45W","5G ثنائي الشريحة"],
+   credit:C("https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A56_5G_2025.jpg","Captainmorlypogi1","CC BY-SA 4.0")},
+  {id:"iphone-15",cat:"Phone",brand:"Apple",name:"iPhone 15",img:"iphone-15.jpg",
+   links:{noon:"https://www.noon.com/egypt-en/iphone-15-128gb-black-5g-with-facetime-middle-east-version/N53432546A/p/",jumia:"https://www.jumia.com.eg/apple-iphone-15-128-gb-black-135044171.html"},
+   desc:"آيفون 15 بشاشة Super Retina XDR وكاميرا 48MP ومنفذ USB-C.",specs:["شاشة 6.1 بوصة OLED","تخزين 128GB","كاميرا رئيسية 48MP","شريحة A16 Bionic"],
+   credit:C("https://commons.wikimedia.org/wiki/File:Back_of_iPhone_15.jpg","ThePhotoGraphIc","CC BY-SA 4.0")},
   {id:"airpods-max",cat:"Headphones",brand:"Apple",name:"AirPods Max",img:"airpods-max.jpg",
    links:{amazon:"https://www.amazon.eg/-/en/dp/B0DGHBMRBD",noon:"https://www.noon.com/egypt-en/airpods-max-usb-c-orange/N70108369V/p/"},
    desc:"سماعات أوفر إير لاسلكية بعزل ضوضاء فعّال وصوت مكاني.",specs:["عزل ضوضاء نشط","شريحة Apple H1","بطارية حتى 20 ساعة","اتصال Bluetooth 5.0"],
@@ -60,7 +69,7 @@
    credit:C("https://commons.wikimedia.org/wiki/File:Canon_SELPHY_CP1300_%26_Canon_SELPHY_CP1500.jpg","Dinkun Chen","CC BY-SA 4.0")}
  ];
  const PHOTO=p=>"./assets/photos/"+p.img;
- const CATS=["Headphones","Laptop","Mouse","Printer"];
+ const CATS=["Phone","Headphones","Laptop","Mouse","Printer"];
  // Real stores. Each product carries verified direct product-page links where they exist (p.links); otherwise the link opens the store's own search for the product. Affiliate settings come from window.AFFILIATE (index.html).
  const AFF=window.AFFILIATE||{};
  const STORES=[

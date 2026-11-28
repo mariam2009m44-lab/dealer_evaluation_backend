@@ -16,6 +16,8 @@ Product photos in `frontend/assets/photos` come from Wikimedia Commons under fre
 | [JBL_LIVE_650_BTNC_(Over-Ear_Noise_Cancelling_Headphone)._(51127342181).jpg](https://commons.wikimedia.org/wiki/File:JBL_LIVE_650_BTNC_(Over-Ear_Noise_Cancelling_Headphone)._(51127342181).jpg) | MIKI Yoshihito | CC BY 2.0 |
 | [Asus_Vivobook_15.jpg](https://commons.wikimedia.org/wiki/File:Asus_Vivobook_15.jpg) | LeopardWin | CC0 |
 | [Logitech_G502_Hero.jpg](https://commons.wikimedia.org/wiki/File:Logitech_G502_Hero.jpg) | Panthermail | CC BY-SA 4.0 |
+| [Samsung_Galaxy_A56_5G_2025.jpg](https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A56_5G_2025.jpg) | Captainmorlypogi1 | CC BY-SA 4.0 |
+| [Back_of_iPhone_15.jpg](https://commons.wikimedia.org/wiki/File:Back_of_iPhone_15.jpg) | ThePhotoGraphIc | CC BY-SA 4.0 |
 
 # Store logo credits
 
