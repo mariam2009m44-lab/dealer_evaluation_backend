@@ -152,7 +152,7 @@ const PriceLayer={data:{},updated:null,
   a.innerHTML=`<div class="card-img"><img src="${PHOTO(p)}" alt="${esc(p.brand+" "+p.name)}" loading="lazy" style="object-position:${p.pos||"center"}"><button class="fav${Fav.has(p.id)?" on":""}" data-fav="${p.id}" aria-label="إضافة للمفضلة">${HEART}</button><button class="cmp-btn${Cmp.has(p.id)?" on":""}" data-cmp="${p.id}" aria-label="إضافة للمقارنة">${CMPICON}</button></div>
   <div class="card-body"><span class="brand-tag">${esc(p.brand)}</span><h3>${esc(p.name)}</h3>
   <div class="price-line"><small>${esc(CAT[p.cat].ar)}</small></div>${bp?`<div class="card-best"><small>أرخص سعر</small><b>${fmt(bp.e.price)}</b>${logo(bp.st)}</div>`:""}
-  <span class="stores">متوفر في ${STORES.length} متاجر</span></div>`;
+  <span class="stores">${PriceLayer.all(p.id).filter(x=>x.e).length} أسعار مسجّلة</span></div>`;
   return a;
  }
  function fillGrid(el,list){el.innerHTML="";list.forEach(p=>el.append(card(p)))}
@@ -176,7 +176,7 @@ const PriceLayer={data:{},updated:null,
   fillGrid($("home-grid"),v);
   const deals=v.map(p=>{const l=PriceLayer.all(p.id).filter(x=>x.e);return l.length>1?{p,save:Math.max(...l.map(x=>x.e.price))-Math.min(...l.map(x=>x.e.price))}:null}).filter(Boolean).sort((a,b)=>b.save-a.save).slice(0,4);
   $("deals-sec").classList.toggle("hidden",!deals.length);fillGrid($("deals-grid"),deals.map(x=>x.p));
-  [...$("deals-grid").children].forEach((c,i)=>{const s=deals[i]&&deals[i].save;if(s>0){const b=document.createElement("span");b.className="deal-save";b.textContent="وفر "+fmt(s);const m=c.querySelector(".card-img");if(m)m.append(b)}});
+  [...$("deals-grid").children].forEach((c,i)=>{const s=deals[i]&&deals[i].save;if(s>0){const b=document.createElement("span");b.className="deal-save";b.textContent="فرق "+fmt(s);const m=c.querySelector(".card-img");if(m)m.append(b)}});
   let rec=[];try{rec=JSON.parse(localStorage.getItem("pricescope-recent")||"[]")}catch{}
   rec=rec.map(id=>PRODUCTS.find(p=>p.id===id)).filter(p=>p&&v.includes(p)).slice(0,4);
   $("recent-sec").classList.toggle("hidden",!rec.length);fillGrid($("recent-grid"),rec);
@@ -365,7 +365,7 @@ const PriceLayer={data:{},updated:null,
  async function route(){
   const parts=(location.hash||"#/home").replace(/^#\//,"").split("/").map(decodeURIComponent);
   const page=parts[0]||"home";
-  document.title="PriceScope | قارن الأسعار بذكاء";
+  document.title="PriceScope | مقارنة الأسعار بذكاء";
   if(page==="product"&&parts[1]){showView("product");await showProduct(parts[1]);reveal();return}
   if(page==="compare"){showView("compare");renderCompare(parts[1],parts[2],parts[3]);reveal();return}
   const resetF=()=>{state.brand="";state.store="";state.min=0;state.max=0};
