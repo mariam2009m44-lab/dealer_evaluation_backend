@@ -5,6 +5,7 @@
   Headphones:{ar:"سماعات",icon:'<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/>'},
   Laptop:{ar:"لابتوب",icon:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>'},
   Mouse:{ar:"ماوس",icon:'<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/>'},
+  Tablet:{ar:"تابلت",icon:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18h2"/>'},
   Gaming:{ar:"ألعاب",icon:'<path d="M6 8h12l3 10-4 2-3-4h-4l-3 4-4-2z"/><path d="M7 10v4m-2-2h4m7-1h.1m2 2h.1"/>'},
   Phone:{ar:"موبايلات",icon:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'},
   Printer:{ar:"طابعات",icon:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="7" y="14" width="10" height="7"/>'}
@@ -12,6 +13,7 @@
  const svg=(p,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
  // Real products. Photos: Wikimedia Commons (free licenses). No prices are stored: each store link opens that store's live results.
  const PRODUCTS=[
+{"id": "ipad-a16", "cat": "Tablet", "brand": "Apple", "name": "iPad A16 Wi-Fi 128GB", "img": "ipad-a16.jpg", "fit": "contain", "desc": "آيباد 2025 بمعالج A16، تخزين 128GB وواي فاي، لون وردي. عروض المتاجر قد تختلف في الإصدار الإقليمي والضمان.", "specs": ["شاشة Liquid Retina مقاس 11 بوصة", "تخزين 128GB", "شريحة Apple A16", "اتصال Wi-Fi فقط"], "links": {"noon": "https://www.noon.com/egypt-en/ipad-2025-11th-generation-a16-11-inch-wi-fi-128gb-pink-international-version/N70159225V/p/", "jumia": "https://www.jumia.com.eg/apple-ipad-a16-10.86-inch-128gb-wi-fi-pink-134614079.html"}, "credit": {"url": "https://commons.wikimedia.org/wiki/File:IPad_(A16)_backside_(Pink).jpg", "author": "茅野ふたば", "license": "CC BY-SA 4.0"}},
 {"id": "dualsense", "cat": "Gaming", "brand": "Sony", "name": "DualSense Wireless Controller", "img": "dualsense.jpg", "fit": "contain", "desc": "ذراع لاسلكي أبيض لبلايستيشن 5، مع ردود فعل لمسية وزر كتم الميكروفون.", "specs": ["ردود فعل لمسية Haptic Feedback", "أزرار Adaptive Triggers", "ميكروفون مدمج", "منفذ سماعة 3.5mm"], "links": {"noon": "https://www.noon.com/egypt-en/dualsense-wireless-controller-for-playstation-5-white/N40633049A/p/", "jumia": "https://www.jumia.com.eg/playstation-5-dualsense-wireless-controller-white-sony-mpg891606.html"}, "credit": {"url": "https://commons.wikimedia.org/wiki/File:Playstation_DualSense_Controller.png", "author": "Alex Cochrane", "license": "CC BY-SA 4.0"}},
 {"id": "ps5-slim", "fit":"contain", "cat": "Gaming", "brand": "Sony", "name": "PlayStation 5 Slim Disc 1TB", "img": "ps5-slim.jpg", "desc": "بلايستيشن 5 النسخة الرفيعة، مع قارئ أقراص وتخزين 1TB وذراع DualSense واحد.", "specs": ["قارئ أقراص Ultra HD Blu-ray", "تخزين SSD سعة 1TB", "ذراع DualSense واحد", "دعم ألعاب PS5 وPS4"], "links": {"noon": "https://www.noon.com/egypt-en/playstation-5-slim-console-international-version-disc-version-with-controller-new-model-2023/N70022609V/p/", "jumia": "https://www.jumia.com.eg/ar/sony-playstation-5-slim-console-disc-1-tb-storage-capacity-white-1-year-warranty-135064899.html"}, "credit": {"url": "https://commons.wikimedia.org/wiki/File:Playstation_5_mod%C3%A8le_slim_(%C3%A9dition_standard_avec_lecteur_de_disque_amovible.png", "author": "Back to our history", "license": "CC0"}},
 {"id": "switch-oled", "fit":"contain", "cat": "Gaming", "brand": "Nintendo", "name": "Switch OLED 64GB", "img": "switch-oled.jpg", "desc": "نينتندو سويتش بشاشة OLED مقاس 7 بوصة، مع ذراعَي Joy-Con أحمر وأزرق. الصورة توضح طراز OLED بلون مختلف.", "specs": ["شاشة OLED مقاس 7 بوصة", "تخزين 64GB", "ذراعا Joy-Con أحمر وأزرق", "قاعدة توصيل بمنفذ LAN"], "links": {"noon": "https://www.noon.com/egypt-en/switch-oled-2021-model-joy-con/N51213202A/p/", "jumia": "https://www.jumia.com.eg/switch-oled-model-w-neon-red-neon-blue-joy-con-nintendo-mpg859870.html"}, "credit": {"url": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_%E2%80%93_OLED-Modell_mit_gedockter_Konsole_20230506_HOF01624_RAW-Export.png", "author": "PantheraLeo1359531", "license": "CC BY 4.0"}},
@@ -73,7 +75,7 @@
    credit:C("https://commons.wikimedia.org/wiki/File:Canon_SELPHY_CP1300_%26_Canon_SELPHY_CP1500.jpg","Dinkun Chen","CC BY-SA 4.0")}
  ];
  const PHOTO=p=>"./assets/photos/"+p.img;
- const CATS=["Gaming","Phone","Headphones","Laptop","Mouse","Printer"];
+ const CATS=["Tablet","Gaming","Phone","Headphones","Laptop","Mouse","Printer"];
  // Real stores. Each product carries verified direct product-page links where they exist (p.links); otherwise the link opens the store's own search for the product. Affiliate settings come from window.AFFILIATE (index.html).
  const AFF=window.AFFILIATE||{};
  const STORES=[

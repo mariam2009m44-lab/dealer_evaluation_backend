@@ -201,6 +201,18 @@
         "date": "2026-11-28",
         "source": "https://www.jumia.com.eg/playstation-5-dualsense-wireless-controller-white-sony-mpg891606.html"
       }
+    },
+    "ipad-a16": {
+      "noon": {
+        "price": 27884.3,
+        "date": "2026-11-28",
+        "source": "https://www.noon.com/egypt-en/ipad-2025-11th-generation-a16-11-inch-wi-fi-128gb-pink-international-version/N70159225V/p/"
+      },
+      "jumia": {
+        "price": 28099,
+        "date": "2026-11-28",
+        "source": "https://www.jumia.com.eg/apple-ipad-a16-10.86-inch-128gb-wi-fi-pink-134614079.html"
+      }
     }
   }
 }

@@ -35,3 +35,5 @@ Store badges in `frontend/assets/logos` are the stores' real logos from official
 | [File:Nintendo Switch – OLED-Modell mit gedockter Konsole 20230506 HOF01624 RAW-Export.png](https://commons.wikimedia.org/wiki/File:Nintendo_Switch_%E2%80%93_OLED-Modell_mit_gedockter_Konsole_20230506_HOF01624_RAW-Export.png) | PantheraLeo1359531 | CC BY 4.0 |
 
 | [Playstation DualSense Controller.png](https://commons.wikimedia.org/wiki/File:Playstation_DualSense_Controller.png) | Alex Cochrane | CC BY-SA 4.0 |
+
+| [IPad (A16) backside (Pink).jpg](https://commons.wikimedia.org/wiki/File:IPad_(A16)_backside_(Pink).jpg) | 茅野ふたば | CC BY-SA 4.0 |
