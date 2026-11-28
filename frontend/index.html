@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare sample product prices across dealers using independent backend microservices.">
+  <title>Dealer Price Comparison</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PriceScope home"><span class="brand-mark">P</span><span>PriceScope <small>MICROSERVICES DEMO</small></span></a>
+    <button id="settings-toggle" class="quiet-btn" aria-expanded="false" aria-controls="settings-panel">API settings</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">PRODUCT PRICE EXPLORER</div>
+      <h1>Find the best sample<br><span>dealer price.</span></h1>
+      <p>Choose a product to compare catalogue prices returned by two independent backend services.</p>
+      <div class="status-row"><span id="catalogue-status" class="status-dot"></span><span id="status-text">Connecting to Product Catalogue…</span></div>
+    </section>
+    <section id="settings-panel" class="settings-panel hidden" aria-label="API settings">
+      <h2>Connect backend APIs</h2>
+      <p>Enter the deployed base URLs, or leave the local defaults for development.</p>
+      <label>Product Catalogue URL<input id="products-url" type="url" placeholder="https://your-product-service.example"></label>
+      <label>Dealer Pricing URL<input id="pricing-url" type="url" placeholder="https://your-pricing-service.example"></label>
+      <div class="settings-actions"><button id="save-settings" class="primary-btn">Save & reconnect</button><button id="reset-settings" class="quiet-btn">Reset</button></div>
+    </section>
+    <section class="workspace">
+      <div class="section-head"><div><div class="eyebrow">01 / SELECT</div><h2>Product catalogue</h2></div><span id="product-count" class="pill">— items</span></div>
+      <div class="selector-card">
+        <label for="product-select">Choose a product</label>
+        <select id="product-select" disabled><option>Loading products…</option></select>
+        <button id="compare-btn" class="primary-btn" disabled>Compare prices <span>→</span></button>
+      </div>
+      <div class="section-head results-head"><div><div class="eyebrow">02 / COMPARE</div><h2>Dealer results</h2></div><span id="result-count" class="pill">Awaiting selection</span></div>
+      <div id="results" class="results-grid"><div class="empty-state"><div class="empty-icon">↗</div><h3>Comparison starts here</h3><p>Choose a product above and compare the sample prices returned by the Dealer Pricing service.</p></div></div>
+    </section>
+    <footer><span>PriceScope · Backend Microservices Portfolio Demo</span><span>Sample data only · Not live retail pricing</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
