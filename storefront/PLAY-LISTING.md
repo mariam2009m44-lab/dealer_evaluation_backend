@@ -23,5 +23,5 @@ PriceScope | برايس سكوب
 
 ## الأصول الجاهزة في الريبو
 - أيقونات 192/512 + maskable: frontend/assets/icons/
-- لقطات شاشة: storefront/screenshot-home-mobile.png, storefront/screenshot-product.png
+- لقطات شاشة: storefront/phone-home-1080x1920.png, storefront/phone-product-1080x1920.png, storefront/phone-compare-1080x1920.png
 - assetlinks.json (TWA): frontend/.well-known/assetlinks.json (بصمة مفتاح التوقيع تتملى بعد توليد مفتاح الإصدار)

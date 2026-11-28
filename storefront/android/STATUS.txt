@@ -1,0 +1,1 @@
+Unsigned builds only. APK must be signed before installation. AAB must be signed before upload to Play. Key backup/signing pending private storage authorization. Root Digital Asset Links file pending root-site approval.
