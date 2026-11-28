@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <meta name="description" content="A microservices-powered sample price comparison experience.">
+  <title>PriceScope — Price comparison</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="PriceScope home"><span class="brand-symbol">P<span>.</span></span><span class="brand-name">pricescope<span class="brand-caption">MICROSERVICES DEMO</span></span></a>
+      <div class="topbar-right"><span class="environment"><i></i> Sample data</span><button id="settings-toggle" class="icon-button" aria-expanded="false" aria-controls="settings-panel" title="API settings">⚙ <span>Settings</span></button></div>
+    </header>
+    <main>
+      <section class="intro">
+        <div class="intro-copy"><div class="eyebrow"><span class="eyebrow-line"></span> SMARTER PRICE DISCOVERY</div><h1>Every price.<br><span>One clear view.</span></h1><p>Compare sample prices across independent dealers. Pick a product and let the services do the searching.</p><div class="connection"><span id="catalogue-status" class="connection-dot"></span><span id="status-text">Connecting to product catalogue…</span><button id="retry-btn" class="text-button" type="button">Retry ↻</button></div></div>
+        <div class="hero-art" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-tag tag-top">COMPARE <b>↗</b></div><div class="hero-tag tag-bottom"><span class="tag-icon">✦</span><span>Price clarity<br><b>made simple</b></span></div></div>
+      </section>
+      <section id="settings-panel" class="settings-panel hidden" aria-label="API configuration">
+        <div class="settings-title"><div><span class="eyebrow">CONNECTIONS</span><h2>Backend endpoints</h2></div><button id="close-settings" class="close-button" aria-label="Close settings">×</button></div>
+        <p>Connect this UI to your deployed services. URLs are saved locally in this browser.</p>
+        <label for="products-url">Product Catalogue <span>Python service</span></label><input id="products-url" type="url" placeholder="https://product-service-url">
+        <label for="pricing-url">Dealer Pricing <span>Node.js service</span></label><input id="pricing-url" type="url" placeholder="https://pricing-service-url">
+        <div class="settings-actions"><button id="save-settings" class="button button-primary">Save & connect</button><button id="reset-settings" class="button button-ghost">Reset defaults</button></div>
+      </section>
+      <section class="compare-section">
+        <div class="section-heading"><div><span class="section-number">01</span><div><span class="eyebrow">YOUR SEARCH</span><h2>Choose a product</h2></div></div><span class="count-pill" id="product-count">— products</span></div>
+        <div class="search-card">
+          <div class="search-field"><span class="field-icon">⌕</span><div class="field-content"><label for="product-select">Product catalogue</label><select id="product-select" disabled><option>Loading products…</option></select></div><span class="select-chevron">⌄</span></div>
+          <button id="compare-btn" class="button button-primary compare-button" disabled>Compare prices <span>↗</span></button>
+        </div>
+      </section>
+      <section class="results-section">
+        <div class="section-heading results-heading"><div><span class="section-number">02</span><div><span class="eyebrow">PRICE BREAKDOWN</span><h2>Dealer comparison</h2></div></div><span class="count-pill" id="result-count">Ready when you are</span></div>
+        <div id="results" class="results-grid"><div class="empty-state"><div class="empty-symbol">↗</div><h3>Your comparison will appear here</h3><p>Select a product above to see available dealers and sample prices side by side.</p></div></div>
+        <div id="comparison-note" class="comparison-note hidden"><span>ⓘ</span> Lowest price is highlighted among the returned sample prices. This is demonstration data, not live retail pricing.</div>
+      </section>
+    </main>
+    <footer><a class="footer-brand" href="#">pricescope<span>.</span></a><p>Portfolio microservices demo · Python + Node.js</p><p>Sample data only</p></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
