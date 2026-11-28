@@ -1,6 +1,6 @@
 /* PriceScope service worker. BUILD is bumped with the site's ?v build so each
    release installs a fresh cache and drops the previous one. */
-const BUILD = "v16";
+const BUILD = "v17";
 const CACHE = "pricescope-" + BUILD;
 const SHELL = [
   "./",

@@ -367,5 +367,5 @@ body.noscroll{overflow:hidden}
 #install-sheet .sheet-t b{font-size:.95rem}
 #install-sheet .sheet-t p{margin:2px 0 0;font-size:.8rem;color:#cbd5e1}
 #install-sheet .sheet-a{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
-#install-sheet .btn.ghost{color:#e2e8f0;border-color:#334155}
+#install-sheet .btn.ghost{color:#e2e8f0;background:#1e293b;border-color:#475569}
 @keyframes sheetup{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
