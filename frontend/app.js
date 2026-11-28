@@ -379,6 +379,10 @@ const PriceLayer={data:{},updated:null,
  $("share-btn").onclick=async()=>{const u=location.href;
   try{if(navigator.share){await navigator.share({title:document.title,url:u});return}}catch{return}
   try{await navigator.clipboard.writeText(u);toast("اتنسخ اللينك")}catch{toast("اللينك ظاهر في شريط العنوان")}};
+ let deferredInstall=null;
+ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("install-btn").classList.remove("hidden")});
+ $("install-btn").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch{}deferredInstall=null;$("install-btn").classList.add("hidden")};
+ window.addEventListener("appinstalled",()=>{deferredInstall=null;$("install-btn").classList.add("hidden")});
  Fav.load();Fav.badge();Cmp.load();Cmp.tray();
  $("tray-clear").onclick=()=>{Cmp.clear();toast("اتفضّت المقارنة")};
  (async()=>{await PriceLayer.load();route()})();
