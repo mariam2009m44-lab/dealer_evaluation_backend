@@ -1,52 +1,75 @@
 const express = require("express");
-var cors = require('cors')
+const cors = require("cors");
+
 const app = express();
 app.use(cors());
+app.use(express.json());
 
-const dealerslist = require("./utils/dealers.json");
+const catalogue = require("./utils/dealers.json");
 
+function findDealer(name) {
+  return catalogue.dealers.find(
+    (dealer) => dealer.Dealer.toLowerCase() === name.toLowerCase()
+  );
+}
 
+function findProductPrice(dealer, productName) {
+  const actualProduct = Object.keys(dealer.products).find(
+    (name) => name.toLowerCase() === productName.toLowerCase()
+  );
+  return actualProduct ? dealer.products[actualProduct] : undefined;
+}
 
-app.get("/price/:dealer/:product", function (request, response) {
-  let dealers = dealerslist.dealers;
-  let req_dealer = request.params.dealer;
-  let req_product = request.params.product;
-  let resp = false;
-  dealers.forEach((dealer) => {
-    if(dealer.Dealer === req_dealer) {
-      if(dealer.products[req_product]) {
-        response.send({"message":req_product+" costs "+ dealer.products[req_product]+ " at "+req_dealer});
-        resp = true;
-      } else {
-        response.send({"message":req_product+" is not available with "+ req_dealer});
-        resp = true;
-      }
-    }
-  });
-  if(!resp) {
-    response.send({"message":"The product is not available with this dealer"})
+app.get("/health", (_request, response) => {
+  response.json({ status: "ok", service: "dealer-pricing" });
+});
+
+app.get("/price/:dealer/:product", (request, response) => {
+  const dealer = findDealer(request.params.dealer);
+  const product = request.params.product;
+
+  if (!dealer) {
+    return response.status(404).json({
+      message: "The product is not available with this dealer",
+    });
   }
 
-})
-
-app.get("/allprice/:product", function (request, response) {
-  let dealers = dealerslist.dealers;
-  let req_product = request.params.product;
-  let priceslist = [];
-  dealers.forEach((dealer) => {
-    if(dealer.products[req_product]) {
-      priceslist.push({key:dealer.Dealer,value:dealer.products[req_product]});
-    }
-  });
-  if(priceslist.length > 0) {
-    response.send({"prices":priceslist})
-  } else {
-    response.send({"message":"The product is not available with this dealer"})
+  const price = findProductPrice(dealer, product);
+  if (price === undefined) {
+    return response.status(404).json({
+      message: `${product} is not available with ${dealer.Dealer}`,
+    });
   }
 
-})
+  return response.json({
+    message: `${product} costs ${price} at ${dealer.Dealer}`,
+  });
+});
 
-let port = process.env.PORT || 8080
-app.listen(port, function () {
-  console.log("To view your app, open this link in your browser: http://localhost:" + port);
-})
+app.get("/allprice/:product", (request, response) => {
+  const productName = request.params.product;
+  const prices = catalogue.dealers.reduce((results, dealer) => {
+    const price = findProductPrice(dealer, productName);
+    if (price !== undefined) {
+      results.push({ key: dealer.Dealer, value: price });
+    }
+    return results;
+  }, []);
+
+  if (prices.length === 0) {
+    return response.status(404).json({
+      message: "The product is not available with any dealer",
+    });
+  }
+
+  return response.json({ prices });
+});
+
+const port = Number(process.env.PORT || 8080);
+if (require.main === module) {
+  app.listen(port, "0.0.0.0", () => {
+    console.log(`Dealer Pricing service listening on port ${port}`);
+  });
+}
+
+module.exports = app;
