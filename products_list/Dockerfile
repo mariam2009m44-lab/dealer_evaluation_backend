@@ -6,7 +6,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app.py products.json ./
+COPY app.py products.json ./\nCOPY static ./static
 
 ENV PORT=5000
 EXPOSE 5000
