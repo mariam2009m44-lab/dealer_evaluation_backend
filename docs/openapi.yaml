@@ -1,0 +1,117 @@
+openapi: 3.0.3
+info:
+  title: Dealer Price Comparison Backend APIs
+  version: 1.0.0
+  description: API contract for the two sample backend microservices. Product and dealer price data are static demo data.
+servers:
+  - url: http://localhost:5000
+    description: Product Catalogue service
+paths:
+  /health:
+    get:
+      summary: Product Catalogue health check
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              example:
+                status: ok
+                service: product-catalogue
+  /products:
+    get:
+      summary: List products
+      responses:
+        '200':
+          description: Product names
+          content:
+            application/json:
+              example:
+                products:
+                  - Headphones
+                  - Laptop
+                  - Mouse
+                  - Printer
+  /getdealers/{product}:
+    get:
+      summary: Find dealers carrying a product
+      parameters:
+        - in: path
+          name: product
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Matching dealer names
+          content:
+            application/json:
+              example:
+                dealers:
+                  - Binglee
+                  - DXC Electronics
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              example:
+                message: Could not find dealers for this product
+  /price/{dealer}/{product}:
+    servers:
+      - url: http://localhost:8080
+        description: Dealer Pricing service
+    get:
+      summary: Get a product price at one dealer
+      parameters:
+        - in: path
+          name: dealer
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: product
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Price message
+          content:
+            application/json:
+              example:
+                message: Headphones costs $30 at Binglee
+        '404':
+          description: Dealer or product not found
+          content:
+            application/json:
+              example:
+                message: The product is not available with this dealer
+  /allprice/{product}:
+    servers:
+      - url: http://localhost:8080
+        description: Dealer Pricing service
+    get:
+      summary: Compare prices across dealers for one product
+      parameters:
+        - in: path
+          name: product
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Available dealer prices
+          content:
+            application/json:
+              example:
+                prices:
+                  - key: Binglee
+                    value: $30
+                  - key: DXC Electronics
+                    value: $20
+        '404':
+          description: No matching prices
+          content:
+            application/json:
+              example:
+                message: The product is not available with any dealer
