@@ -113,7 +113,9 @@
     $("comparison-note").classList.add("hidden");
     showEmpty("Checking dealer prices", "Requesting the comparison from the Dealer Pricing service.");
     try {
-      const pricingBase = cleanUrl(config().pricing);\n      if (!pricingBase) throw new Error("Configure the Dealer Pricing URL first.");\n      const endpoint = pricingBase + "/allprice/" + encodeURIComponent(product);
+      const pricingBase = cleanUrl(config().pricing);
+      if (!pricingBase) throw new Error("Configure the Dealer Pricing URL first.");
+      const endpoint = pricingBase + "/allprice/" + encodeURIComponent(product);
       const payload = await requestJson(endpoint);
       if (!Array.isArray(payload.prices) || payload.prices.length === 0) {
         $("result-count").textContent = "No results";
