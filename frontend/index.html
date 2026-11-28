@@ -1,33 +1,166 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1017">
-<meta name="description" content="PriceScope — a microservices-powered product price comparison portfolio project.">
-<title>PriceScope — Compare with clarity</title><link rel="stylesheet" href="./styles.css?v=3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070a18">
+<meta name="description" content="برايس سكوب، منصة مقارنة أسعار المنتجات بين الموزعين، مبنية بمعمارية الخدمات المصغرة (Microservices).">
+<title>PriceScope | قارن الأسعار بذكاء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css?v=5">
 </head>
 <body>
+<div class="stars" aria-hidden="true"></div>
 <div class="shell">
-<header class="nav"><a class="brand" href="#"><span class="mark"><i></i><i></i><i></i></span><span>price<span class="brand-accent">scope</span></span></a><div class="nav-meta"><span class="status-pill"><span id="status-dot"></span><span id="status-label">Checking services</span></span><button id="settings-toggle" class="settings-btn" aria-expanded="false">⚙ <span>Connections</span></button></div></header>
+
+<header class="nav">
+  <a class="brand" href="#/home">
+    <span class="rocket svg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>
+    <span class="brand-name">Price<span class="brand-accent">Scope</span></span>
+  </a>
+  <nav class="nav-links" aria-label="التنقل الرئيسي">
+    <a href="#/home" data-nav="home" class="active"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></i> الرئيسية</a>
+    <a href="#/compare" data-nav="compare"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m7 7-3 6a3.5 3.5 0 0 0 6 0z"/><path d="m17 7-3 6a3.5 3.5 0 0 0 6 0z"/><path d="M8 21h8"/></svg></i> مقارنة الأسعار</a>
+    <a href="#/products" data-nav="products"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg></i> المنتجات</a>
+    <a href="#/about" data-nav="about"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></i> حول المشروع</a>
+  </nav>
+  <div class="nav-meta">
+    <span class="status-pill" title="حالة الاتصال بالخدمات"><span id="status-dot"></span><span id="status-label">جاري الفحص</span></span>
+    <button id="settings-toggle" class="icon-btn" aria-expanded="false" aria-label="إعدادات الاتصال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    <button id="theme-toggle" class="icon-btn" aria-label="تبديل المظهر"><span id="theme-icon" class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg></span></button>
+    <span class="icon-btn profile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+  </div>
+</header>
+
 <main>
-<section class="hero"><div class="hero-text"><div class="kicker"><span class="kicker-mark">✦</span> PRODUCT INTELLIGENCE, SIMPLIFIED</div><h1>Find the value.<br><em>Not just the price.</em></h1><p>One product. Multiple dealers. A clearer decision—powered by connected microservices.</p><div class="hero-actions"><a href="#compare" class="cta">Start comparing <span>↓</span></a><div class="mini-proof"><span class="proof-icon">↗</span><span>Transparent comparisons<br><b>Sample data clearly marked</b></span></div></div></div>
-<div class="hero-visual"><div class="visual-grid"></div><div class="visual-orbit orbit-a"></div><div class="visual-orbit orbit-b"></div><div class="visual-core"><div class="core-ring"></div><div class="core-icon">⌕</div><span>COMPARE</span></div><div class="float-card float-one"><span class="float-label">BEST VALUE</span><strong>↓</strong><span>Price match</span></div><div class="float-card float-two"><span class="float-label">DEALER DATA</span><strong>03</strong><span>Sources</span></div><div class="visual-caption">SMARTER SHOPPING STARTS HERE</div></div></section>
-<section class="category-showcase" aria-label="Product categories">
-  <div class="section-top"><div class="section-title"><span class="section-index">✦</span><div><div class="eyebrow">EXPLORE CATEGORIES</div><h2>Start with a product</h2></div></div><span class="data-chip">DEMO PRODUCTS</span></div>
-  <div class="category-grid">
-    <button class="category-card" data-product="Laptop"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a3ef?auto=format&fit=crop&w=800&q=85" alt="Laptop on desk"><span><b>Laptops</b><small>Performance & everyday use</small></span><i>↗</i></button>
-    <button class="category-card" data-product="Smartphone"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=85" alt="Smartphone"><span><b>Smartphones</b><small>Compare mobile devices</small></span><i>↗</i></button>
-    <button class="category-card" data-product="Headphones"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=85" alt="Headphones"><span><b>Audio</b><small>Headphones & sound</small></span><i>↗</i></button>
-    <button class="category-card" data-product="Smart Watch"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85" alt="Smart watch"><span><b>Wearables</b><small>Smart watches</small></span><i>↗</i></button>
+<!-- ============ HOME ============ -->
+<section id="view-home" class="view">
+  <div class="hero">
+    <div class="hero-text">
+      <h1>قارن الأسعار <em>بذكاء</em></h1>
+      <p>اكتشف أفضل العروض من مختلف الموزعين في مكان واحد.</p>
+      <div class="search-box">
+        <span class="search-icon ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <input id="search-input" type="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج">
+      </div>
+      <div class="hero-actions">
+        <a href="#/compare" class="cta">ابدأ المقارنة <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></span></a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="./assets/img/hero-space-cart.webp" alt="عربة تسوق تسبح في الفضاء حول كوكب" loading="eager">
+    </div>
+  </div>
+
+  <div class="products-sec" id="products-anchor">
+    <div class="section-top">
+      <div class="section-title"><span class="section-icon ic-inv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg></span><h2>أحدث المنتجات</h2></div>
+      <span class="data-chip" id="catalogue-chip">الكتالوج · جاري الاتصال</span>
+    </div>
+    <div class="category-grid" id="products-grid"></div>
+    <div id="no-results" class="empty hidden">
+      <div class="empty-icon ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+      <h3>لا توجد نتائج</h3>
+      <p>جرب كلمة بحث مختلفة.</p>
+    </div>
   </div>
 </section>
-<section class="about-project" dir="rtl">
-  <div class="about-copy"><span class="eyebrow">فكرة المشروع ببساطة</span><h2>منتج واحد، وأسعار من أكتر من موزّع.</h2><p>PriceScope مشروع تعليمي بيعرض فكرة مقارنة الأسعار باستخدام الخدمات المصغّرة. تختار منتج، خدمة Python تجيب بيانات الكتالوج، وخدمة Node.js ترجع أسعار الموزعين، والواجهة تجمع النتائج في مكان واحد.</p></div>
-  <div class="about-steps"><div><span>01</span><b>كتالوج المنتجات</b><small>Python · Flask</small></div><div><span>02</span><b>أسعار الموزعين</b><small>Node.js · Express</small></div><div><span>03</span><b>واجهة المقارنة</b><small>HTML · CSS · JavaScript</small></div></div>
+
+<!-- ============ PRODUCT DETAIL ============ -->
+<section id="view-product" class="view hidden">
+  <button class="back-btn" id="back-to-products">→ العودة إلى المنتجات</button>
+  <div class="product-head">
+    <div class="gallery">
+      <img id="product-img" src="" alt="">
+      <span class="gallery-badge" id="product-img-caption"></span>
+    </div>
+    <div class="product-info">
+      <h2 id="product-title"></h2>
+      <div class="product-en" id="product-en"></div>
+      <p class="product-desc" id="product-desc"></p>
+      <div class="price-range" id="product-range"></div>
+      <div class="feature-chips" id="product-features"></div>
+      <div class="product-actions">
+        <button class="cta small" id="goto-compare"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m7 7-3 6a3.5 3.5 0 0 0 6 0z"/><path d="m17 7-3 6a3.5 3.5 0 0 0 6 0z"/><path d="M8 21h8"/></svg></i> مقارنة الأسعار</button>
+        <span class="heart ic" title="إضافة للمفضلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span>
+      </div>
+    </div>
+  </div>
+  <div class="section-top">
+    <div class="section-title"><span class="section-icon ic-inv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 5 3h14l2 6"/><path d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></svg></span><h2>الوكلاء المتوفرون</h2></div>
+    <span class="data-chip" id="dealers-chip"></span>
+  </div>
+  <div id="dealer-rows" class="dealer-list"></div>
 </section>
-<section id="connections" class="settings-panel hidden"><div class="panel-heading"><div><span class="eyebrow">SERVICE CONFIGURATION</span><h2>Connect your APIs</h2></div><button id="close-settings" class="close" aria-label="Close settings">×</button></div><p>Product Catalogue uses the current origin by default. Add the deployed Node.js pricing service URL to enable live API comparisons.</p><label>Product Catalogue API <span>Python / Flask</span></label><input id="products-url" type="url" placeholder="Leave empty to use this app's origin"><label>Dealer Pricing API <span>Node.js / Express</span></label><input id="pricing-url" type="url" placeholder="https://your-pricing-service..."><div class="panel-actions"><button id="save-settings" class="cta small">Save connections</button><button id="reset-settings" class="secondary">Reset</button></div></section>
-<section id="compare" class="comparison"><div class="section-top"><div class="section-title"><span class="section-index">01</span><div><div class="eyebrow">PRODUCT EXPLORER</div><h2>What are you comparing?</h2></div></div><span class="data-chip" id="catalogue-chip">CATALOGUE · CHECKING</span></div>
-<div class="picker"><div class="picker-symbol">⌕</div><div class="picker-input"><label for="product-select">Select from the product catalogue</label><select id="product-select"><option value="">Loading catalogue…</option></select></div><button id="compare-btn" class="compare-btn" disabled>Compare prices <span>↗</span></button></div><div id="source-message" class="source-message"></div>
+
+<!-- ============ COMPARE ============ -->
+<section id="view-compare" class="view hidden">
+  <div class="section-top">
+    <div class="section-title"><span class="section-icon ic-inv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m7 7-3 6a3.5 3.5 0 0 0 6 0z"/><path d="m17 7-3 6a3.5 3.5 0 0 0 6 0z"/><path d="M8 21h8"/></svg></span><h2>مقارنة الأسعار</h2></div>
+    <div class="compare-controls">
+      <select id="compare-product" class="select" aria-label="اختار المنتج"></select>
+      <select id="dealer-filter" class="select" aria-label="اختار الوكيل">
+        <option value="">جميع الوكلاء</option>
+      </select>
+    </div>
+  </div>
+  <div class="compare-table-wrap">
+    <div class="table-title"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></i> أسعار المنتج من <span id="table-dealer-label">جميع الوكلاء</span></div>
+    <table class="compare-table">
+      <thead><tr><th>الوكيل</th><th>السعر</th><th>التوفر</th><th>التقييم</th></tr></thead>
+      <tbody id="compare-tbody"></tbody>
+    </table>
+  </div>
+  <div class="disclaimer"><span>ⓘ</span><span>عرض توضيحي للبورتفوليو. الأسعار والتقييمات بيانات تجريبية لأغراض العرض، وليست عروض شراء حقيقية.</span></div>
 </section>
-<section class="results"><div class="section-top"><div class="section-title"><span class="section-index">02</span><div><div class="eyebrow">DEALER OVERVIEW</div><h2>Price breakdown</h2></div></div><span class="data-chip" id="result-count">WAITING FOR PRODUCT</span></div><div id="results" class="result-grid"><div class="empty"><div class="empty-icon">↗</div><h3>Your comparison starts here</h3><p>Choose a product above. Prices and dealer information will be organized into a clear comparison.</p></div></div><div class="disclaimer"><span>ⓘ</span><span>Portfolio demonstration. Sample prices are illustrative and not live retail offers.</span></div></section>
-<section class="architecture"><div class="architecture-heading"><span class="eyebrow">UNDER THE HOOD</span><h2>One experience.<br>Three microservices.</h2></div><div class="service-list"><div class="service"><span class="service-no">01</span><div><b>Product Catalogue</b><small>Python · Flask · Product data</small></div><span class="service-state" id="product-service-state">Checking</span></div><div class="service"><span class="service-no">02</span><div><b>Dealer Pricing</b><small>Node.js · Express · Price API</small></div><span class="service-state" id="pricing-service-state">Not connected</span></div><div class="service"><span class="service-no">03</span><div><b>PriceScope Interface</b><small>HTML · CSS · JavaScript</small></div><span class="service-state good">Ready</span></div></div></section>
-</main><footer><a class="brand footer-brand" href="#"><span class="mark"><i></i><i></i><i></i></span><span>price<span class="brand-accent">scope</span></span></a><span>Microservices portfolio project</span><span>Python + Node.js</span></footer></div><script src="./app.js?v=3"></script></body></html>
+
+<!-- ============ ABOUT ============ -->
+<section id="view-about" class="view hidden">
+  <div class="architecture">
+    <div class="architecture-heading">
+      <span class="eyebrow">تحت الغطاء</span>
+      <h2>تجربة واحدة.<br>تلات خدمات مصغّرة.</h2>
+      <p>برايس سكوب مشروع بورتفوليو بيعرض ازاي خدمات مستقلة، بتتطور وتتنشر لوحدها، تقدر تشتغل مع بعض كتطبيق واحد متكامل عن طريق REST APIs.</p>
+      <div class="tech-chips">
+        <span>Python · Flask</span><span>Node.js · Express</span><span>HTML · CSS · JS</span><span>IBM Cloud Code Engine</span><span>Docker</span><span>GitHub Actions</span>
+      </div>
+    </div>
+    <div class="service-list">
+      <div class="service"><span class="service-no">01</span><div><b>كتالوج المنتجات</b><small>Python · Flask · بيانات المنتجات والموزعين</small></div><span class="service-state" id="product-service-state">جاري الفحص</span></div>
+      <div class="service"><span class="service-no">02</span><div><b>أسعار الموزعين</b><small>Node.js · Express · واجهة الأسعار</small></div><span class="service-state" id="pricing-service-state">غير متصل</span></div>
+      <div class="service"><span class="service-no">03</span><div><b>واجهة برايس سكوب</b><small>HTML · CSS · JavaScript</small></div><span class="service-state good">جاهزة</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section id="connections" class="settings-panel hidden">
+  <div class="panel-heading"><div><span class="eyebrow">إعدادات الخدمات</span><h2>توصيل الـ APIs</h2></div><button id="close-settings" class="close" aria-label="إغلاق الإعدادات">×</button></div>
+  <p>روابط الخدمات المنشورة (مثلًا على IBM Cloud Code Engine) بتتحط في ثوابت API_POINTS داخل index.html، أو من هنا للتجربة المحلية.</p>
+  <label for="products-url">خدمة كتالوج المنتجات <span>Python / Flask</span></label>
+  <input id="products-url" type="url" dir="ltr" placeholder="اتركه فارغًا لاستخدام نفس المصدر">
+  <label for="pricing-url">خدمة أسعار الموزعين <span>Node.js / Express</span></label>
+  <input id="pricing-url" type="url" dir="ltr" placeholder="https://your-pricing-service...">
+  <div class="panel-actions"><button id="save-settings" class="cta small">حفظ الاتصالات</button><button id="reset-settings" class="secondary">إعادة ضبط</button></div>
+</section>
+</main>
+
+<footer>
+  <a class="brand footer-brand" href="#/home"><span class="rocket svg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span><span class="brand-name">Price<span class="brand-accent">Scope</span></span></a>
+  <span>مشروع بورتفوليو، معمارية الخدمات المصغّرة</span>
+  <span>Python + Node.js · مبني على مشروع IBM التعليمي (رخصة Apache 2.0)</span>
+</footer>
+</div>
+
+<!-- API Points -->
+<script>
+//Deployed backend endpoints. Leave empty to use same origin / local settings.
+const API_PRODUCTS = ''; // مثال: 'https://product-catalogue.xxxx.eu-de.codeengine.appdomain.cloud'
+const API_PRICING  = ''; // مثال: 'https://dealer-pricing.xxxx.eu-de.codeengine.appdomain.cloud'
+window.API_POINTS = { products: API_PRODUCTS, pricing: API_PRICING };
+</script>
+<script src="./app.js?v=5"></script>
+</body>
+</html>
