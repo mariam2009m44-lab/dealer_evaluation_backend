@@ -9,7 +9,8 @@ from flask_cors import CORS
 app = Flask(__name__)
 CORS(app)
 
-DATA_FILE = Path(__file__).with_name("products.json")\nFRONTEND_DIR = Path(__file__).with_name("static")
+DATA_FILE = Path(__file__).with_name("products.json")
+FRONTEND_DIR = Path(__file__).with_name("static")
 
 
 def load_products():
@@ -18,7 +19,19 @@ def load_products():
         return json.load(product_file).get("products", [])
 
 
-@app.get("/")\ndef frontend():\n    return send_from_directory(FRONTEND_DIR, "index.html")\n\n\n@app.get("/<path:asset_path>")\ndef frontend_assets(asset_path):\n    if asset_path in {"styles.css", "app.js"}:\n        return send_from_directory(FRONTEND_DIR, asset_path)\n    return jsonify({"message": "Not found"}), 404\n\n\n@app.get("/health")
+@app.get("/")
+def frontend():
+    return send_from_directory(FRONTEND_DIR, "index.html")
+
+
+@app.get("/<path:asset_path>")
+def frontend_assets(asset_path):
+    if asset_path in {"styles.css", "app.js"}:
+        return send_from_directory(FRONTEND_DIR, asset_path)
+    return jsonify({"message": "Not found"}), 404
+
+
+@app.get("/health")
 def health():
     return jsonify({"status": "ok", "service": "product-catalogue"})
 
