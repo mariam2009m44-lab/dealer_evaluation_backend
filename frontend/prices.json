@@ -189,6 +189,18 @@
         "date": "2026-11-28",
         "source": "https://www.jumia.com.eg/switch-oled-model-w-neon-red-neon-blue-joy-con-nintendo-mpg859870.html"
       }
+    },
+    "dualsense": {
+      "noon": {
+        "price": 3500,
+        "date": "2026-11-28",
+        "source": "https://www.noon.com/egypt-en/dualsense-wireless-controller-for-playstation-5-white/N40633049A/p/"
+      },
+      "jumia": {
+        "price": 4499,
+        "date": "2026-11-28",
+        "source": "https://www.jumia.com.eg/playstation-5-dualsense-wireless-controller-white-sony-mpg891606.html"
+      }
     }
   }
 }

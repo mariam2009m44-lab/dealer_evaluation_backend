@@ -33,3 +33,5 @@ Store badges in `frontend/assets/logos` are the stores' real logos from official
 
 | [File:Playstation 5 modèle slim (édition standard avec lecteur de disque amovible.png](https://commons.wikimedia.org/wiki/File:Playstation_5_mod%C3%A8le_slim_(%C3%A9dition_standard_avec_lecteur_de_disque_amovible.png) | Back to our history | CC0 |
 | [File:Nintendo Switch – OLED-Modell mit gedockter Konsole 20230506 HOF01624 RAW-Export.png](https://commons.wikimedia.org/wiki/File:Nintendo_Switch_%E2%80%93_OLED-Modell_mit_gedockter_Konsole_20230506_HOF01624_RAW-Export.png) | PantheraLeo1359531 | CC BY 4.0 |
+
+| [Playstation DualSense Controller.png](https://commons.wikimedia.org/wiki/File:Playstation_DualSense_Controller.png) | Alex Cochrane | CC BY-SA 4.0 |
