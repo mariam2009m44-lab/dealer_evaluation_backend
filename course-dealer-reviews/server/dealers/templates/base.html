@@ -1,0 +1,4 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}Dealer Reviews{% endblock %}</title><link rel="stylesheet" href="{% static 'site.css' %}"></head><body>
+<nav class="nav"><a href="/">Home</a><a href="/dealers/">Dealers</a><a href="/cars/">Car Models</a><a href="/about/">About Us</a><a href="/contact/">Contact Us</a><a href="/sentiment/">Sentiment</a>{% if user.is_authenticated %}<span class="nav-user">Signed in: {{ user.username }}</span><a href="/logout/">Log out</a>{% else %}<a href="/login/">Login</a><a href="/register/">Register</a>{% endif %}</nav>
+<main class="wrap">{% for message in messages %}<div class="msg">{{ message }}</div>{% endfor %}{% block content %}{% endblock %}</main><footer class="footer">Dealer Evaluation &amp; Reviews · Learning project</footer></body></html>
