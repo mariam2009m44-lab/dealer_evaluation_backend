@@ -28,6 +28,8 @@ jobs:
           python-version: '3.12'
       - run: pip install -r course-dealer-reviews/server/requirements.txt
       - run: python course-dealer-reviews/server/manage.py check
+      - run: python course-dealer-reviews/server/manage.py migrate --noinput
+      - run: python course-dealer-reviews/server/manage.py seed_demo
   react:
     runs-on: ubuntu-latest
     defaults:
