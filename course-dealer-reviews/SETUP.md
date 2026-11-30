@@ -1,6 +1,6 @@
 # Course Project Run Guide
 
-The course implementation is inside `course-dealer-reviews`. It is kept separate from the existing PriceScope project in the repository root.
+Start each command from the repository root unless noted. The implementation lives in the `course-dealer-reviews` folder; the existing PriceScope app is preserved.
 
 ## 1. Express API (Terminal 1)
 ```bash
@@ -49,7 +49,11 @@ React: `http://localhost:5173`. The React auth forms are UI examples; Django pag
 Set `MONGODB_URI` and optionally `MONGODB_DB` for Mongo-backed API data. Without a URI, the Express API uses bundled sample records. Never commit secrets.
 
 ## 5. Docker Compose
-From the `course-dealer-reviews` folder, run `docker compose up --build`. The Django container runs migrations, seeds sample data, and serves with Gunicorn. The local demo admin user must be created manually for admin screenshots.
+```bash
+cd course-dealer-reviews
+docker compose up --build
+```
+The Django container runs migrations, seeds sample data, and serves with Gunicorn. The local demo admin user must be created manually for admin screenshots.
 
 ## Deployment
 No cloud deployment has been completed or verified yet. Only add a deployment URL after the services are actually published. Hosting requires environment variables for secret key, allowed hosts, CSRF trusted origins, and MongoDB if persistent storage is desired.
