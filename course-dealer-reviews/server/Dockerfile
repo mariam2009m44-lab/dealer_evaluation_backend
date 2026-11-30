@@ -6,4 +6,4 @@ COPY . .
 RUN python manage.py collectstatic --noinput
 ENV PORT=8000
 EXPOSE 8000
-CMD ["sh","-c","python manage.py migrate && python manage.py seed_demo && python manage.py runserver 0.0.0.0:$PORT"]
+CMD ["sh","-c","python manage.py migrate --noinput && python manage.py seed_demo && gunicorn dealership_site.wsgi:application --bind 0.0.0.0:$PORT --workers 2"]
