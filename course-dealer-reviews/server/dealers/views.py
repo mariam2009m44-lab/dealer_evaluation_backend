@@ -39,8 +39,8 @@ def register_view(request):
     error = "; ".join(str(e) for errors in form.errors.values() for e in errors) if form.errors else ""
     return render(request, "dealers/register.html", {"form": form, "error": error})
 
-def dealers_page(request):
-    state = request.GET.get("state", "").strip()
+def dealers_page(request, state=None):
+    state = (state or request.GET.get("state", "")).strip()
     dealers = Dealer.objects.filter(state__iexact=state) if state else Dealer.objects.all()
     return render(request, "dealers/home.html", {"dealers": dealers, "state_filter": state})
 
