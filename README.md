@@ -188,3 +188,8 @@ Product photos are from Wikimedia Commons under free licences. See [CREDITS.md](
 
 ## Stores and affiliate links
 Products link to verified product pages on Amazon.eg, Noon (Egypt) and Jumia (Egypt) where available, otherwise to the store's search for the product. No store prices are stored or displayed. See `AFFILIATE.md` to add affiliate tracking.
+
+
+## Course project: Dealer Evaluation & Reviews
+
+A separate Django/React + Express/Mongo implementation for the peer-graded Dealer Evaluation assignment is being built in [`course-dealer-reviews/`](course-dealer-reviews/). See [run instructions](course-dealer-reviews/SETUP.md). The original PriceScope project remains in the repository root.
