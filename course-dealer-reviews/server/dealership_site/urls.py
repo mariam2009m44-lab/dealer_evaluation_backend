@@ -15,5 +15,8 @@ urlpatterns = [
     path("reviews/new/<int:dealer_id>/", views.review_form, name="review-form"),
     path("reviews/create/", views.review_create, name="review-create"),
     path("cars/", views.cars_page, name="cars"),
+    path("get_cars/", views.get_cars_api, name="get-cars-api"),
+    path("get_dealers/", views.get_dealers_api, name="get-dealers-api"),
+    path("get_dealers/<str:state>/", views.get_dealers_api, name="get-dealers-by-state-api"),
     path("sentiment/", views.sentiment_page, name="sentiment"),
 ]
