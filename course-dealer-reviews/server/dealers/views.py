@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
+from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from .forms import RegisterForm
 from .models import Dealer, Review, CarMake, CarModel
@@ -42,6 +43,16 @@ def dealers_page(request):
     state = request.GET.get("state", "").strip()
     dealers = Dealer.objects.filter(state__iexact=state) if state else Dealer.objects.all()
     return render(request, "dealers/home.html", {"dealers": dealers, "state_filter": state})
+
+def get_dealers_api(request, state=None):
+    qs = Dealer.objects.filter(state__iexact=state) if state else Dealer.objects.all()
+    return JsonResponse({"dealers":[{"id":d.external_id,"name":d.name,"city":d.city,"state":d.state,"address":d.address} for d in qs]})
+
+def get_cars_api(request):
+    rows=[]
+    for make in CarMake.objects.prefetch_related("models").all():
+        rows.append({"make":make.name,"models":[{"name":m.name,"year":m.year} for m in make.models.all()]})
+    return JsonResponse({"car_makes":rows})
 
 def dealer_detail(request, dealer_id):
     dealer = get_object_or_404(Dealer, external_id=dealer_id)
