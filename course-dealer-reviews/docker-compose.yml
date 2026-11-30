@@ -1,0 +1,19 @@
+services:
+  dealer-api:
+    build: ./services/dealer-api
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      MONGODB_URI: ${MONGODB_URI:-}
+      MONGODB_DB: ${MONGODB_DB:-dealer_reviews}
+  django:
+    build: ./server
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: 8000
+      DJANGO_DEBUG: "true"
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-dev-key}
+    depends_on:
+      - dealer-api
