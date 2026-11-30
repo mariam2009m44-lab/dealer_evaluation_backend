@@ -1,0 +1,9 @@
+{
+  "name": "dealer-review-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express dealer and review API for the course project",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "dependencies": { "cors": "^2.8.5", "express": "^4.21.2", "mongodb": "^6.12.0" }
+}
