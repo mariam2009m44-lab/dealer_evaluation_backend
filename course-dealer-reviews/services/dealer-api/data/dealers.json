@@ -1,0 +1,8 @@
+{
+  "dealers": [
+    {"id":1,"name":"North Star Motors","city":"Wichita","state":"Kansas","address":"1200 E Central Ave","reviews":[{"id":1,"name":"Alex","rating":5,"review":"Great service and clear communication."},{"id":2,"name":"Taylor","rating":4,"review":"Helpful staff and a good selection."}]},
+    {"id":2,"name":"Prairie Auto Group","city":"Topeka","state":"Kansas","address":"400 SW 10th Ave","reviews":[{"id":3,"name":"Morgan","rating":5,"review":"Excellent experience from start to finish."}]},
+    {"id":3,"name":"Metro Car Center","city":"Kansas City","state":"Missouri","address":"800 Main St","reviews":[]},
+    {"id":4,"name":"Sunrise Auto","city":"Dallas","state":"Texas","address":"90 Market Road","reviews":[{"id":4,"name":"Jordan","rating":3,"review":"Average visit; follow-up could improve."}]}
+  ]
+}
