@@ -4,6 +4,8 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect, get_object_or_404
 from .forms import RegisterForm
 from .models import Dealer, Review, CarMake, CarModel
+import os
+import requests
 
 def home(request):
     dealers = Dealer.objects.all()
@@ -33,7 +35,8 @@ def register_view(request):
         form.save()
         messages.success(request, "Account created. Please log in.")
         return redirect("login")
-    return render(request, "dealers/register.html", {"form": form})
+    error = "; ".join(str(e) for errors in form.errors.values() for e in errors) if form.errors else ""
+    return render(request, "dealers/register.html", {"form": form, "error": error})
 
 def dealers_page(request):
     state = request.GET.get("state", "").strip()
@@ -62,6 +65,11 @@ def review_create(request):
         messages.error(request, "Enter a review and select a rating from 1 to 5.")
         return redirect("review-form", dealer_id=dealer.external_id)
     Review.objects.create(dealer=dealer, author=request.user, name=request.user.get_username(), review=text, rating=rating)
+    api_url = os.environ.get("DEALER_API_URL", "http://localhost:3001")
+    try:
+        requests.post(api_url.rstrip("/") + "/insertReview", json={"dealerId": dealer.external_id, "name": request.user.get_username(), "review": text, "rating": rating}, timeout=2)
+    except requests.RequestException:
+        pass
     messages.success(request, "Review submitted.")
     return redirect("dealer-detail", dealer_id=dealer.external_id)
 
