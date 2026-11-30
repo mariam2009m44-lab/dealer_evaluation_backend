@@ -1,0 +1,1 @@
+Register component with the five course-required fields (username, first name, last name, email, password). Django registration remains the functional account-creation page.
