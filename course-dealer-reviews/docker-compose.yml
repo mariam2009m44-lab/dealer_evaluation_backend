@@ -13,7 +13,9 @@ services:
       - "8000:8000"
     environment:
       PORT: 8000
-      DJANGO_DEBUG: "true"
+      DJANGO_DEBUG: "false"
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-local-dev-key}
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      DEALER_API_URL: http://dealer-api:3001
     depends_on:
       - dealer-api
