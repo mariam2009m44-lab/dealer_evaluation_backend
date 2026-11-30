@@ -1,13 +1,13 @@
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
-from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect, get_object_or_404
+from .forms import RegisterForm
 from .models import Dealer, Review, CarMake, CarModel
 
 def home(request):
     dealers = Dealer.objects.all()
-    return render(request, "dealers/home.html", {"dealers": dealers})
+    return render(request, "dealers/home.html", {"dealers": dealers, "state_filter": ""})
 
 def about(request): return render(request, "about.html")
 def contact(request): return render(request, "contact.html")
@@ -17,6 +17,7 @@ def login_view(request):
         user = authenticate(request, username=request.POST.get("username"), password=request.POST.get("password"))
         if user:
             login(request, user)
+            messages.success(request, "Signed in successfully.")
             return redirect("home")
         messages.error(request, "Invalid username or password.")
     return render(request, "dealers/login.html")
@@ -27,7 +28,7 @@ def logout_view(request):
     return redirect("home")
 
 def register_view(request):
-    form = UserCreationForm(request.POST or None)
+    form = RegisterForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         form.save()
         messages.success(request, "Account created. Please log in.")
@@ -41,7 +42,7 @@ def dealers_page(request):
 
 def dealer_detail(request, dealer_id):
     dealer = get_object_or_404(Dealer, external_id=dealer_id)
-    return render(request, "dealers/detail.html", {"dealer": dealer, "reviews": dealer.reviews.all()})
+    return render(request, "dealers/detail.html", {"dealer": dealer, "reviews": dealer.reviews.all().order_by("-created_at")})
 
 @login_required
 def review_form(request, dealer_id):
@@ -53,7 +54,10 @@ def review_create(request):
     if request.method != "POST": return redirect("home")
     dealer = get_object_or_404(Dealer, external_id=request.POST.get("dealer_id"))
     text = request.POST.get("review", "").strip()
-    rating = int(request.POST.get("rating", "5"))
+    try:
+        rating = int(request.POST.get("rating", "5"))
+    except ValueError:
+        rating = 0
     if not text or rating not in range(1, 6):
         messages.error(request, "Enter a review and select a rating from 1 to 5.")
         return redirect("review-form", dealer_id=dealer.external_id)
@@ -65,4 +69,15 @@ def cars_page(request):
     return render(request, "dealers/cars.html", {"makes": CarMake.objects.prefetch_related("models").all()})
 
 def sentiment_page(request):
-    return render(request, "dealers/sentiment.html")
+    text = request.GET.get("text", "").strip()
+    result = None
+    score = None
+    if text:
+        positives = ("great", "excellent", "good", "helpful", "wonderful", "amazing", "رائع", "ممتاز", "جيد")
+        negatives = ("bad", "poor", "terrible", "awful", "rude", "slow", "سيء", "سيئة", "وحش")
+        low = text.lower()
+        pos = sum(1 for word in positives if word in low)
+        neg = sum(1 for word in negatives if word in low)
+        result = "positive" if pos > neg else "negative" if neg > pos else "neutral"
+        score = pos - neg
+    return render(request, "dealers/sentiment.html", {"text": text, "sentiment": result, "score": score})
